@@ -156,33 +156,34 @@
   #clear .big{font:clamp(18px,5.4vw,24px)/1.5 var(--pixel);color:var(--gold);text-align:center;text-shadow:0 0 12px rgba(255,200,50,.6);margin:6px 0 10px}
   #clear p{text-align:center;font-size:14px;line-height:1.7;margin:0}
   /* 가로 스마트폰 */
-  @media (orientation: landscape) and (max-height: 540px){
-    #hud{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));font-size:10px;line-height:1.4}
-    #topbar{top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));flex-direction:row;gap:6px}
-    .chip{font-size:11px;padding:5px 10px}
-    #greet{top:calc(12px + env(safe-area-inset-top));bottom:auto;font-size:13px;opacity:.9}
-    #egg{top:calc(44px + env(safe-area-inset-top));padding:8px 16px 8px;min-width:200px}
-    #egg .n{font-size:14px;margin-top:6px}#egg .d{font-size:11px;margin-top:4px}#egg .c{margin-top:6px}
-    #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
-    #title .box{max-width:760px}
-    #title h1{font-size:30px}
-    #title .tag{margin:6px 0 10px}
-    #start{margin-top:12px;padding:12px}
-    #scrName{max-width:360px!important}
-    .themeGrid{grid-template-columns:repeat(4,1fr);gap:8px}
-    .tcard{padding:9px 9px;gap:4px}
-    .tcard .tm{display:none}
-    .scrHead{margin-bottom:4px}
-    .scrT span{margin-bottom:4px}
-    .tcard .ti{font-size:24px}.tcard .tn{font-size:14px}
-    .scrT{margin:0 0 10px;font-size:16px}
-    .maps{flex-direction:row;gap:8px}
-    .map{flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 11px}
-    .map .nm{font-size:13px}
-    .slots{grid-template-columns:repeat(3,1fr)}
-    .sheet{max-width:640px}
-    .overlay{padding:8px}
-  }
+  /* 가로 스마트폰 (실제 가로 또는 자동 회전) */
+  body.land #hud{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));font-size:10px;line-height:1.4}
+  body.land #topbar{top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));flex-direction:row;gap:6px}
+  body.land .chip{font-size:11px;padding:5px 10px}
+  body.land #greet{top:calc(12px + env(safe-area-inset-top));bottom:auto;font-size:13px;opacity:.9}
+  body.land #egg{top:calc(44px + env(safe-area-inset-top));padding:8px 16px 8px;min-width:200px}
+  body.land #egg .n{font-size:14px;margin-top:6px}#egg .d{font-size:11px;margin-top:4px}#egg .c{margin-top:6px}
+  body.land #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
+  body.land #title .box{max-width:760px}
+  body.land #title h1{font-size:30px}
+  body.land #title .tag{margin:6px 0 10px}
+  body.land #start{margin-top:12px;padding:12px}
+  body.land #scrName{max-width:360px!important}
+  body.land .themeGrid{grid-template-columns:repeat(4,1fr);gap:8px}
+  body.land .tcard{padding:9px 9px;gap:4px}
+  body.land .tcard .tm{display:none}
+  body.land .scrHead{margin-bottom:4px}
+  body.land .scrT span{margin-bottom:4px}
+  body.land .tcard .ti{font-size:24px}.tcard .tn{font-size:14px}
+  body.land .scrT{margin:0 0 10px;font-size:16px}
+  body.land .maps{flex-direction:row;gap:8px}
+  body.land .map{flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 11px}
+  body.land .map .nm{font-size:13px}
+  body.land .slots{grid-template-columns:repeat(3,1fr)}
+  body.land .sheet{max-width:640px}
+  body.land .overlay{padding:8px}
+  
+
   /* 세로일 때: 가로로 돌려 주세요 */
   #rotate{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;
     background:radial-gradient(ellipse at 50% 40%, #0b1a14 0%, #04060b 80%);text-align:center;padding:24px}
@@ -191,11 +192,14 @@
   #rotate .m{font:14px/1.7 var(--kr);color:#dfffe9}
   #rotate .p{font:11px var(--pixel);color:var(--gold);letter-spacing:.06em}
   #rotate button{margin-top:6px;background:none;border:1px solid rgba(140,255,170,.3);color:#8fb59b;font:12px var(--kr);padding:8px 14px;cursor:pointer}
-  @media (orientation: portrait) and (max-width: 600px){ body:not(.portraitOk) #rotate{display:flex} }
+  /* 세로로 들고 있어도 게임은 가로로: 화면 전체를 90° 돌려요 */
+  #app{position:fixed;inset:0}
+  body.rot #app{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+  body.rot{overflow:hidden}
 </style>
 </head>
 <body class="titling">
-<div id="rotate"><div class="p">EGG HUNT</div><div class="ph">[▯]</div><div class="m">휴대폰을 <b>가로</b>로 돌려 주세요<br><span style="color:#8fb59b;font-size:12px">가로 화면에서 더 많은 게 보여요</span></div><button type="button" id="portraitOk">세로로 그냥 할게요</button></div>
+<div id="app">
 <canvas id="c" aria-label="움직이는 ASCII 게임 화면"></canvas>
 
 <div id="hud"></div>
@@ -258,7 +262,7 @@
     </div>
   </div>
 </div>
-
+</div>
 <script>
 /* ============================================================
    EGG HUNT — 찾은 에그는 이 기기(브라우저)에 저장돼요
@@ -5772,9 +5776,20 @@ function findEgg(id, c, r){
 }
 
 /* ---------------- 화면 크기 ---------------- */
+let ROT = false;
+function orient(){
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  ROT = coarse && innerHeight > innerWidth && innerWidth <= 700;
+  document.body.classList.toggle("rot", ROT);
+  const w = ROT ? innerHeight : innerWidth, h = ROT ? innerWidth : innerHeight;
+  document.body.classList.toggle("land", w > h && h < 540);
+}
+// 화면을 돌려 그렸을 때 손가락 좌표도 같이 돌려요
+function P(e){ return ROT ? { clientX: e.clientY, clientY: innerWidth - e.clientX, pointerId: e.pointerId } : e; }
 function resize(){
+  orient();
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = innerWidth; H = innerHeight;
+  W = ROT ? innerHeight : innerWidth; H = ROT ? innerWidth : innerHeight;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   cv.style.width = W + "px"; cv.style.height = H + "px";
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -5924,7 +5939,8 @@ function hitTest(x, y){
   }
   return best;
 }
-cv.addEventListener("pointerdown", e => {
+cv.addEventListener("pointerdown", e0 => {
+  const e = P(e0);
   audio();
   lastInput = performance.now();
   dragging = true; cv.classList.add("drag");
@@ -5935,7 +5951,8 @@ cv.addEventListener("pointerdown", e => {
   if (downOwn) showTag(downOwn, e.clientX, e.clientY); else TAG = null;
   cv.setPointerCapture(e.pointerId);
 });
-cv.addEventListener("pointermove", e => {
+cv.addEventListener("pointermove", e0 => {
+  const e = P(e0);
   if (!dragging){ cv.classList.toggle("hover", !!hitTest(e.clientX, e.clientY)); return; }
   lastInput = performance.now();
   moved = Math.max(moved, Math.hypot(e.clientX - downX, e.clientY - downY));
@@ -5962,7 +5979,8 @@ function circleOf(pts){
   for (const p of pts){ const a = Math.atan2(p.y - my, p.x - mx); if (prev !== null){ let d = a - prev; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU; tot += d; } prev = a; }
   return Math.abs(tot) > 5.0 ? { c: mx / cw, r: my / ch } : null;
 }
-function endDrag(e){
+function endDrag(e0){
+  const e = P(e0);
   if (!dragging) return;
   dragging = false; holding = false; cv.classList.remove("drag");
   lastInput = performance.now();
@@ -6088,7 +6106,6 @@ $("#start").onclick = () => {
 $("#nick").addEventListener("keydown", e => { if (e.key === "Enter") $("#start").click(); });
 $("#btnDex").onclick = openDex;
 $("#btnMap").onclick = () => openTitle(true, true);
-$("#portraitOk").onclick = () => { document.body.classList.add("portraitOk"); setTimeout(resize, 50); };
 function syncSound(){ $("#btnSound").textContent = soundOn ? "🔊 소리" : "🔇 소리"; }
 $("#btnSound").onclick = () => { soundOn = !soundOn; localStorage.setItem(LS("sound"), soundOn ? "1" : "0"); syncSound(); audio(); blip(); };
 syncSound();
@@ -6107,7 +6124,7 @@ const typer = (() => {
   function stepT(){
     i += dir; el.textContent = full.slice(0, i);
     let wait = dir > 0 ? 130 : 45;
-    if (i >= full.length){ dir = -1; wait = 3200; } else if (i <= 0){ dir = 1; wait = 700; if (innerHeight < 540 && innerWidth > innerHeight){ $("#greet").classList.add("done"); return; } }
+    if (i >= full.length){ dir = -1; wait = 3200; } else if (i <= 0){ dir = 1; wait = 700; if (document.body.classList.contains("land")){ $("#greet").classList.add("done"); return; } }
     tm = setTimeout(stepT, wait);
   }
   return { set(s){ full = s; i = 0; dir = 1; clearTimeout(tm); $("#greet").classList.remove("done"); el.textContent = ""; tm = setTimeout(stepT, 500); } };

@@ -5221,7 +5221,7 @@ const TENNIS = (() => {
       // 공 줍는 꼬마 + 공
       sprite(["  _  ", " (o) ", " /|\\ ", " / \\ "], L.boyC, L.boyR - 1, -32, (chh, rr) => rr === 0 ? "#ff6a6a" : rr === 1 ? "#ffd9c0" : "#ffffff", O.BOY);
       if (S.boy && t - S.boy < 3) text(L.boyC - 1, L.boyR - 3, -31.9, "고마워요!", "#ffffff", O.BOY, 1);
-      if (!S.boy) put(S.ball.c, S.ball.r, dragObj === O.BALL ? 5e6 : -31, "o", "#e8ff5a", O.BALL, 1);
+      if (!S.boy) sprite(["(o)"], S.ball.c - 1, S.ball.r, dragObj === O.BALL ? 5e6 : -31, (chh) => chh === "o" ? "#e8ff5a" : "#c8e040", O.BALL, 1);
       // 라켓 (토스용, 회전)
       for (let k = 0; k < 18; k++){ const a = k / 18 * TAU; P3(Math.cos(a) * 0.6, Math.sin(a) + 0.4, 0, L.rX, L.rY, L.rR, 0.2); put(PX / cw, PY / ch, -30 + PZ, "o", PZ > -0.1 ? "#ff6a3d" : "#a8401a", O.RACKET); }
       for (let k = 0; k < 6; k++){ P3(0, -0.6 - k * 0.15, 0, L.rX, L.rY, L.rR, 0.2); put(PX / cw, PY / ch, -30, "|", "#3a2a1a", O.RACKET); }
@@ -5369,7 +5369,7 @@ const CATHEDRAL = (() => {
       // 헌금함 + 동전
       sprite([" ___ ", "[=-=]", "|___|"], L.boxC, L.boxR - 1, -40, "#c9a060", O.BOX);
       if (S.coinIn && t - S.coinIn < 2) text(L.boxC, L.boxR - 3, -39.8, "딩~", "#ffe680", O.BOX, 1);
-      if (!S.coinIn) put(S.coin.c, S.coin.r, dragObj === O.COIN ? 5e6 : -35, "o", "#ffd34d", O.COIN, 1);
+      if (!S.coinIn) sprite(["(o)"], S.coin.c - 1, S.coin.r, dragObj === O.COIN ? 5e6 : -35, "#ffd34d", O.COIN, 1);
       // 고해소
       const kc = L.confC, kr = L.confR;
       sprite(["  ____  ", " /    \\ ", "|  ||  |", "|  ||  |", "|  ||  |", "|  ||  |", "|__||__|"], kc, kr, -42, "#8a5a3a", O.CONF);
@@ -5927,18 +5927,33 @@ let downX = 0, downY = 0, lastX = 0, lastT = 0, moved = 0;
 let holding = false, holdStart = 0, holdOwn = 0, holdFired = false;
 let downOwn = 0, dragObj = 0, path = [], revs = [], lastSign = 0, shook = false, lastTapOwn = 0, lastTapAt = 0;
 let lastInput = performance.now(), IDLE = 0;
+// 손가락은 굵어서, 폰에서는 더 넓게 찾고 '작은 물건'과 '집을 수 있는 물건'을 먼저 골라줘요
+const COARSE = matchMedia("(pointer: coarse)").matches;
 function hitTest(x, y){
-  const c0 = (x / cw) | 0, r0 = (y / ch) | 0;
-  let best = 0, bd = 1e9;
-  for (let dr = -3; dr <= 3; dr++) for (let dc = -5; dc <= 5; dc++){
+  const R = COARSE ? 36 : Math.max(22, cw * 4);
+  const c0 = (x / cw) | 0, r0 = (y / ch) | 0, dcN = Math.ceil(R / cw), drN = Math.ceil(R / ch);
+  const near = new Map();
+  for (let dr = -drN; dr <= drN; dr++) for (let dc = -dcN; dc <= dcN; dc++){
     const c = c0 + dc, r = r0 + dr;
     if (c < 0 || r < 0 || c >= cols || r >= rows) continue;
     const o = owner[r * cols + c]; if (!o) continue;
-    const d = Math.hypot(dc * cw, dr * ch);
-    if (d < bd && d < Math.max(22, cw * 4)){ bd = d; best = o; }
+    const d = Math.hypot(((c + 0.5) * cw) - x, ((r + 0.5) * ch) - y);
+    if (d < R && (!near.has(o) || d < near.get(o))) near.set(o, d);
+  }
+  if (near.size <= 1) return near.size ? near.keys().next().value : 0;
+  const size = new Map(); for (const o of near.keys()) size.set(o, 0);
+  for (let i = 0; i < NCELL; i++){ const o = owner[i]; if (size.has(o)) size.set(o, size.get(o) + 1); }
+  let best = 0, bs = 1e9;
+  for (const [o, d] of near){
+    const n = size.get(o);
+    let s = d - (n <= 6 ? 16 : n <= 20 ? 8 : 0) + (n > 400 ? 12 : 0);
+    if (M.drags && M.drags[o] && (!M.canDrag || M.canDrag(o))) s -= 12;
+    if (s < bs){ bs = s; best = o; }
   }
   return best;
 }
+// 끌 때 물건이 손가락에 가려지지 않게 조금 위로 띄워요
+const LIFT = () => COARSE ? 30 / ch : 0;
 cv.addEventListener("pointerdown", e0 => {
   const e = P(e0);
   audio();
@@ -5956,7 +5971,7 @@ cv.addEventListener("pointermove", e0 => {
   if (!dragging){ cv.classList.toggle("hover", !!hitTest(e.clientX, e.clientY)); return; }
   lastInput = performance.now();
   moved = Math.max(moved, Math.hypot(e.clientX - downX, e.clientY - downY));
-  if (dragObj){ M.dragMove(dragObj, e.clientX / cw, e.clientY / ch); if (TAG && TAG.own === dragObj){ TAG.x = e.clientX; TAG.y = e.clientY; } return; }
+  if (dragObj){ M.dragMove(dragObj, e.clientX / cw, e.clientY / ch - LIFT()); if (TAG && TAG.own === dragObj){ TAG.x = e.clientX; TAG.y = e.clientY - LIFT() * ch; } return; }
   if (TAG && moved > 14) TAG = null;
   if (path.length < 400) path.push({ x: e.clientX, y: e.clientY });
   const ddx = e.clientX - lastX;
@@ -5984,7 +5999,7 @@ function endDrag(e0){
   if (!dragging) return;
   dragging = false; holding = false; cv.classList.remove("drag");
   lastInput = performance.now();
-  if (dragObj){ const o = dragObj; dragObj = 0; M.drop(o, e.clientX / cw, e.clientY / ch); return; }
+  if (dragObj){ const o = dragObj; dragObj = 0; M.drop(o, e.clientX / cw, e.clientY / ch - LIFT()); return; }
   if (performance.now() - lastT > 120) vel = Math.sign(vel) * Math.min(Math.abs(vel), 1);
   if (moved < 10){
     if (holdFired) return;

@@ -29,6 +29,9 @@
     --gold:#ffe680;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  /* 꾹 누를 때 '선택·복사·저장' 메뉴가 뜨지 않게 */
+  html,body,canvas,#hud,#greet,#topbar,.overlay,.overlay *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
   html,body{margin:0;height:100%;overflow:hidden;background:#04060b;color:#e8fff0;font-family:var(--kr)}
   body{background:radial-gradient(ellipse at 50% 40%, #0b1a14 0%, #060a10 55%, #03050a 100%);transition:background .6s}
   canvas{position:fixed;inset:0;display:block;touch-action:none;cursor:grab}
@@ -409,7 +412,21 @@ function drawParts(){
 /* 소리 (8비트) */
 let AC = null;
 let soundOn = localStorage.getItem("egghunt.sound") !== "0";
-function audio(){ if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(_){} } if (AC && AC.state === "suspended") AC.resume(); }
+// 아이폰은 무음 스위치가 켜져 있으면 웹 소리를 꺼 버려요 → '재생' 모드로 바꾸고, 무음 오디오를 함께 틀어 소리를 열어요
+let unlockEl = null;
+function silentWav(){
+  const n = 4410, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+function audio(){
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+  if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(_){} }
+  if (AC && AC.state !== "running") AC.resume().catch(() => {});
+  if (!unlockEl){ try { unlockEl = new Audio(silentWav()); unlockEl.loop = true; unlockEl.setAttribute("playsinline", ""); unlockEl.volume = 0.01; } catch (_) {} }
+  if (unlockEl && unlockEl.paused) unlockEl.play().catch(() => {});
+}
 function tone(f, at, dur, vol, type){
   if (!soundOn || !AC) return;
   const o = AC.createOscillator(), g = AC.createGain();
@@ -6096,12 +6113,18 @@ const typer = (() => {
   return { set(s){ full = s; i = 0; dir = 1; clearTimeout(tm); $("#greet").classList.remove("done"); el.textContent = ""; tm = setTimeout(stepT, 500); } };
 })();
 
+// 안드로이드의 길게 누르기 메뉴, 아이폰 돋보기·선택 막기
+cv.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("contextmenu", e => { if (!e.target.closest("input,textarea")) e.preventDefault(); });
+document.addEventListener("selectstart", e => { if (!e.target.closest || !e.target.closest("input,textarea")) e.preventDefault(); });
+cv.addEventListener("touchstart", e => { if (e.touches.length === 1) e.preventDefault(); }, { passive: false });
+["click", "touchend", "keydown"].forEach(ev => document.addEventListener(ev, () => audio(), { passive: true }));
 /* ---------------- 앱처럼: 백그라운드면 소리 멈춤 · 오프라인 · 가로 고정 ---------------- */
 let wasRunning = false;
 document.addEventListener("visibilitychange", () => {
   if (!AC) return;
-  if (document.hidden){ wasRunning = AC.state === "running"; AC.suspend(); }
-  else if (wasRunning) AC.resume();
+  if (document.hidden){ wasRunning = AC.state === "running"; AC.suspend(); if (unlockEl) unlockEl.pause(); }
+  else if (wasRunning){ AC.resume().catch(() => {}); if (unlockEl) unlockEl.play().catch(() => {}); }
 });
 if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 try { if (matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches && screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(() => {}); } catch (e) {}

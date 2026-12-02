@@ -23,6 +23,7 @@
 </style>
 <style>
   :root{
+    --sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left);--sar:env(safe-area-inset-right);
     --kr: "Galmuri11", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
     --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
     --pixel: "Press Start 2P", "Galmuri11", var(--mono);
@@ -42,17 +43,17 @@
     background:repeating-linear-gradient(to bottom, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
                radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,.45) 100%)}
 
-  #hud{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;font:12px/1.55 var(--mono);
+  #hud{position:fixed;top:calc(12px + var(--sat));left:14px;font:12px/1.55 var(--mono);
     color:rgba(200,255,215,.8);pointer-events:none;text-shadow:0 0 3px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6),0 0 8px rgba(80,255,140,.25);white-space:pre}
   #hud .t{color:#fff;font-weight:700}
   #hud .e{color:var(--gold)}
-  #topbar{position:fixed;top:calc(12px + env(safe-area-inset-top));right:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  #topbar{position:fixed;top:calc(12px + var(--sat));right:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
   .chip{font:12px var(--kr);color:#d8ffe0;background:rgba(10,22,16,.62);border:1px solid rgba(160,255,190,.25);
     border-radius:999px;padding:7px 12px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .chip:hover{border-color:rgba(160,255,190,.6)}
   body.titling #hud, body.titling #topbar, body.titling #greet{visibility:hidden}
 
-  #greet{position:fixed;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;
+  #greet{position:fixed;left:0;right:0;bottom:calc(22px + var(--sab));text-align:center;
     font-family:var(--pixel);font-size:clamp(14px,4.2vw,28px);color:var(--gold);letter-spacing:.04em;
     text-shadow:0 0 6px #ffcc33,0 0 18px rgba(255,200,50,.55);pointer-events:none;min-height:1.3em;white-space:nowrap}
   #greet.done .cur{display:none}
@@ -60,7 +61,7 @@
   @keyframes blink{50%{opacity:0}}
 
   /* 에그 발견 배너 */
-  #egg{position:fixed;left:50%;top:calc(92px + env(safe-area-inset-top));transform:translate(-50%,-14px) scale(.96);opacity:0;
+  #egg{position:fixed;left:50%;top:calc(92px + var(--sat));transform:translate(-50%,-14px) scale(.96);opacity:0;
     transition:opacity .25s, transform .25s;pointer-events:none;z-index:30;text-align:center;
     background:rgba(8,14,11,.94);border:3px solid var(--gold);padding:12px 20px 11px;min-width:230px;
     box-shadow:0 0 0 3px #05070d, 0 0 0 5px rgba(255,230,128,.35), 0 0 30px rgba(255,210,80,.25);image-rendering:pixelated}
@@ -70,7 +71,7 @@
   #egg .d{font:12px var(--kr);color:#9fc9ab;margin-top:6px}
   #egg .c{font:10px var(--pixel);color:#8fd8a8;margin-top:9px}
 
-  #toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:rgba(12,24,18,.92);color:#eaffef;
+  #toast{position:fixed;left:50%;bottom:calc(70px + var(--sab));transform:translate(-50%,10px);background:rgba(12,24,18,.92);color:#eaffef;
     border:1px solid rgba(140,255,170,.3);padding:9px 15px;border-radius:999px;font:13px var(--kr);opacity:0;transition:.3s;pointer-events:none;z-index:30;white-space:nowrap}
   #toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -157,13 +158,13 @@
   #clear p{text-align:center;font-size:14px;line-height:1.7;margin:0}
   /* 가로 스마트폰 */
   /* 가로 스마트폰 (실제 가로 또는 자동 회전) */
-  body.land #hud{top:calc(8px + env(safe-area-inset-top));left:calc(10px + env(safe-area-inset-left));font-size:10px;line-height:1.4}
-  body.land #topbar{top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));flex-direction:row;gap:6px}
+  body.land #hud{top:calc(8px + var(--sat));left:calc(10px + var(--sal));font-size:10px;line-height:1.4}
+  body.land #topbar{top:calc(8px + var(--sat));right:calc(10px + var(--sar));flex-direction:row;gap:6px}
   body.land .chip{font-size:11px;padding:5px 10px}
-  body.land #greet{top:calc(12px + env(safe-area-inset-top));bottom:auto;font-size:13px;opacity:.9}
-  body.land #egg{top:calc(44px + env(safe-area-inset-top));padding:8px 16px 8px;min-width:200px}
+  body.land #greet{top:calc(12px + var(--sat));bottom:auto;font-size:13px;opacity:.9}
+  body.land #egg{top:calc(44px + var(--sat));padding:8px 16px 8px;min-width:200px}
   body.land #egg .n{font-size:14px;margin-top:6px}#egg .d{font-size:11px;margin-top:4px}#egg .c{margin-top:6px}
-  body.land #toast{bottom:calc(14px + env(safe-area-inset-bottom))}
+  body.land #toast{bottom:calc(14px + var(--sab))}
   body.land #title .box{max-width:760px}
   body.land #title h1{font-size:30px}
   body.land #title .tag{margin:6px 0 10px}
@@ -194,11 +195,13 @@
   #rotate button{margin-top:6px;background:none;border:1px solid rgba(140,255,170,.3);color:#8fb59b;font:12px var(--kr);padding:8px 14px;cursor:pointer}
   /* 세로로 들고 있어도 게임은 가로로: 화면 전체를 90° 돌려요 */
   #app{position:fixed;inset:0}
-  body.rot #app{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}
-  body.rot{overflow:hidden}
+  body.rot #app{inset:auto;transform-origin:0 0;transform:rotate(90deg)}
+  #safeProbe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  body.rot{overflow:hidden;--sat:0px;--sab:0px;--sal:0px;--sar:0px}
 </style>
 </head>
 <body class="titling">
+<div id="safeProbe"></div>
 <div id="app">
 <canvas id="c" aria-label="움직이는 ASCII 게임 화면"></canvas>
 
@@ -5777,19 +5780,27 @@ function findEgg(id, c, r){
 
 /* ---------------- 화면 크기 ---------------- */
 let ROT = false;
+// 세로로 들고 있으면 화면을 돌려서 가로로 그려요. 상단 상태바·하단 홈바 자리는 비워 둬요
+let SAT = 0, SAB = 0, AW = 0, AH = 0;
 function orient(){
   const coarse = matchMedia("(pointer: coarse)").matches;
   ROT = coarse && innerHeight > innerWidth && innerWidth <= 700;
   document.body.classList.toggle("rot", ROT);
-  const w = ROT ? innerHeight : innerWidth, h = ROT ? innerWidth : innerHeight;
-  document.body.classList.toggle("land", w > h && h < 540);
+  const app = $("#app");
+  if (ROT){
+    const cs = getComputedStyle($("#safeProbe"));
+    SAT = parseFloat(cs.paddingTop) || 0; SAB = parseFloat(cs.paddingBottom) || 0;
+    AW = innerHeight - SAT - SAB; AH = innerWidth;
+    Object.assign(app.style, { left: innerWidth + "px", top: SAT + "px", width: AW + "px", height: AH + "px" });
+  } else { SAT = SAB = 0; AW = innerWidth; AH = innerHeight; Object.assign(app.style, { left: "", top: "", width: "", height: "" }); }
+  document.body.classList.toggle("land", AW > AH && AH < 540);
 }
 // 화면을 돌려 그렸을 때 손가락 좌표도 같이 돌려요
-function P(e){ return ROT ? { clientX: e.clientY, clientY: innerWidth - e.clientX, pointerId: e.pointerId } : e; }
+function P(e){ return ROT ? { clientX: e.clientY - SAT, clientY: innerWidth - e.clientX, pointerId: e.pointerId } : e; }
 function resize(){
   orient();
   DPR = Math.min(window.devicePixelRatio || 1, 2);
-  W = ROT ? innerHeight : innerWidth; H = ROT ? innerWidth : innerHeight;
+  W = AW; H = AH;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   cv.style.width = W + "px"; cv.style.height = H + "px";
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);

@@ -153,6 +153,24 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes popin{from{transform:scale(.2) translateY(30px);opacity:0}to{transform:none;opacity:1}}
   body:not(.land) #found{flex-direction:column;text-align:center}
+
+  /* 레벨업 이벤트 */
+  #lvup{z-index:45;cursor:pointer;gap:26px;padding:20px;font-family:var(--kr);background:radial-gradient(circle at 36% 50%,rgba(255,211,77,.18),rgba(0,0,0,0) 42%),rgba(2,6,4,.93)}
+  #lvup .lvStage{position:relative;width:240px;height:240px;flex:none}
+  #lvup .lvRays{position:absolute;inset:-30px;width:300px;height:300px;opacity:0;transition:opacity .4s;animation:spin 12s linear infinite}
+  #lvup.pop .lvRays{opacity:1}
+  #lvup #lvEgg{position:absolute;inset:0;width:240px;height:240px;image-rendering:pixelated}
+  #lvup .lvTxt{max-width:340px;color:#dfffe9}
+  #lvup .lt0{font-size:12px;color:#8fb59b;opacity:0;transition:opacity .4s}
+  #lvup .lt1{font:30px var(--pixel);color:var(--gold);letter-spacing:.06em;margin-top:6px;text-shadow:0 0 14px rgba(255,211,77,.7);opacity:0;transform:scale(.4);transition:transform .45s cubic-bezier(.2,1.8,.4,1),opacity .2s}
+  #lvup .lt2{font-size:13px;margin-top:12px;opacity:0;transition:opacity .4s .25s;color:#bcd8c4}
+  #lvup .lt2 span{color:var(--gold);margin:0 4px}
+  #lvup .lt2 b{color:#fff;font-weight:500}
+  #lvup .lt3{font-size:11px;margin-top:16px;opacity:0;transition:opacity .4s .9s;color:#7fa58c}
+  #lvup.pop .lt0,#lvup.pop .lt2,#lvup.pop .lt3{opacity:1}
+  #lvup.pop .lt1{opacity:1;transform:none}
+  #lvup.hatch .lt1{color:#ffffff;text-shadow:0 0 16px rgba(255,180,220,.9)}
+  body:not(.land) #lvup{flex-direction:column;text-align:center}
   /* 타이틀 */
   #title{background:rgba(2,4,8,.62)}
   .credit{margin-top:14px;font:9px/1.6 var(--mono);color:rgba(143,181,155,.55)}
@@ -332,6 +350,7 @@
 </div>
 <!-- 아이템 · 히든 에그 발견 -->
 <div class="overlay hidden" id="found"></div>
+<div class="overlay hidden" id="lvup"></div>
 
 <!-- 도감 -->
 <div class="overlay hidden" id="dex">
@@ -6310,6 +6329,47 @@ const LIFE = (() => {
     ov.classList.remove("hidden");
   }
   $("#found").addEventListener("click", () => $("#found").classList.add("hidden"));
+  /* ---- 레벨업 이벤트 ---- */
+  function levelUp(from, to, th){
+    const ov = $("#lvup"), hatch = to === HATCH;
+    ov.className = "overlay" + (hatch ? " hatch" : "");
+    ov.innerHTML = `<div class="lvStage"><canvas class="lvRays" id="lvRays" width="640" height="640"></canvas><canvas id="lvEgg"></canvas></div>
+      <div class="lvTxt"><div class="lt0">${th ? `${th.icon} ${esc(th.name)} 테마 클리어!` : ""}</div>
+      <div class="lt1">${hatch ? "HATCH!" : "LEVEL UP!"}</div>
+      <div class="lt2">LV.${from} ${STNAME[from - 1]} <span>▶</span> <b>LV.${to} ${STNAME[to - 1]}</b></div>
+      <div class="lt3">${hatch ? "알에서 무언가 태어났어요!" : "누르면 계속해요"}</div></div>`;
+    const r = $("#lvRays").getContext("2d"); r.translate(320, 320);
+    for (let i = 0; i < 18; i++){ r.rotate(TAU / 18); r.fillStyle = i % 2 ? "rgba(255,220,120,.13)" : "rgba(255,255,255,.06)"; r.beginPath(); r.moveTo(0, 0); r.lineTo(320, -40); r.lineTo(320, 40); r.fill(); }
+    const el = $("#lvEgg"), g = el.getContext("2d"); el.width = el.height = 440;
+    const T0 = performance.now(), SHAKE = hatch ? 2.2 : 1.4; let flashed = false, done = false;
+    // 소리: 덜덜 떨리며 올라가는 소리 → 펑 → 팡파레
+    for (let k = 0; k < 10; k++) tone(220 + k * 45, k * SHAKE / 10, .06, .03, "square");
+    tone(80, 0, SHAKE, .03, "sawtooth");
+    function frame2(){
+      const u = (performance.now() - T0) / 1000;
+      g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, 440, 440);
+      if (u < SHAKE){
+        const k = u / SHAKE, amp = Math.round(k * k * 8);
+        g.translate(((ANI + (u * 30 | 0)) % 2 ? 1 : -1) * amp, 0);
+        drawEgg(g, 440, 440, { stage: from });
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        g.fillStyle = "#ffffff"; for (let i = 0; i < 10; i++){ const a = i * 0.63 + u * 2, d = 200 * (1 - k) + 20; g.fillRect(220 + Math.cos(a) * d, 220 + Math.sin(a) * d, 6, 6); }
+      } else {
+        if (!flashed){ flashed = true; ov.classList.add("pop");
+          tone(60, 0, .4, .08, "sawtooth"); [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, .5, .035, "square"));
+          (hatch ? [784, 988, 1175, 1568, 1319, 1568] : [1047, 1319, 1568]).forEach((f, i) => tone(f, 0.55 + i * 0.13, .35, .03, "triangle"));
+          setTimeout(() => { done = true; }, 900); }
+        const v = u - SHAKE, sc = 1 + 0.35 * Math.exp(-v * 5) * Math.cos(v * 18);
+        g.translate(220, 220); g.scale(sc, sc); g.translate(-220, -220);
+        drawEgg(g, 440, 440, { stage: to });
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        if (v < 0.35){ g.fillStyle = `rgba(255,255,255,${1 - v / 0.35})`; g.fillRect(0, 0, 440, 440); }
+      }
+      if (!ov.classList.contains("hidden")) requestAnimationFrame(frame2);
+    }
+    ov.onclick = () => { if (done){ ov.classList.add("hidden"); renderTitle(); } };
+    ov.classList.remove("hidden"); requestAnimationFrame(frame2);
+  }
   function giveItem(id, c, r){
     if (c !== undefined) burst(c, r, 28, 14, "*+·✦", ["#ffd34d", "#ff8fb0", "#7fd0ff"]);
     if (GOT.has(id)){ toast("🎁 이미 찾은 선물 상자예요"); return; }
@@ -6358,15 +6418,15 @@ const LIFE = (() => {
   const CIRCLE_OFF = new Set(Object.keys(TR).filter(k => TR[k].some(x => x.a === "circle")));
   // 바뀐 동작에 맞게 도감 설명도 바꿔요
   const DESC = {
-    lab: { prof: "문을 똑똑똑 세 번 두드렸더니 교수님이 빼꼼" }, santa: { peek: "작업장을 똑똑똑 두드리니 창문에 누가 나타났어요" },
-    alley: { dog: "쓰레기봉투를 꾹 눌렀더니 강아지가 냄새 맡고 왔어요" }, rooftop: { mate: "옥탑방 문을 세 번 두드렸더니 룸메이트가 나왔어요", moon: "달을 꾹 누르고 있었더니 달이 웃었어요" },
-    grave: { owl: "비석을 꾹 눌렀더니 부엉이 눈이 빛났어요", crypt: "납골당을 똑똑똑 두드렸더니 유령이 나왔어요" },
-    country: { dog: "할머니 집을 세 번 두드리니 강아지가 달려왔어요" }, library: { cat: "책장을 꾹 눌렀더니 고양이가 책장 위를 걸어요" },
-    ceremony: { geese: "풍선을 꾹 눌렀더니 거위들이 행진해요", scroll: "학위증을 옆으로 쓸어 펼쳤어요" },
-    pixel: { bird: "구름을 꾹 눌렀더니 새가 날아왔어요", oneup: "하트를 세 번 톡톡톡 — 1UP!" }, kaist: { raccoon: "덤불을 세 번 톡톡톡 — 너구리가 나왔어요" },
-    tarot: { cat: "낡은 책을 꾹 눌렀더니 검은 고양이가 걸어와요", hour: "모래시계를 아래로 쓸어 뒤집었어요" },
-    tennis: { pigeon: "벤치를 톡톡톡 두드리니 비둘기가 내려앉았어요", cloud: "구름을 꾹 눌러 붙잡았어요" },
-    cathedral: { dove: "장미창을 꾹 눌렀더니 비둘기가 날아들었어요", choir: "성가대석을 꾹 누르니 노래가 울려요" },
+    lab: { prof: "문을 똑똑똑 세 번 두드리고, 교수님이 빼꼼하면 톡" }, santa: { peek: "작업장을 똑똑똑 두드리고, 창문에 나타난 얼굴을 톡" },
+    alley: { dog: "쓰레기봉투를 꾹 누르고, 냄새 맡고 온 강아지를 톡" }, rooftop: { mate: "옥탑방을 세 번 두드리고, 나온 룸메이트를 톡", moon: "달을 꾹 누르고 있었더니 달이 웃었어요" },
+    grave: { owl: "비석을 꾹 누르고, 눈이 빛나는 부엉이를 톡", crypt: "납골당을 똑똑똑 두드렸더니 유령이 나왔어요" },
+    country: { dog: "할머니 집을 세 번 두드리고, 달려온 강아지를 톡" }, library: { cat: "책장을 꾹 누르고, 책장 위를 걷는 고양이를 톡" },
+    ceremony: { geese: "풍선을 꾹 누르고, 행진하는 거위를 톡", scroll: "학위증을 옆으로 쓸어 펼쳤어요" },
+    pixel: { bird: "구름을 꾹 누르고, 날아온 새를 톡", oneup: "하트를 세 번 톡톡톡 — 1UP!" }, kaist: { raccoon: "덤불을 세 번 톡톡톡, 나온 너구리를 톡" },
+    tarot: { cat: "낡은 책을 꾹 누르고, 걸어온 검은 고양이를 톡", hour: "모래시계를 아래로 쓸어 뒤집었어요" },
+    tennis: { pigeon: "벤치를 톡톡톡 두드리고, 내려앉은 비둘기를 톡", cloud: "구름을 꾹 눌러 붙잡았어요" },
+    cathedral: { dove: "장미창을 꾹 누르고, 날아든 비둘기를 톡", choir: "성가대석을 꾹 누르니 노래가 울려요" },
     card: { deer: "루돌프 코를 꾹 눌러 반짝이게 했어요" }, horror: { clock: "멈춘 시계를 꾹 눌렀더니 다시 움직여요" },
     arcade: { boss: "보스를 세 번 연속 공격했어요" }, backalley: { cctv: "CCTV를 꾹 눌렀더니 빨간 불이 깜빡여요" }, opera: { mask: "가면을 꾹 눌렀더니 표정이 바뀌었어요" },
   };
@@ -6492,7 +6552,7 @@ const LIFE = (() => {
     return h;
   }
   const giftOf = id => { const l = ITEMS.filter(x => x.map === id); return l.length ? { n: l.length, got: l.filter(x => GOT.has(x.id)).length } : null; };
-  return { drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
+  return { levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
 })();
 
 
@@ -6505,7 +6565,7 @@ function findEgg(id, c, r){
   const lv0 = LIFE.level();
   set.add(id);
   localStorage.setItem(LS("found." + M.id), JSON.stringify([...set]));
-  if (LIFE.level() > lv0) setTimeout(() => toast(LIFE.level() === LIFE.HATCH ? "🐣 알이 부화했어요! 첫 화면에서 확인해 보세요" : `${themeOf(M.id).icon} ${themeOf(M.id).name} 테마 클리어! 알이 LV.${LIFE.level()}로 자랐어요`), 1400);
+  if (LIFE.level() > lv0){ const th = themeOf(M.id); setTimeout(() => LIFE.levelUp(lv0, LIFE.level(), th), 1700); }
   $("#eggName").textContent = `${e.icon} ${e.name}`;
   $("#eggDesc").textContent = e.desc;
   $("#eggCount").textContent = `${String(set.size).padStart(2, "0")} / ${M.eggs.length}`;

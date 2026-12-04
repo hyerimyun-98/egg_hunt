@@ -6992,7 +6992,7 @@ const LIFE = (() => {
       const itemBtn = (it, gr) => {
         const ok = GOT.has(it.id), on = ok && (WEAR[it.kind] === it.id || (it.kind === "st" && WEAR.st.includes(it.id)));
         const b = document.createElement("div"); b.className = "dit" + (ok ? (on ? " on" : "") : " lock");
-        b.appendChild(thumb(it.px, !ok)); b.insertAdjacentHTML("beforeend", `${ok ? it.name : "???"}<small>${ok ? KIND[it.kind] : it.hint || KIND[it.kind]}</small>`);
+        b.appendChild(thumb(it.px, !ok)); b.insertAdjacentHTML("beforeend", `${ok ? it.name : "???"}<small>${KIND[it.kind]}</small>`);
         if (ok) b.onclick = () => { wearToggle(it); blip(); renderDeco(); renderTitle(); };
         gr.appendChild(b);
       };

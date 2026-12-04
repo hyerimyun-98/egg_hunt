@@ -143,23 +143,23 @@
   #decoEgg{width:190px;height:190px;display:block}
   .decoCap{font:11px/1.6 var(--kr);color:#8fb59b;text-align:center;margin-top:6px}
   .decoCap b{display:block;color:var(--gold);font-weight:500;font-size:12px}
-  .decoR{flex:1;min-width:0;overflow:auto}
+  .decoR{flex:1;min-width:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
   body.land .decoR{max-height:calc(100vh - 100px)}
   body.land .decoBody{overflow:hidden}
   .tabs{display:flex;gap:6px;margin:4px 0 10px}
   .tab{flex:1;padding:8px;border:2px solid rgba(140,255,170,.22);background:rgba(8,14,11,.8);color:#8fb59b;font:13px var(--kr);cursor:pointer}
   .tab.on{border-color:var(--gold);color:var(--gold)}
   .dsec{font:11px var(--kr);color:#8fb59b;margin:10px 0 6px}
-  .dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .dit{border:1px solid rgba(140,255,170,.2);background:rgba(10,20,14,.75);padding:6px 3px 5px;text-align:center;cursor:pointer;font:10px var(--kr);color:#dfffe9;position:relative}
-  .dit canvas{display:block;margin:0 auto 3px;width:44px;height:32px}
+  .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;min-width:0}
+  .dit{border:1px solid rgba(140,255,170,.2);background:rgba(10,20,14,.75);padding:6px 3px 5px;text-align:center;cursor:pointer;font:10px var(--kr);color:#dfffe9;position:relative;min-width:0;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all}
+  .dit canvas{max-width:100%;display:block;margin:0 auto 3px;width:44px;height:32px}
   .dit canvas.rth{width:52px;height:52px;image-rendering:pixelated}
   .dit .em{display:block;font-size:20px;line-height:32px;height:32px}
   .dit small{display:block;color:#7fa58c;font-size:9px;margin-top:2px}
   .dit.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,211,77,.4);color:var(--gold)}
   .dit.lock{cursor:default;opacity:.45}
   .dit.lock .em,.dit.lock canvas{filter:grayscale(1) brightness(.25)}
-  .fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;min-width:0}
   .fgrid .dit canvas{width:72px;height:64px}
   .fgrid .dit{font-size:12px;padding:8px 4px}
   body.land .decoBody{max-height:calc(100vh - 110px)}
@@ -4076,7 +4076,7 @@ const LIBRARY = (() => {
       if (Math.abs(b.c - (L.cart.c + 4)) < 8 && Math.abs(b.r - L.cart.r) < 5){ S.returned = true; findEgg("return", L.cart.c + 4, L.cart.r); tone(880, 0, .1, .03); }
       else { b.c = L.lamps[2] + 4; b.r = L.desk.r - 1; blip(); }
     },
-    step(dt){ if (S.cat){ S.cat.x += dt * 4; if (S.cat.x > L.shR.c1 + 6) S.cat.x = L.shL.c0; } },
+    step(dt){ if (S.cat){ const d = S.cat.d || 1, x0 = L.shL.c0, x1 = L.shL.c1 - 7; S.cat.x += dt * 4 * d; if (S.cat.x > x1){ S.cat.x = x1; S.cat.d = -1; } else if (S.cat.x < x0){ S.cat.x = x0; S.cat.d = 1; } } },
     under(){
       L.lamps.forEach((c, k) => { if (S.lamps[k]) radial((c + 2) * cw, (L.desk.r - 2) * ch, cw * 10, "rgba(255,220,130,.22)"); });
       radial((L.win.c + L.win.w / 2) * cw, (L.win.top + L.win.h / 2) * ch, cw * 18, "rgba(120,150,220,.08)");
@@ -4104,7 +4104,7 @@ const LIBRARY = (() => {
       put(L.red, L.redShelf, -59.4, "|", "#ff3b3b", O.REDBOOK); put(L.red, L.redShelf - 1, -59.4, "|", "#ff3b3b", O.REDBOOK);
       if (S.secret){ frameBox(L.red - 3, L.redShelf - 5, 8, 7, -59.3, "#ffd36b", O.REDBOOK); text(L.red - 2, L.redShelf - 3, -59.2, " ?? ", "#ffd36b", O.REDBOOK, 1); }
       // 고양이 (책장 위)
-      if (S.cat) sprite(["/\\_/\\", "(=^.^)~"], S.cat.x, L.shTop - 2, -58, (chh) => chh === "^" ? "#ffe680" : "#d8c0a0", O.CAT, S.catFound ? 1 : 0);
+      if (S.cat) sprite((S.cat.d || 1) > 0 ? ["/\\_/\\", "(=^.^)~"] : [" /\\_/\\", "~(^.^=)"], S.cat.x, L.shTop - 2, -58, (chh) => chh === "^" ? "#ffe680" : "#d8c0a0", O.CAT, S.catFound ? 1 : 0);
       // 긴 책상 + 스탠드 + 학생
       const dk = L.desk;
       hline(dk.c0, dk.c1, dk.r, -30, "=", "#9a7a58", O.DESK); vline(dk.c0 + 1, dk.r + 1, G, -30, "|", "#7a5a40"); vline(dk.c1 - 1, dk.r + 1, G, -30, "|", "#7a5a40");
@@ -4632,6 +4632,7 @@ PIXEL.music = (() => {
    ============================================================ */
 const ARCADE = (() => {
   const O = { SCREEN:1, COIN:2, SLOT:3, START:4, FIRE:5, UFO:6, STICK:7, HI:8, BOSS:9, QMARK:10, CAB:11, SIDE:12 };
+  const BOSS_HP = 15;
   const ALIENS = [["/o\\", "^ ^"], ["{=}", "/ \\"], ["<w>", "' '"]];
   const ACOL = ["#ff6ad0", "#7fdcff", "#9dff6a"];
   const BOSS = ["  .-^^-.  ", " /(O)(O)\\ ", "|  ====  |", " \\/\\/\\/\\/ "], BOSS_HAPPY = ["  .-^^-.  ", " /(^)(^)\\ ", "|  \\__/  |", " \\/\\/\\/\\/ "];
@@ -4655,7 +4656,7 @@ const ARCADE = (() => {
     holds: { [O.HI]: 1.4 },
     drags: { [O.COIN]: true },
     canDrag(){ return !S.credit; },
-    reset(){ return { _taps: {}, coin: null, credit: 0, play: 0, shots: [], kills: 0, boom: null, shootFound: false, ufo: { x: -20, next: 6, hit: 0 }, roll: 0, rollFound: false, hi: 0, tilt: 0, warp: 0, boss: 0, demo: 0, demoFound: false, ax: 0, adir: 1 }; },
+    reset(){ return { _taps: {}, coin: null, credit: 0, play: 0, shots: [], kills: 0, boom: null, shootFound: false, ufo: { x: -20, next: 6, hit: 0 }, roll: 0, rollFound: false, hi: 0, tilt: 0, warp: 0, boss: 0, demo: 0, demoFound: false, ax: 0, adir: 1, bhp: BOSS_HP, bhit: 0, bdown: 0 }; },
     metrics(){ fs = clamp(Math.round(Math.min(W / 118, H / 78)), 7, 12); },
     layout(){
       const r = rng(1983), nr = narrow(), vis = Math.floor(W / cw);
@@ -4668,6 +4669,9 @@ const ARCADE = (() => {
       L.slotC = L.mid - 5; L.slotR = L.panelR + 6;
       L.shipR = L.bot - 3;
       L.bossC = L.mid - 5; L.bossR = L.top + 4;
+      // 외계인 편대가 화면 안에서만 움직이게: 편대 폭 + 좌우로 움직일 여유
+      L.nA = Math.max(3, Math.floor((L.sc1 - L.sc0 - 6) / 7) - 1); L.FW = (L.nA - 1) * 7 + 3;
+      L.amp = Math.max(1, Math.min((L.sc1 - L.sc0) * 0.18, (L.sc1 - L.sc0 - 4 - L.FW) / 2));
       if (!S.coin) S.coin = { c: Math.max(2, L.sc0 - (nr ? 0 : 16)), r: Math.min(rows - 2, G + 2) };
       stars = Array.from({ length: Math.round((L.sc1 - L.sc0) * (L.bot - L.top) / 18) }, () => ({ c: L.sc0 + 1 + r() * (L.sc1 - L.sc0 - 2), r: L.top + 1 + r() * (L.bot - L.top - 2), v: 2 + r() * 6 }));
       carpet = Array.from({ length: Math.round(cols * (rows - G) / 6) }, () => ({ c: r() * cols, r: G + 1 + r() * (rows - G), ch: "*+.o~"[(r() * 5) | 0], col: ["#ff6ad0", "#7fdcff", "#ffd34d", "#9dff6a", "#b78bff"][(r() * 5) | 0] }));
@@ -4709,8 +4713,15 @@ const ARCADE = (() => {
       else { k.r = Math.min(rows - 2, L.G + 2); blip(); }
     },
     step(dt){
-      S.ax += S.adir * dt * 3; if (Math.abs(S.ax) > (L.sc1 - L.sc0) * 0.18) S.adir *= -1;
-      for (const s of S.shots) s.r -= dt * 30; S.shots = S.shots.filter(s => s.r > L.top + 1);
+      S.ax += S.adir * dt * 3; if (S.ax > L.amp){ S.ax = L.amp; S.adir = -1; } else if (S.ax < -L.amp){ S.ax = -L.amp; S.adir = 1; }
+      for (const s of S.shots) s.r -= dt * 30;
+      // 보스 맞히기: 게임을 시작한 뒤에만. 다 깎으면 쓰러지고 선물이 나와요
+      if (S.play && !S.bdown){ const bc = L.bossC + 5 + S.ax * 0.3;
+        for (const s of S.shots) if (!s.hit && s.r <= L.bossR + 3 && Math.abs(s.c - bc) < 5.5){ s.hit = true; S.bhp--; S.bhit = t; tone(220 + S.bhp * 30, 0, .05, .03, "square");
+          if (S.bhp <= 0){ S.bdown = t; S.boom = { c: bc - 2, r: L.bossR + 1, t0: t }; tone(90, 0, .6, .06, "sawtooth"); melody([523, 659, 784, 1047, 1319], 0.09, "square", 0.03);
+            setTimeout(() => { if (M.id === "arcade" && !LIFE.GOT.has("antenna")) LIFE.giveItem("antenna", Math.round(bc), L.bossR + 2); }, 900); } } }
+      if (S.bdown && t - S.bdown > 6){ S.bdown = 0; S.bhp = BOSS_HP; }
+      S.shots = S.shots.filter(s => s.r > L.top + 1 && !s.hit);
       const u = S.ufo; if (u.x < -15 && t > u.next){ u.x = L.sc0 + 1; u.hit = 0; }
       if (u.x >= -15){ u.x += dt * 10; if (u.x > L.sc1 - 6){ u.x = -20; u.next = t + 9; } }
       for (const s of stars){ s.r += dt * s.v * (S.warp && t - S.warp < 4 ? 6 : 1); if (s.r > L.bot - 1) s.r = L.top + 1; }
@@ -4739,11 +4750,14 @@ const ARCADE = (() => {
       text(L.mid - textW(hiTxt) / 2 + sh, top + 1, -44, hiTxt, S.hi ? "#ffd34d" : "#ff6a6a", O.HI, S.hi ? 1 : 0);
       text(s1 - 10 + sh, top + 1, -44, `CREDIT ${S.credit}`, "#9dff6a", O.SCREEN);
       // 보스
-      sprite(S.boss ? BOSS_HAPPY : BOSS, L.bossC + Math.round(S.ax * 0.3) + sh, L.bossR, -43, (chh) => chh === "O" || chh === "^" ? "#ffd34d" : "#ff5a7a", O.BOSS, 1);
+      if (!S.bdown){ const fl = S.bhit && t - S.bhit < 0.12;
+        sprite(S.boss ? BOSS_HAPPY : BOSS, L.bossC + Math.round(S.ax * 0.3) + sh + (fl ? 1 : 0), L.bossR, -43, (chh) => fl ? "#ffffff" : chh === "O" || chh === "^" ? "#ffd34d" : "#ff5a7a", O.BOSS, 1);
+        if (S.play){ const bw = 10, f = Math.max(0, S.bhp) / BOSS_HP; for (let i = 0; i < bw; i++) put(L.bossC + i + Math.round(S.ax * 0.3) + sh, L.bossR - 1, -42.5, i < Math.ceil(f * bw) ? "▮" : "▯", f > 0.4 ? "#ff5a7a" : "#ffd34d", 0, 1); } }
+      else if (t - S.bdown < 2.2){ const k2 = (t - S.bdown) * 6; for (let i = 0; i < 10; i++){ const a = i * 0.63; put(L.bossC + 5 + Math.cos(a) * k2 * 1.6 + sh, L.bossR + 2 + Math.sin(a) * k2 * 0.7, -42, "*#+"[i % 3], ["#ffd34d", "#ff5a7a", "#ffffff"][i % 3], 0, 1); } text(L.mid - 1, L.bossR + 1, -41.5, "K.O.", "#ffd34d", 0, 1); }
       // 외계인 편대
-      const ax = Math.round(S.ax), n = Math.max(4, Math.floor((s1 - s0 - 10) / 7));
+      const ax = Math.round(S.ax), n = L.nA, a0 = Math.round(L.mid - L.FW / 2);
       for (let rr = 0; rr < 3; rr++) for (let k = 0; k < n; k++){
-        const c = s0 + 5 + k * 7 + ax + sh, r0 = L.bossR + 6 + rr * 3;
+        const c = a0 + k * 7 + ax + sh, r0 = L.bossR + 6 + rr * 3;
         if (S.boom && rr === 1 && k === (n >> 1)) continue;
         sprite(ALIENS[rr].map(l => ((t * 2) | 0) % 2 ? l : l.replace(/\^|'|\//g, m => m === "^" ? "v" : m === "'" ? "." : "/")), c, r0, -43, ACOL[rr], O.SCREEN, 1);
       }
@@ -6441,6 +6455,7 @@ const LIFE = (() => {
     { id: "straw",    name: "밀짚모자",    map: "country",  kind: "hat", px: ["...ssss...", "..ssssss..", "..rrrrrr..", "sssssssssss", "SsSsSsSsSsS"] },
     { id: "shell",    name: "조개 목걸이", map: "sea",      kind: "neck", px: ["S.........S", ".S.......S.", "..S.....S..", "...S...S...", "....ppp....", "...pPpPp...", "...pPpPp...", "....ppp...."] },
     { id: "gradcap",  name: "학사모",      map: "ceremony", kind: "hat", px: ["....NNN....", "..NNNNNNN..", "NNNNNNNNNNy", "..NNNNNNN.y", "...NNNNN..y", "...NNNNN.yy"] },
+    { id: "antenna",  name: "외계인 더듬이", map: "arcade", bonus: true, kind: "hat", px: ["y.......y", "yy.....yy", ".b.....b.", "..b...b..", "ggggggggg", "gkgkgkgkg"] },
     { id: "crown",    name: "8비트 왕관",  map: "pixel",    kind: "hat", px: ["y....y....y", "yy..yyy..yy", "yyyyyyyyyyy", "yrryybyyggy", "yyyyyyyyyyy"] },
     { id: "band",     name: "땀 머리띠",   map: "tennis",   kind: "hat", px: ["wwwwwwwwwww", "rrrrrrrrrrr", "wwwwwwwwwww"] },
     { id: "mask",     name: "가면 장식",   map: "opera",    kind: "st",  px: [".yyyyyyyyy.", "yyyyyyyyyyy", "yykkyyykkyy", "yykkyyykkyy", ".yyyyyyyyy.", "..yy.y.yy..", "...yyyyy..."] },
@@ -6459,7 +6474,7 @@ const LIFE = (() => {
   ];
   const ITEM = Object.fromEntries(ITEMS.map(x => [x.id, x]));
   const GIFTS = ITEMS.filter(x => x.map), PLAYS = ITEMS.filter(x => x.play);
-  const giftGot = () => GIFTS.filter(x => GOT.has(x.id)).length;
+  const giftGot = () => GIFTS.filter(x => GOT.has(x.id)).length, lightGifts = () => GIFTS.filter(x => !x.bonus && GOT.has(x.id)).length;
   const KIND = { hat: "모자", neck: "목 장식", st: "스티커", bg: "배경", back: "날개" };
 
   /* ---- 저장 ---- */
@@ -6474,7 +6489,7 @@ const LIFE = (() => {
   /* ---- 빛: 맵 다 깨기 +1 · 테마 다 깨기 +2 · 선물 상자 +1. 키우는 알에만 들어가요 ---- */
   const LVP = load("lvp", {});
   const mapDone = id => FOUND[id].size === MAPBY[id].eggs.length;
-  const earned = () => MAPS.filter(m => mapDone(m.id)).length + 2 * THEMES.filter(th => th.maps.every(mapDone)).length + giftGot();
+  const earned = () => MAPS.filter(m => mapDone(m.id)).length + 2 * THEMES.filter(th => th.maps.every(mapDone)).length + lightGifts();
   const ptsOf = f => Math.min(NEED, LVP[f] || 0);
   const spent = () => Object.values(LVP).reduce((a, b) => a + b, 0);
   const stored = () => Math.max(0, earned() - spent());
@@ -7012,7 +7027,7 @@ const LIFE = (() => {
         const cat = Object.keys(over)[0], id = over[cat];
         let [x, y, w, h] = CROP[cat]; if (cat === "lamp" && id === "bulbs") [x, y, w, h] = [18, 0, 44, 9];
         const sc = Math.min(112 / w, 64 / h), cw2 = Math.round(w * sc), ch2 = Math.round(h * sc);
-        const c = document.createElement("canvas"); c.width = cw2 * 3; c.height = ch2 * 3; c.className = "rth"; c.style.cssText = `width:${cw2}px;height:${ch2}px`;
+        const c = document.createElement("canvas"); c.width = cw2 * 3; c.height = ch2 * 3; c.className = "rth"; c.style.cssText = `width:min(${cw2}px,100%);height:auto;aspect-ratio:${cw2}/${ch2}`;
         const g2 = c.getContext("2d"); g2.imageSmoothingEnabled = false;
         if (lock){ g2.fillStyle = "#10161a"; g2.fillRect(0, 0, c.width, c.height); return c; }
         const gb = roomBig.getContext("2d"); gb.imageSmoothingEnabled = false; drawRoom(gb, 320, 320, { over, noEgg: true });
@@ -7446,7 +7461,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
     ctx.restore();
   }
   const roomNote = id => { const p = PART_OF[id]; return p ? `🪟 알의 방 꾸미기 획득 · ${PARTS[p.cat].name} 「${p.it.name}」` : ""; };
-  return { roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
+  return { giveItem, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
 })();
 
 

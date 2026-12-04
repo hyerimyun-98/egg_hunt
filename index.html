@@ -6133,12 +6133,12 @@ const GARDEN = (() => {
       { id: "water",   icon: "🚿", name: "물 주기",         desc: "물뿌리개를 꾹 누르니 꽃밭에 물이 뿌려져요" },
       { id: "bfly",    icon: "🦋", name: "나비 잡기",       desc: "날아다니는 나비를 톡 잡았어요" },
       { id: "house",   icon: "🐦", name: "새집 노크",       desc: "새집을 톡톡 두드리니 아기 새가 빼꼼" },
-      { id: "snail",   icon: "🐌", name: "부끄럼쟁이 달팽이", desc: "달팽이를 아래로 쓸었더니 껍질 속으로 쏙" },
+      { id: "snail",   icon: "🐌", name: "부끄럼쟁이 달팽이", desc: "달팽이를 꾹 눌렀더니 껍질 속으로 쏙" },
       { id: "petal",   icon: "🌸", name: "꽃바람",          desc: "화면을 흔들었더니 꽃잎이 흩날려요" },
       { id: "wheel",   icon: "🎡", name: "바람개비",        desc: "화면을 세게 돌려 바람개비를 빙빙" },
       { id: "lights",  icon: "💡", name: "꼬마전구",        desc: "나무에 걸린 전구 줄을 위로 쓸어 불을 켰어요" },
     ],
-    holds: { [O.CAN]: 1.2 },
+    holds: { [O.CAN]: 1.2, [O.SNAIL]: 0.8 },
     drags: { [O.PEGG]: true, [O.CARROT]: true },
     canDrag(own){ return own === O.PEGG ? !S.basket : !S.carrotIn; },
     reset(){ return { _taps: {}, basket: 0, pegg: null, hidden: 0, tulip: 0, water: 0, bflyT: 0, house: 0, snail: 0, petal: 0, wheel: 0, wheelFound: false, lights: 0, carrot: null, carrotIn: 0, bunny: 0, bunnyFound: false }; },
@@ -6175,7 +6175,8 @@ const GARDEN = (() => {
       if (own === O.HOUSE && !S.house){ S.house = t; findEgg("house", L.houseC + 3, L.houseR + 2); tone(2093, 0, .08, .02, "sine"); tone(2349, .1, .08, .02, "sine"); }
       if (own === O.BUNNY && S.bunny && !S.bunnyFound){ S.bunnyFound = true; }
     },
-    onHold(own){ if (own === O.CAN && !S.water){ S.water = t; findEgg("water", L.canC + 3, L.canR); for (let i = 0; i < 8; i++) tone(rand(1500, 2500), i * 0.06, .05, .008, "sine"); } },
+    onHold(own){ if (own === O.SNAIL && !S.snail){ S.snail = t; findEgg("snail", L.snailC + 2, L.snailR); tone(300, 0, .2, .02, "triangle"); return; }
+      if (own === O.CAN && !S.water){ S.water = t; findEgg("water", L.canC + 3, L.canR); for (let i = 0; i < 8; i++) tone(rand(1500, 2500), i * 0.06, .05, .008, "sine"); } },
     tap(own, c, r){
       switch (own){
         case O.TULIP: tone(rand(700, 900), 0, .06, .02, "sine"); if (!S.tulip && recentTaps("tulip", 1.2) >= 3){ S.tulip = t; findEgg("tulip", L.tulipC + 2, L.tulipR); } break;

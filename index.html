@@ -4968,7 +4968,7 @@ KAIST.music = (() => {
    ??? — 오래된 컴퓨터 바탕화면 (살짝 기괴한 노스탤지어)
    ============================================================ */
 const DESKTOP = (() => {
-  const O = { NOOPEN:1, FILE:2, TRASH:3, STARTB:4, ERR:5, CLOCK:6, ICON:7, SAVER:8, NOTE:9, BG:10, MENU:11, PIC:12 };
+  const O = { NOOPEN:1, FILE:2, TRASH:3, STARTB:4, ERR:5, CLOCK:6, ICON:7, SAVER:8, NOTE:9, BG:10, MENU:11, PIC:12, HOURG:13 };
   const ICONS = [
     { k: "pc",    name: "내 컴퓨터",       art: [" ____ ", "|::::|", "|____|", " /__\\ "], col: "#c0c8d8" },
     { k: "pic",   name: "내 사진",         art: [" ____ ", "|o  ^|", "|_/\\_|", "      "], col: "#9fd8ff" },
@@ -5102,8 +5102,8 @@ const DESKTOP = (() => {
         text(p.c + e.w / 2 - 2, p.r + 5, -19.8 + i * 0.1, "[확인]", "#202020", O.ERR);
       }
       // 모래시계 커서 (회전)
-      for (let k = 0; k < 24; k++){ const y = k / 23 * 2 - 1, w = Math.abs(y) * 0.8 + 0.1; for (const sg of [-1, 1]){ P3(sg * w, y, 0, L.hX, L.hY, L.hR, 0); put(PX / cw, PY / ch, -10 + PZ, "|", "#ffffff", O.ICON); } }
-      P3(0, 0.6, 0, L.hX, L.hY, L.hR, 0); put(PX / cw, PY / ch, -9, ":", "#ffd34d", O.ICON, 1);
+      for (let k = 0; k < 24; k++){ const y = k / 23 * 2 - 1, w = Math.abs(y) * 0.8 + 0.1; for (const sg of [-1, 1]){ P3(sg * w, y, 0, L.hX, L.hY, L.hR, 0); put(PX / cw, PY / ch, -10 + PZ, "|", "#ffffff", O.HOURG); } }
+      P3(0, 0.6, 0, L.hX, L.hY, L.hR, 0); put(PX / cw, PY / ch, -9, ":", "#ffd34d", O.HOURG, 1);
       // 작업 표시줄
       for (let c = 0; c < cols; c++) put(c, tb, -5.1, " ", "#000");
       sprite([" #시작"], 1, tb, -4.9, (chh) => chh === "#" ? "#d83030" : "#101010", O.STARTB);
@@ -7426,7 +7426,7 @@ const LIFE = (() => {
   }
   const giftOf = id => { const l = ITEMS.filter(x => x.map === id); return l.length ? { n: l.length, got: l.filter(x => GOT.has(x.id)).length } : null; };
   sync();
-const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비","carrot":"눈사람","rabbit":"토끼","window":"창문","blizzard":"*","owl":"부엉이","aurora":"달","santa":"선물"},"card":{"open":"카드","deco":"오너먼트","star":"별","stock":"양말","bell":"종","ginger":"진저브레드","jack":"선물 상자","globe":"카드","deer":"루돌프","pop":"글자"},"santa":{"mail":"산타","bow":"선물","load":"선물","deer":"순록","elf":"요정","chim":"산타","aurora":"*","clock":"시계","peek":"작업장","fly":"썰매"},"hangang":{"fountain":"다리","ramen":"편의점","chicken":"휴대폰","duck":"오리배","subway":"다리","black":"남산타워","wish":"별똥별","fire":"불꽃","heart":"불꽃","fish":"강물"},"alley":{"kara":"노래방 간판","pot":"포장마차","soju":"소주병","umb":"우산","pole":"이발소 회전간판","sky":"*","vend":"자판기","puddle":"물웅덩이","dog":"쓰레기봉투","taxi":"*"},"rooftop":{"dish":"*","sockfly":"양말","sock":"양말","plant":"물뿌리개","plane":"비행기","moon":"달","kettle":"주전자","pigeon":"물탱크","stars":"별","mate":"옥탑방"},"horror":{"ghost":"손","clock":"시계","piano":"음악실","statue":"동상","swing":"그네","crows":"까마귀","hand":"손","eyes":"손","charm":"부적","redmoon":"달"},"grave":{"fire":"도깨비불","pump":"호박","coffin":"관","dance":"해골","flower":"무덤","owl":"비석","fog":"비석","crypt":"납골당","ghost":"유령","wolf":"달"},"hospital":{"404":"404호","light":"형광등","chair":"휠체어","knock":"401호","surg":"수술중 표시등","elev":"엘리베이터","iv":"링거","chart":"간호사실","foot":"발자국","exit":"비상구"},"backalley":{"thunder":"*","shadow":"검은 형체","lamp":"가로등","phone":"공중전화","torch":"손전등","cctv":"CCTV","door":"초인종","steps":"*","black":"*","rat":"쓰레기통"},"garden":{"basket":"색칠한 달걀","hidden":"풀숲","tulip":"튤립","water":"물뿌리개","bfly":"나비","house":"새집","snail":"달팽이","petal":"*","wheel":"바람개비","lights":"나무"},"sakura":{"depart":"꼬마 기차","whistle":"꼬마 기차","storm":"*","cross":"건널목","vend":"자판기","ticket":"매표소","lamp":"가로등","petal":"별 꽃잎","clock":"역 시계","sign":"역 이름판"},"park":{"fly":"풍선 장수","catch":"풍선","top":"관람차","wild":"회전목마","unicorn":"회전목마","popcorn":"팝콘 기계","birds":"참새","plush":"인형","hot":"열기구","music":"회전목마"},"sea":{"bottle":"유리병","letter":"유리병","keeper":"등대","dark":"등대","sos":"배","whale":"먼바다","crab":"바위","castle":"모래","wave":"먼바다","gull":"갈매기"},"country":{"melon":"수박","fan":"선풍기","coil":"모기향","heart":"논","frog":"개구리","dog":"할머니 집","milky":"*","persim":"감나무","pump":"펌프","grandma":"창문"},"lab":{"coffee":"커피","build":"키보드","accept":"논문","prof":"문","mol":"분자 모형","server":"서버","geese":"문","board":"화이트보드","dawn":"블라인드","flask":"빨간 플라스크"},"library":{"globe":"지구본","domino":"기울어진 책","lamps":"스탠드 1","shh":"정숙 팻말","secret":"빨간 책","return":"책상","wake":"학생","heart":"창문","cat":"책장","pages":"책장"},"ceremony":{"caps":"졸업생들","bouq":"꽃다발","photo":"카메라","speech":"마이크","ball":"풍선","scroll":"학위증","geese":"풍선","confetti":"*","spin":"학사모","shake":"학위증"},"kaist":{"goose":"거위","bread":"빵","ripple":"오리연못","fount":"분수","robot":"순찰 로봇","home":"연구실 창문","bike":"자전거","paper":"*","raccoon":"덤불","star":"별똥별"},"pixel":{"jump":"주인공","block":"! 블록","rush":"코인","slime":"슬라임","chest":"열쇠","flag":"깃대","warp":"별 문","oneup":"하트","glitch":"*","bird":"구름"},"arcade":{"coin":"동전 투입구","start":"100원 동전","shoot":"발사 버튼","ufo":"UFO","roll":"조이스틱","hiscore":"최고 기록","tilt":"오락기","warp":"*","boss":"보스","demo":"게임 화면"},"tennis":{"serve":"내 선수","ace":"날아가는 공","net":"네트","chair":"심판석","boy":"코트","mach":"볼머신","cloud":"구름","racket":"라켓","rain":"*","pigeon":"벤치"},"cathedral":{"rose":"장미창","candle":"봉헌 초","organ":"파이프 오르간","bell":"종 줄","conf":"고해소","dove":"장미창","choir":"성가대석","coin":"동전","dust":"*","door":"정문"},"opera":{"curtain":"붉은 막","cond":"지휘자","aria":"무대","chand":"샹들리에","rose":"박스석","bravo":"박스석","glass":"오페라 글라스","mask":"가면","shadow":"박스석","trap":"무대"},"studio":{"flip":"카메라","flash":"플래시","still":"의자","wink":"액자","develop":"인화지","dark":"암실 문","bell":"카운터 종","reel":"*","blur":"*","blinds":"창문"},"desktop":{"noopen":"열지마세요 폴더","trash":"숙제 파일","start":"시작 버튼","error":"오류창","clock":"시계","select":"아이콘","saver":"화면 보호기","hour":"*","crash":"*","memo":"메모장"},"tarot":{"ball":"수정구슬","moon":"첫 번째 카드","star":"두 번째 카드","tower":"세 번째 카드","fate":"수정구슬","candle":"촛불","cat":"낡은 책","shuffle":"*","amulet":"부적","hour":"모래시계"}};
+const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비","carrot":"눈사람","rabbit":"토끼","window":"창문","blizzard":"*","owl":"부엉이","aurora":"달","santa":"선물"},"card":{"open":"카드","deco":"오너먼트","star":"별","stock":"양말","bell":"종","ginger":"진저브레드","jack":"선물 상자","globe":"카드","deer":"루돌프","pop":"글자"},"santa":{"mail":"산타","bow":"선물","load":"선물","deer":"순록","elf":"요정","chim":"산타","aurora":"*","clock":"시계","peek":"작업장","fly":"썰매"},"hangang":{"fountain":"다리","ramen":"편의점","chicken":"휴대폰","duck":"오리배","subway":"다리","black":"남산타워","wish":"별똥별","fire":"불꽃","heart":"불꽃","fish":"강물"},"alley":{"kara":"노래방 간판","pot":"포장마차","soju":"소주병","umb":"우산","pole":"이발소 회전간판","sky":"*","vend":"자판기","puddle":"물웅덩이","dog":"쓰레기봉투","taxi":"*"},"rooftop":{"dish":"*","sockfly":"양말","sock":"양말","plant":"물뿌리개","plane":"비행기","moon":"달","kettle":"주전자","pigeon":"물탱크","stars":"별","mate":"옥탑방"},"horror":{"ghost":"손","clock":"시계","piano":"음악실","statue":"동상","swing":"그네","crows":"까마귀","hand":"손","eyes":"손","charm":"부적","redmoon":"달"},"grave":{"fire":"도깨비불","pump":"호박","coffin":"관","dance":"해골","flower":"무덤","owl":"비석","fog":"비석","crypt":"납골당","ghost":"유령","wolf":"달"},"hospital":{"404":"404호","light":"형광등","chair":"휠체어","knock":"401호","surg":"수술중 표시등","elev":"엘리베이터","iv":"링거","chart":"간호사실","foot":"발자국","exit":"비상구"},"backalley":{"thunder":"*","shadow":"검은 형체","lamp":"가로등","phone":"공중전화","torch":"손전등","cctv":"CCTV","door":"초인종","steps":"*","black":"*","rat":"쓰레기통"},"garden":{"basket":"색칠한 달걀","hidden":"풀숲","tulip":"튤립","water":"물뿌리개","bfly":"나비","house":"새집","snail":"달팽이","petal":"*","wheel":"바람개비","lights":"나무"},"sakura":{"depart":"꼬마 기차","whistle":"꼬마 기차","storm":"*","cross":"건널목","vend":"자판기","ticket":"매표소","lamp":"가로등","petal":"별 꽃잎","clock":"역 시계","sign":"역 이름판"},"park":{"fly":"풍선 장수","catch":"풍선","top":"관람차","wild":"회전목마","unicorn":"회전목마","popcorn":"팝콘 기계","birds":"참새","plush":"인형","hot":"열기구","music":"회전목마"},"sea":{"bottle":"유리병","letter":"유리병","keeper":"등대","dark":"등대","sos":"배","whale":"먼바다","crab":"바위","castle":"모래","wave":"먼바다","gull":"갈매기"},"country":{"melon":"수박","fan":"선풍기","coil":"모기향","heart":"논","frog":"개구리","dog":"할머니 집","milky":"*","persim":"감나무","pump":"펌프","grandma":"창문"},"lab":{"coffee":"커피","build":"키보드","accept":"논문","prof":"문","mol":"분자 모형","server":"서버","geese":"문","board":"화이트보드","dawn":"블라인드","flask":"빨간 플라스크"},"library":{"globe":"지구본","domino":"기울어진 책","lamps":"스탠드 1","shh":"정숙 팻말","secret":"빨간 책","return":"책상","wake":"학생","heart":"창문","cat":"책장","pages":"책장"},"ceremony":{"caps":"졸업생들","bouq":"꽃다발","photo":"카메라","speech":"마이크","ball":"풍선","scroll":"학위증","geese":"풍선","confetti":"*","spin":"학사모","shake":"학위증"},"kaist":{"goose":"거위","bread":"빵","ripple":"오리연못","fount":"분수","robot":"순찰 로봇","home":"연구실 창문","bike":"자전거","paper":"*","raccoon":"덤불","star":"별똥별"},"pixel":{"jump":"주인공","block":"! 블록","rush":"코인","slime":"슬라임","chest":"열쇠","flag":"깃대","warp":"별 문","oneup":"하트","glitch":"*","bird":"구름"},"arcade":{"coin":"동전 투입구","start":"100원 동전","shoot":"발사 버튼","ufo":"UFO","roll":"조이스틱","hiscore":"최고 기록","tilt":"오락기","warp":"*","boss":"보스","demo":"게임 화면"},"tennis":{"serve":"내 선수","ace":"날아가는 공","net":"네트","chair":"심판석","boy":"코트","mach":"볼머신","cloud":"구름","racket":"라켓","rain":"*","pigeon":"벤치"},"cathedral":{"rose":"장미창","candle":"봉헌 초","organ":"파이프 오르간","bell":"종 줄","conf":"고해소","dove":"장미창","choir":"성가대석","coin":"동전","dust":"*","door":"정문"},"opera":{"curtain":"붉은 막","cond":"지휘자","aria":"무대","chand":"샹들리에","rose":"박스석","bravo":"박스석","glass":"오페라 글라스","mask":"가면","shadow":"박스석","trap":"무대"},"studio":{"flip":"카메라","flash":"플래시","still":"의자","wink":"액자","develop":"인화지","dark":"암실 문","bell":"카운터 종","reel":"*","blur":"*","blinds":"창문"},"desktop":{"noopen":"열지마세요 폴더","trash":"숙제 파일","start":"시작 버튼","error":"오류창","clock":"시계","select":"아이콘","saver":"화면 보호기","hour":"모래시계","crash":"*","memo":"메모장"},"tarot":{"ball":"수정구슬","moon":"첫 번째 카드","star":"두 번째 카드","tower":"세 번째 카드","fate":"수정구슬","candle":"촛불","cat":"낡은 책","shuffle":"*","amulet":"부적","hour":"모래시계"}};
   /* ---- 힌트: 테마마다 맵 수만큼 ---- */
   const HUSED = load("hintUsed", {}), HINTED = load("hinted", {});
   let HINT = null;
@@ -7448,17 +7448,36 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
     if (!HINT || M.id === undefined) return;
     const T = performance.now() / 1000 - HINT.t0;
     if (T > 5 || FOUND[M.id].has(HINT.egg)){ HINT = null; return; }
-    let x = W / 2, y = H / 2, R = Math.min(W, H) * 0.42;
-    if (HINT.name !== "*"){ const o = (NAMES[M.id] || []).indexOf(HINT.name) + 1; let c0 = 1e9, c1 = -1, r0 = 1e9, r1 = -1;
-      if (o) for (let i = 0; i < NCELL; i++) if (owner[i] === o){ const c = i % cols, r = (i / cols) | 0; if (c < c0) c0 = c; if (c > c1) c1 = c; if (r < r0) r0 = r; if (r > r1) r1 = r; }
-      if (c1 >= 0){ x = (c0 + c1 + 1) / 2 * cw; y = (r0 + r1 + 1) / 2 * ch; R = Math.min(Math.max(cw * 5, Math.hypot((c1 - c0 + 1) * cw, (r1 - r0 + 1) * ch) * 0.55), Math.min(W, H) * 0.3); } }
     const a = T < 0.4 ? T / 0.4 : T > 4 ? 5 - T : 1, pul = 1 + Math.sin(T * 5) * 0.08;
+    // 이름이 붙은 물건의 칸들을 덩어리로 나눠서, 덩어리마다 동그라미를 그려요 (같은 물건이 여러 개면 여러 개)
+    let spots = [], cap = "";
+    if (HINT.name === "*"){ spots = [{ x: W / 2, y: H / 2, R: Math.min(W, H) * 0.42 }]; cap = "화면 어디서든 해 보세요"; }
+    else {
+      const o = (NAMES[M.id] || []).indexOf(HINT.name) + 1, seen = new Uint8Array(NCELL), comps = [];
+      if (o) for (let i = 0; i < NCELL; i++){
+        if (owner[i] !== o || seen[i]) continue;
+        let c0 = 1e9, c1 = -1, r0 = 1e9, r1 = -1, n = 0; const st = [i]; seen[i] = 1;
+        while (st.length){ const k = st.pop(), c = k % cols, r = (k / cols) | 0; n++; if (c < c0) c0 = c; if (c > c1) c1 = c; if (r < r0) r0 = r; if (r > r1) r1 = r;
+          for (let dr = -2; dr <= 2; dr++) for (let dc = -3; dc <= 3; dc++){ const cc = c + dc, rr = r + dr; if (cc < 0 || rr < 0 || cc >= cols || rr >= rows) continue; const q = rr * cols + cc; if (!seen[q] && owner[q] === o){ seen[q] = 1; st.push(q); } } }
+        comps.push({ c0, c1, r0, r1, n });
+      }
+      comps.sort((p, q) => q.n - p.n);
+      spots = comps.filter(cp => cp.n >= 2 || comps.length === 1).slice(0, 6).map(cp => ({ x: (cp.c0 + cp.c1 + 1) / 2 * cw, y: (cp.r0 + cp.r1 + 1) / 2 * ch,
+        R: Math.min(Math.max(cw * 5, Math.hypot((cp.c1 - cp.c0 + 1) * cw, (cp.r1 - cp.r0 + 1) * ch) * 0.55), Math.min(W, H) * 0.3) }));
+      if (!spots.length){ const lc = HINT.name.charCodeAt(HINT.name.length - 1) - 0xAC00; cap = `「${HINT.name}」${lc >= 0 && lc < 11172 && lc % 28 ? "이" : "가"} 나타나면 살펴보세요`; }
+      else if (spots.length > 1) cap = `반짝이는 「${HINT.name}」 중 하나예요`;
+    }
     ctx.save();
-    const gr = ctx.createRadialGradient(x, y, R * 0.6 * pul, x, y, R * 1.25 * pul); gr.addColorStop(0, "rgba(255,230,150,0)"); gr.addColorStop(0.5, `rgba(255,230,150,${0.22 * a})`); gr.addColorStop(1, "rgba(255,230,150,0)");
-    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, R * 1.3 * pul, 0, TAU); ctx.fill();
-    ctx.strokeStyle = `rgba(255,236,170,${0.55 * a})`; ctx.lineWidth = 2; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.arc(x, y, R * pul, T, T + TAU); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = `rgba(255,250,220,${a})`;
-    for (let k = 0; k < 8; k++){ const q = k / 8 * TAU + T * 1.2, s = (k + ((T * 6) | 0)) % 3 === 0 ? 4 : 2; const px = x + Math.cos(q) * R * pul, py = y + Math.sin(q) * R * pul; ctx.fillRect(px - s / 2, py - s * 1.5, s, s * 3); ctx.fillRect(px - s * 1.5, py - s / 2, s * 3, s); }
+    for (const { x, y, R } of spots){
+      const gr = ctx.createRadialGradient(x, y, R * 0.6 * pul, x, y, R * 1.25 * pul); gr.addColorStop(0, "rgba(255,230,150,0)"); gr.addColorStop(0.5, `rgba(255,230,150,${0.22 * a})`); gr.addColorStop(1, "rgba(255,230,150,0)");
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, R * 1.3 * pul, 0, TAU); ctx.fill();
+      ctx.strokeStyle = `rgba(255,236,170,${0.55 * a})`; ctx.lineWidth = 2; ctx.setLineDash([4, 6]); ctx.beginPath(); ctx.arc(x, y, R * pul, T, T + TAU); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = `rgba(255,250,220,${a})`;
+      for (let k = 0; k < 8; k++){ const q = k / 8 * TAU + T * 1.2, s = (k + ((T * 6) | 0)) % 3 === 0 ? 4 : 2; const px = x + Math.cos(q) * R * pul, py = y + Math.sin(q) * R * pul; ctx.fillRect(px - s / 2, py - s * 1.5, s, s * 3); ctx.fillRect(px - s * 1.5, py - s / 2, s * 3, s); }
+    }
+    if (cap){ const fz = clamp(Math.round(H / 26), 12, 18); ctx.font = `${fz}px ${FAM}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const tw = ctx.measureText("💡 " + cap).width + 28, bx = W / 2 - tw / 2, by = H * 0.8; ctx.fillStyle = `rgba(10,12,30,${0.85 * a})`; ctx.fillRect(bx, by - fz, tw, fz * 2); ctx.strokeStyle = `rgba(255,211,77,${0.8 * a})`; ctx.lineWidth = 1.5; ctx.strokeRect(bx + 0.5, by - fz + 0.5, tw - 1, fz * 2 - 1);
+      ctx.fillStyle = `rgba(255,240,200,${a})`; ctx.fillText("💡 " + cap, W / 2, by); }
     ctx.restore();
   }
   const roomNote = id => { const p = PART_OF[id]; return p ? `🪟 알의 방 꾸미기 획득 · ${PARTS[p.cat].name} 「${p.it.name}」` : ""; };
@@ -7818,7 +7837,7 @@ const NAMES = {
   pixel:    ["주인공", "! 블록", "코인", "슬라임", "열쇠", "보물상자", "깃대", "별 문", "하트", "새", "발판", "구름", "스프링", "성"],
   arcade:   ["게임 화면", "100원 동전", "동전 투입구", "1P 버튼", "발사 버튼", "UFO", "조이스틱", "최고 기록", "보스", "물음표", "오락기", "옆 오락기"],
   kaist:    ["거위", "빵", "오리연못", "분수", "순찰 로봇", "연구실 창문", "자전거", "연구동", "덤불", "별똥별", "벤치", "가로등", "자판기"],
-  desktop:  ["열지마세요 폴더", "숙제 파일", "휴지통", "시작 버튼", "오류창", "시계", "아이콘", "화면 보호기", "메모장", "", "시작 메뉴", "내 사진"],
+  desktop:  ["열지마세요 폴더", "숙제 파일", "휴지통", "시작 버튼", "오류창", "시계", "아이콘", "화면 보호기", "메모장", "", "시작 메뉴", "내 사진", "모래시계"],
   tennis:   ["내 선수", "상대 선수", "네트", "심판석", "테니스공", "꼬마", "볼머신", "구름", "라켓", "비둘기", "벤치", "코트", "날아가는 공", "나무", "철망", "조명탑"],
   cathedral:["장미창", "봉헌 초", "파이프 오르간", "종 줄", "고해소", "비둘기", "성가대석", "동전", "헌금함", "정문", "신자석", "제단", "기둥"],
   garden:   ["토끼 굴", "당근", "토끼", "바구니", "색칠한 달걀", "튤립", "물뿌리개", "나비", "새집", "달팽이", "바람개비", "꼬마전구", "풀숲", "나무", "울타리", "밤하늘"],

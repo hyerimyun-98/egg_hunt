@@ -7005,7 +7005,20 @@ const LIFE = (() => {
         const b = document.createElement("div"); b.className = "dit" + (ROOM.on === on ? " on" : ""); b.innerHTML = `<span class="em">${ic}</span>${nm}<small>${sm}</small>`;
         b.onclick = () => { ROOM.on = on; saveRoom(); blip(); renderDeco(); renderTitle(); }; g0.appendChild(b);
       }
-      const rthumb = (over, lock) => { const c = document.createElement("canvas"); c.width = c.height = 120; c.className = "rth"; const g2 = c.getContext("2d"); g2.imageSmoothingEnabled = false; if (lock){ g2.fillStyle = "#10161a"; g2.fillRect(0, 0, 120, 120); } else drawRoom(g2, 120, 120, { over, noEgg: true }); return c; };
+      // 창고 그림: 방 전체가 아니라 그 물건 부분만 크게 잘라서 보여줘요
+      const CROP = { view: [14, 6, 52, 28], curtain: [5, 0, 70, 38], floor: [13, 57, 54, 23], shelf: [3, 36, 54, 13], lamp: [62, 46.5, 18, 29.5], plant: [0, 50, 14, 26] };
+      const roomBig = document.createElement("canvas"); roomBig.width = roomBig.height = 320;
+      const rthumb = (over, lock) => {
+        const cat = Object.keys(over)[0], id = over[cat];
+        let [x, y, w, h] = CROP[cat]; if (cat === "lamp" && id === "bulbs") [x, y, w, h] = [18, 0, 44, 9];
+        const sc = Math.min(112 / w, 64 / h), cw2 = Math.round(w * sc), ch2 = Math.round(h * sc);
+        const c = document.createElement("canvas"); c.width = cw2 * 3; c.height = ch2 * 3; c.className = "rth"; c.style.cssText = `width:${cw2}px;height:${ch2}px`;
+        const g2 = c.getContext("2d"); g2.imageSmoothingEnabled = false;
+        if (lock){ g2.fillStyle = "#10161a"; g2.fillRect(0, 0, c.width, c.height); return c; }
+        const gb = roomBig.getContext("2d"); gb.imageSmoothingEnabled = false; drawRoom(gb, 320, 320, { over, noEgg: true });
+        const k = 320 / 80;
+        if (cat === "shelf"){ const hw = c.width / 2; g2.drawImage(roomBig, 3 * k, y * k, 27 * k, h * k, 0, 0, hw, c.height); g2.drawImage(roomBig, 50 * k, y * k, 27 * k, h * k, hw, 0, hw, c.height); }
+        else g2.drawImage(roomBig, x * k, y * k, w * k, h * k, 0, 0, c.width, c.height); return c; };
       const all = CATS.reduce((n, c) => n + PARTS[c].list.filter(it => it.map && partOk(it)).length, 0);
       const hd = document.createElement("div"); hd.className = "dsec"; hd.style.cssText = "color:#ffd34d"; hd.textContent = `맵을 하나 다 깰 때마다 방 꾸미기가 하나씩 생겨요 (${all} / ${MAPS.length})`; L0.appendChild(hd);
       for (const c of CATS){

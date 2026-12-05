@@ -193,6 +193,17 @@
   #found.item.sr{background:radial-gradient(circle at 36% 50%,rgba(255,158,240,.38),rgba(0,0,0,0) 42%),rgba(10,2,12,.9)}
   .epiBox{position:fixed;inset:0;z-index:60;cursor:pointer;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.85));display:flex;align-items:flex-end;justify-content:center}
   .epCap{max-width:680px;margin:0 20px 6vh;text-align:center;font-family:var(--kr)}
+  .epiBox.top{align-items:flex-start}.epiBox.top .epCap{margin:5vh 20px 0}
+  .epiBox.mid .epCap{bottom:50%;transform:translateY(50%)}.epiBox.mid .epT.mono{font-size:18px}
+  .dotRev{position:fixed;inset:0;z-index:58;transition:background .6s}.dotRev canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+  .drT{position:absolute;left:0;right:0;bottom:12vh;text-align:center;font:17px var(--kr);color:#fff3d8;text-shadow:0 0 10px rgba(0,0,0,.9);opacity:0;transition:opacity 1.2s}.drT.in{opacity:1}
+  #hroom{position:fixed;inset:0;z-index:20;background:#1a1228}#hroom.hidden{display:none}
+  #hroom .hrCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+  .hrBar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(20,12,30,.62);font-family:var(--kr);color:#fff3d8;font-size:13px}
+  .hrBar b{color:#ffd34d;font-weight:normal}.hrBar .hrN{color:#c8b8e8;font-size:12px}.hrBar .hrSp{flex:1}
+  .hrBar button{font:12px var(--kr);color:#fff3d8;background:rgba(255,255,255,.12);border:0;border-radius:12px;padding:5px 11px;cursor:pointer}.hrBar button:hover{background:rgba(255,255,255,.22)}
+  .hrTip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font:11px var(--kr);color:#fff3d8;background:rgba(20,12,30,.55);padding:4px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
+  .epiBox.song.songcap{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,6,20,.7))}.epiBox.song.songcap .epCap{opacity:1}.epiBox.songcap .epN,.epiBox.songcap .epS{display:none}
   .epDolls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
   .epNote{position:absolute;right:18px;bottom:14px;color:rgba(255,230,180,.7);font-size:18px;opacity:0;transition:opacity 1s;animation:epBob 1.6s ease-in-out infinite}
   @keyframes epBob{50%{transform:translateY(-5px)}}
@@ -203,6 +214,7 @@
   .efT{font-size:clamp(20px,4vw,30px);color:#fff3d8;letter-spacing:.06em;text-shadow:0 0 14px rgba(255,210,140,.45)}
   .efS{font:clamp(12px,2vw,15px)/1.6 var(--pixel);color:var(--gold);letter-spacing:.2em;margin:16px 0 8px}.efB{color:#c99bff;font-size:12px;margin-bottom:16px}
   .epT{color:#fff3d8;font-size:17px;line-height:1.7;text-shadow:0 0 10px rgba(0,0,0,.9),0 0 4px rgba(255,200,120,.5);opacity:0}
+  .epT.mono{color:#d6e2ff;font-size:16px;letter-spacing:.02em;text-shadow:0 0 10px rgba(0,0,0,.95),0 0 6px rgba(150,180,255,.45)}.epT.mono::before{content:"\"  ";opacity:.5}.epT.mono::after{content:"  \"";opacity:.5}
   .epT.in{animation:epIn 1.2s forwards}
   @keyframes epIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .epN{font:10px var(--mono);color:#c8b890;margin-top:10px;letter-spacing:.2em}
@@ -389,19 +401,19 @@
     <div class="tag">// find_all_the_eggs()</div>
     <label for="nick">닉네임</label>
     <input id="nick" type="text" maxlength="12" placeholder="예: 혜림" autocomplete="off">
-    <div class="btnRow"><button id="start" type="button"><span class="blinky">▶</span> PRESS START</button><button id="btnDeco" type="button">🎨 알 꾸미기</button></div>
+    <div class="btnRow"><button id="start" type="button"><span class="blinky">▶</span> PRESS START</button><button id="btnDeco" type="button">🏠 에그 헌터의 방</button></div>
     <div class="err" id="nickErr"></div>
     <div class="credit">Font: Galmuri11 © Lee Minseo · SIL Open Font License 1.1<br>Music: original · Carols, Bizet "Habanera" (public domain)</div>
     </div>
   </div>
   <div class="box scr hidden" id="scrTheme">
-    <div class="scrHead"><button type="button" class="back" data-go="name" aria-label="뒤로">‹</button><span>// select_theme()</span><span class="scrTools"><button type="button" data-act="deco">🎨 알 꾸미기</button><button type="button" data-act="set">⚙ 설정</button></span></div>
+    <div class="scrHead"><button type="button" class="back" data-go="name" aria-label="뒤로">‹</button><span>// select_theme()</span><span class="scrTools"><button type="button" data-act="deco">🏠 에그 헌터의 방</button><button type="button" data-act="set">⚙ 설정</button></span></div>
     <h2 class="scrT"><span id="hello"></span>테마를 골라 주세요</h2>
     <div class="themeGrid" id="themes"></div>
     <div class="resumeHint">▸ 빈 곳을 누르면 하던 게임으로 돌아가요</div>
   </div>
   <div class="box scr hidden" id="scrMap">
-    <div class="scrHead"><button type="button" class="back" data-go="theme" aria-label="뒤로">‹</button><span id="mapHead">// select_map()</span><span class="scrTools"><button type="button" data-act="deco">🎨 알 꾸미기</button><button type="button" data-act="set">⚙ 설정</button></span></div>
+    <div class="scrHead"><button type="button" class="back" data-go="theme" aria-label="뒤로">‹</button><span id="mapHead">// select_map()</span><span class="scrTools"><button type="button" data-act="deco">🏠 에그 헌터의 방</button><button type="button" data-act="set">⚙ 설정</button></span></div>
     <h2 class="scrT" id="mapT"></h2>
     <div class="maps" id="maps"></div>
     <div class="resumeHint">▸ 빈 곳을 누르면 하던 게임으로 돌아가요</div>
@@ -10340,8 +10352,8 @@ const HARD = (() => {
   const O = {}; K.forEach((k, i) => O[k] = i + 1); O.wall = 11; O.floor = 12; O.desk = 13; O.orb = 14;
   // [동작, 아이콘, 이름, 설명]  t3 세 번 톡 · dt 두 번 톡 · hold 꾹 · up/down 위아래로 쓸기 · side 옆으로 쓸기 · shake 흔들기 · circ 둘레에 동그라미
   const E = {
-    trophy: [["t3", "🏆", "운동회 트로피", "추억 선반을 세 번 두드렸더니 운동회 트로피가 반짝"], ["hold", "🥇", "황금 에그", "선반을 꾹 눌렀더니 맨 위 칸에 황금 에그가"],
-      ["down", "🎖", "떨어진 메달", "선반을 아래로 쓸었더니 메달이 짤랑"], ["side", "🧸", "숨은 장난감 칸", "선반을 옆으로 밀었더니 장난감 칸이 스르륵"], ["circ", "💫", "빙글빙글 팽이", "선반 둘레에 동그라미, 팽이가 빙글 돌아요"]],
+    trophy: [["t3", "🥚", "꿈틀 알", "알 보관함을 세 번 두드렸더니 맨 윗칸 알이 꿈틀"], ["hold", "🥇", "황금 에그", "보관함을 꾹 눌렀더니 맨 위 칸에 황금 에그가"],
+      ["down", "🏷", "떨어진 이름표", "보관함을 아래로 쓸었더니 이름표가 툭"], ["side", "🗄", "숨은 서랍", "보관함을 옆으로 밀었더니 서랍이 스르륵"], ["circ", "💫", "빙글빙글 알", "보관함 둘레에 동그라미, 알이 빙글 돌아요"]],
     radar: [["dt", "🎶", "오르골 멜로디", "오르골을 톡톡 두 번, 딩동댕 멜로디가 흘러요"], ["hold", "💃", "춤추는 인형", "오르골을 꾹 눌렀더니 인형이 천천히 빙글"],
       ["up", "🎵", "날아오르는 음표", "오르골을 위로 쓸었더니 음표가 둥실둥실"], ["side", "🔑", "태엽 감기", "오르골 태엽을 옆으로 감았어요"], ["shake", "✨", "반짝 오르골", "오르골을 흔들었더니 반짝이가 흩날려요"]],
     globe: [["t3", "🌐", "빙글 지구본", "장난감 지구본을 톡톡톡, 바다가 반짝여요"], ["hold", "📍", "우리 동네", "지구본을 꾹 눌렀더니 우리 동네에 빨간 점이"],
@@ -10356,8 +10368,8 @@ const HARD = (() => {
       ["up", "✨", "떠오른 프리즘", "프리즘을 위로 쓸었더니 공중에 둥실"], ["side", "🎨", "색 바꾸기", "프리즘을 옆으로 돌렸더니 방 색깔이 바뀌어요"], ["circ", "🪩", "빙글 무지개", "프리즘 둘레에 동그라미, 무지개가 방을 빙 돌아요"]],
     term: [["dt", "📺", "만화 시간", "브라운관 TV를 톡톡 두 번, 지직— 만화가 시작돼요"], ["down", "📓", "채널 돌리기", "화면을 아래로 내렸더니 채널이 바뀌어요"],
       ["side", "📡", "안테나 맞추기", "안테나를 옆으로 돌렸더니 화면이 또렷해요"], ["shake", "👾", "튀어나온 픽셀", "TV를 흔들었더니 픽셀 친구가 튀어나와요"], ["circ", "🔄", "지지직", "TV 둘레에 동그라미, 화면이 지지직 새로고침"]],
-    hat: [["t3", "🎩", "들썩 모자", "모자 걸이를 톡톡톡, 탐험 모자가 들썩"], ["hold", "🧥", "코트 주머니", "모자 걸이를 꾹 눌렀더니 코트 주머니에 에그가"],
-      ["up", "🪶", "휘날리는 깃털", "모자를 위로 쓸었더니 깃털이 휘날려요"], ["shake", "🔦", "떨어진 손전등", "모자 걸이를 흔들었더니 손전등이 툭"], ["circ", "🪃", "돌아온 부메랑", "모자 걸이 둘레에 동그라미, 부메랑이 휙 돌아와요"]],
+    hat: [["t3", "🎩", "들썩 모자", "옷장을 톡톡톡, 옷장 위 모자가 들썩"], ["hold", "🧥", "코트 주머니", "옷장을 꾹 눌렀더니 문이 열리고 코트 주머니에 에그가"],
+      ["up", "🪶", "휘날리는 깃털", "옷장을 위로 쓸었더니 깃털이 휘날려요"], ["shake", "🔦", "떨어진 손전등", "옷장을 흔들었더니 손전등이 툭"], ["circ", "🪃", "돌아온 부메랑", "옷장 둘레에 동그라미, 부메랑이 휙 돌아와요"]],
     vault: [["dt", "🍪", "과자 깡통", "보물 깡통을 톡톡 두 번, 달그락 소리가 나요"], ["hold", "🔓", "열린 뚜껑", "깡통 뚜껑을 꾹 눌렀더니 퐁 열려요"],
       ["up", "🔮", "쏟아지는 구슬", "깡통을 위로 기울였더니 구슬이 와르르"], ["side", "🃏", "숨은 딱지", "깡통을 옆으로 밀었더니 딱지가 쏙"], ["shake", "💎", "반짝 스티커", "깡통을 흔들었더니 반짝이 스티커가 달그락"]],
   };
@@ -10365,19 +10377,30 @@ const HARD = (() => {
   const has = (k, g) => E[k].some(e => e[0] === g);
   const KO = id => (id >= 1 && id <= K.length) ? K[id - 1] : null;
   const SND = { t3: [660, 880], dt: [523, 784], hold: [392, 587], up: [700, 1050], down: [440, 330], side: [600, 900], shake: [500, 750], circ: [784, 1175] };
-  const HU = (h, l, a) => `hsla(${((h % 360) + 360) % 360},78%,${l == null ? 76 : Math.min(92, l + 12)}%,${a == null ? 1 : a})`;  // 파스텔 무지개
+  // 단계마다 어린 시절 색이 바래 가요 (일지와 맞춰서): 0 여덟 살의 꿈 → 1 할머니 집 노을 → 2 해 질 녘 놀이터 → 3 비 오는 독서실 → 4 꺼지지 않는 형광등 → 5 다시 찾은 무지개
+  const SATS = [1, 1, 0.62, 0.3, 0.05, 1.1], LITS = [1, 1, 0.94, 0.84, 0.72, 1.04];
+  const HSTAGE = () => Math.min(5, Math.floor((typeof FOUND !== "undefined" && FOUND.hard ? FOUND.hard.size : 0) / 10));
+  const HU = (h, l, a) => { const sI = HSTAGE(); return `hsla(${((h % 360) + 360) % 360},${Math.round(78 * Math.min(1, SATS[sI]))}%,${(l == null ? 76 : Math.min(92, l + 12)) * LITS[sI]}%,${a == null ? 1 : a})`; };
   const stage = () => Math.min(5, Math.floor((FOUND.hard ? FOUND.hard.size : 0) / 10));
   function hit(k, g){
     const b = L.ob[k]; if (!b) return false;
     if (!has(k, g)){ S.nope = { k, t }; tone(180, 0, .08, .02, "triangle"); return false; }
     S.fx[k] = { g, t }; const before = stage(); findEgg(k + "_" + g, b.c + b.w / 2, b.r + 1);
     const f = SND[g]; tone(f[0], 0, .12, .025, "triangle"); tone(f[1], .1, .2, .02, "sine");
-    if (stage() > before){ S.up = t; setTimeout(() => melody([523, 659, 784, 1047, 1319, 1568], 0.09, "square", 0.025), 600); }
+    if (stage() > before){ S.up = t; const sN = stage(); setTimeout(() => { resize(); sN >= 2 && sN <= 4 ? melody([784, 698, 587, 523, 440], 0.16, "sine", 0.025) : melody([523, 659, 784, 1047, 1319, 1568], 0.09, "square", 0.025); }, 600); }
     return true;
   }
   const fxOn = (k, g, d) => S.fx[k] && S.fx[k].g === g && t - S.fx[k].t < (d || 2.5);
   const anyFx = (k, d) => S.fx[k] && t - S.fx[k].t < (d || 1.2);
-  const STNAME = ["희미한 꿈", "무지개가 떴어요", "구름 위 종이비행기", "비눗방울 둥둥", "오로라 자장가", "★ 원조 에그 헌터 ★"];
+  const STNAME = ["여덟 살의 꿈", "할머니 집 노을", "해 질 녘 놀이터", "비 오는 독서실", "꺼지지 않는 형광등", "★ 다시 찾은 무지개 ★"];
+  const BGS = [
+    "linear-gradient(180deg, #15112e 0%, #241c4a 38%, #46336e 58%, #7a5288 68%, #c48a9c 74.5%, #2c2140 75%, #1c1630 100%)",
+    "linear-gradient(180deg, #24183a 0%, #4a2a52 34%, #8a4a64 56%, #d07a6a 68%, #f2b080 74.5%, #3a2430 75%, #24161e 100%)",
+    "linear-gradient(180deg, #1e1a2c 0%, #34304a 40%, #5a4e62 60%, #8a7270 70%, #a8908a 74.5%, #2c2830 75%, #1e1c22 100%)",
+    "linear-gradient(180deg, #14181e 0%, #1e242c 40%, #2a323c 62%, #3a434e 74.5%, #1e2228 75%, #15181c 100%)",
+    "linear-gradient(180deg, #101112 0%, #17191b 45%, #1e2124 70%, #24282b 74.5%, #161718 75%, #0f1011 100%)",
+    "linear-gradient(180deg, #1a1440 0%, #2e2466 36%, #5a3f8e 56%, #9a62a8 67%, #f0a8b8 74.5%, #34264e 75%, #22183a 100%)",
+  ];
   return {
     id: "hard", name: "무지갯빛 꿈의 방", icon: "🌈", greet: "RAINBOW DREAM", hard: true,
     bg: "linear-gradient(180deg, #15112e 0%, #241c4a 38%, #46336e 58%, #7a5288 68%, #c48a9c 74.5%, #2c2140 75%, #1c1630 100%)",
@@ -10386,7 +10409,7 @@ const HARD = (() => {
     reset(){ return { _taps: {}, fx: {}, nope: null, up: 0 }; },
     metrics(){ fs = clamp(Math.round(Math.min(W / 100, H / 46)), 7, 13); },
     layout(){
-      const vis = Math.floor(W / cw), G = Math.round(rows * 0.74); L.vis = vis; L.G = G;
+      const vis = Math.floor(W / cw), G = Math.round(rows * 0.74); L.vis = vis; L.G = G; L.bg = BGS[stage()]; L.st = stage();
       const R = (c, r, w, h) => ({ c: Math.round(c), r: Math.round(r), w, h });
       L.ob = {
         neon: R(vis * 0.40, 4, 22, 3), trophy: R(vis * 0.03, G - 12, 11, 12), radar: R(vis * 0.17, 9, 11, 7), mapb: R(vis * 0.29, 9, 14, 7),
@@ -10395,6 +10418,7 @@ const HARD = (() => {
       };
     },
     spinTarget(){ return 0.25; },
+    filter(){ const st = stage(); return st === 5 ? "saturate(1.15)" : st >= 2 ? `saturate(${SATS[st]}) brightness(${st === 4 && Math.random() < 0.03 ? 0.8 : LITS[st]})` : ""; },
     tap(own, c, r){
       const k = KO(own); if (!k){ if (own) pop(c, r); return; }
       tone(300 + K.indexOf(k) * 40, 0, .04, .02, "square");
@@ -10424,30 +10448,38 @@ const HARD = (() => {
     draw(){
       const G = L.G, vis = L.vis, B = L.ob, T = t, st = stage(), n = FOUND.hard ? FOUND.hard.size : 0;
       const sp = 0.6 + st * 0.5;  // 단계가 오를수록 빨라져요
-      // ── 하늘: 반짝이는 별 (꿈결처럼 천천히)
-      for (let k = 0; k < 40; k++){ const x = (k * 53) % vis, y = (k * 29) % Math.max(4, G - 8), tw = Math.sin(T * (0.8 + k % 5 * 0.2) + k) > 0.3; if (tw) put(x, y, -97, k % 6 ? "·" : "+", HU(k * 40, 85, 0.35 + (k % 3) * 0.15), O.wall); }
-      // ── 무지개 아치 (단계마다 또렷해져요)
-      { const cx = vis / 2, by = G - 1, rx0 = vis * 0.46, ry0 = G * 0.92, al = 0.16 + st * 0.1;
-        for (let k = 0; k < 6; k++){ if (st < 2 && k % 2) continue; const rx = rx0 - k * 1.6, ry = ry0 - k * 0.9, n2 = Math.round(rx * 3.2);
-          for (let i = 0; i <= n2; i++){ const a = Math.PI * i / n2, x = cx - Math.cos(a) * rx, y = by - Math.sin(a) * ry; put(x, y, -96, "=", `hsla(${k * 50},85%,74%,${al})`, O.wall); } } }
-      // ── 둥실둥실 구름
+      const kid = st <= 1 || st === 5, fade = st === 2;   // 어린 시절(0·1)과 되찾은 뒤(5)엔 꿈처럼, 2부터 점점 잊혀 가요
+      // ── 하늘: 별 (어른이 될수록 줄어요)
+      const nStar = [40, 34, 22, 8, 0, 48][st];
+      for (let k = 0; k < nStar; k++){ const x = (k * 53) % vis, y = (k * 29) % Math.max(4, G - 8), tw = Math.sin(T * (0.8 + k % 5 * 0.2) + k) > 0.3; if (tw) put(x, y, -97, k % 6 ? "·" : "+", HU(k * 40, 85, 0.35 + (k % 3) * 0.15), O.wall); }
+      // ── 무지개 아치: 0·1 또렷 → 2 군데군데 끊겨요 → 3·4 사라져요 → 5 다시 떠요
+      if (st <= 2 || st === 5){ const cx = vis / 2, by = G - 1, rx0 = vis * 0.46, ry0 = G * 0.92, al = [0.32, 0.36, 0.16, 0, 0, 0.5][st];
+        for (let k = 0; k < 6; k++){ const rx = rx0 - k * 1.6, ry = ry0 - k * 0.9, n2 = Math.round(rx * 3.2);
+          for (let i = 0; i <= n2; i++){ if (fade && ((i * 7 + k * 13) % 5 < 2 || Math.sin(i * 0.3 + T * 0.4) > 0.6)) continue; const a = Math.PI * i / n2, x = cx - Math.cos(a) * rx, y = by - Math.sin(a) * ry; put(x, y, -96, "=", `hsla(${k * 50},85%,74%,${al})`, O.wall); } } }
+      // ── 구름: 0·1·5 둥실, 2 듬성듬성, 3 먹구름 + 빗줄기
       const CL = ["   .--.    ", " .(    ).  ", "(___.____)"];
-      for (let k = 0; k < 3 + Math.min(2, st); k++){ const x = ((k * vis * 0.37 + T * (0.6 + k * 0.25)) % (vis + 14)) - 12, y = 2 + (k * 5) % Math.max(3, G - 16) + Math.sin(T * 0.4 + k) * 0.6;
-        sprite(CL, x, y, -93, HU(320 + k * 20, 92, 0.35 + st * 0.05), 0); }
-      // ── 바닥: 포근한 러그 (파스텔 물결 무늬)
-      hline(0, cols, G, -91, "=", HU(T * 20, 80, 0.6), O.floor);
-      for (let r = G + 1; r < rows; r++){ const d = r - G; for (let c = 0; c < cols; c++){ const m = (c + d * 3 + Math.round(Math.sin(c / 6 + T * 0.6) * 2)) % 7; if (m === 0 || (d % 3 === 0 && c % 4 === 0)) put(c, r, -92, m === 0 ? "~" : ".", HU(c * 3 + d * 20 + T * 15, 78, 0.22 + st * 0.05), O.floor); } }
-      // ── 2단계+: 종이비행기
-      if (st >= 2) for (let k = 0; k < st - 1; k++){ const x = ((T * (3 + k) + k * vis / 3) % (vis + 10)) - 5, y = 5 + k * 4 + Math.sin(T * 1.2 + k) * 2; text(x, y, -56, "-=>", HU(k * 90 + 200, 88, 0.85), 0, 0); }
-      // ── 3단계+: 비눗방울
-      if (st >= 3) for (let k = 0; k < 14; k++){ const q = ((T * 0.12 + k / 14) % 1), x = (k * 41) % vis + Math.sin(T + k) * 2, y = G - 2 - q * (G - 2); put(x, y, -57, k % 3 ? "o" : "O", HU(k * 30 + T * 60, 85, 0.5 * (1 - q) + 0.2), 0, 1); }
-      // ── 4단계+: 파스텔 오로라 + 풍선
-      if (st >= 4){ for (let c = 0; c < cols; c++){ const y = Math.round(2 + Math.sin(c / 9 + T * 0.7) * 1.4 + Math.sin(c / 4 - T)); put(c, y, -59, "~", HU(c * 4 + T * 40, 82, 0.6), 0, 1); }
-        for (let k = 0; k < 4; k++){ const x = vis * (0.12 + k * 0.25), y = 7 + Math.sin(T * 0.8 + k * 1.7) * 1.5; text(x - 1, y, -57, "( )", HU(k * 80, 78), 0, 0); vline(x, y + 1, y + 4, -57, "|", "rgba(240,230,255,.4)", 0); } }
-      // ── 떠다니는 반짝이 (단계마다 늘어요)
-      for (let k = 0; k < 6 + st * 8; k++){ const x = (k * 37 + T * (1 + k % 5) * 0.8) % vis, y = (k * 17 + Math.sin(T * 0.5 + k) * 3 + rows) % (G - 2); put(x, y, -58, "✦*·+°"[k % 5], HU(k * 40 + T * 40, 86, 0.4 + (k % 3) * 0.15), 0, k % 5 === 0 ? 1 : 0); }
-      // ── 2단계+: 방을 도는 에그들
-      if (st >= 2) for (let k = 0; k < 2 + st; k++){ const a = T * 0.35 + k / (2 + st) * TAU, x = vis / 2 + Math.cos(a) * vis * 0.34, y = G * 0.48 + Math.sin(a) * G * 0.2; text(x - 1, y, -57, "(  )", HU(k * 60 + T * 40, 82, 0.5), 0, 0); }
+      if (st <= 3 || st === 5){ const nC = [4, 4, 2, 5, 0, 5][st];
+        for (let k = 0; k < nC; k++){ const x = ((k * vis * 0.37 + T * (0.6 + k * 0.25)) % (vis + 14)) - 12, y = 2 + (k * 5) % Math.max(3, G - 16) + Math.sin(T * 0.4 + k) * 0.6;
+          sprite(CL, x, y, -93, st === 3 ? "rgba(120,130,150,.55)" : HU(320 + k * 20, 92, 0.35 + (st === 5 ? 0.2 : 0)), 0); } }
+      if (st === 3) for (let k = 0; k < 46; k++){ const x = (k * 23) % vis, y = ((T * 14 + k * 7) % (G + 2)); put(x, y, -60, "|", "rgba(150,170,200,.35)", 0); }
+      // ── 4: 블라인드 그림자 + 벽시계 23:47 + 모니터 불빛
+      if (st === 4){ for (let r2 = 2; r2 < G - 4; r2 += 2) hline(Math.round(vis * 0.62), Math.round(vis * 0.98), r2, -92, "=", "rgba(150,160,170,.18)", O.wall);
+        text(Math.round(vis * 0.64), 9, -60, ((T | 0) % 2 ? "[ 23:47 ]" : "[ 23 47 ]"), "rgba(255,90,90,.75)", 0, 1);
+        radial(W * 0.62, H * 0.6, W * 0.35, "rgba(150,190,230,.07)"); }
+      // ── 3: 벽에 붙은 메모와 시계 (수능 D-100)
+      if (st === 3){ sprite(["+-------+", "| D-100 |", "+-------+"], Math.round(vis * 0.62), 9, -60, "rgba(230,220,170,.7)", 0); text(Math.round(vis * 0.5) - 2, 1, -60, "12:" + String(30 + ((T | 0) % 30)).padStart(2, "0"), "rgba(200,210,220,.6)", 0); }
+      // ── 바닥: 러그 (2부터 무늬가 흐려지고, 4엔 회색 사무실 카펫)
+      hline(0, cols, G, -91, "=", st === 4 ? "rgba(120,120,125,.6)" : HU(T * 20, 80, 0.6), O.floor);
+      for (let r = G + 1; r < rows; r++){ const d = r - G; for (let c = 0; c < cols; c++){ const m = (c + d * 3 + (kid ? Math.round(Math.sin(c / 6 + T * 0.6) * 2) : 0)) % 7; if (m === 0 || (d % 3 === 0 && c % 4 === 0)) put(c, r, -92, st === 4 ? "." : m === 0 ? "~" : ".", st === 4 ? "rgba(110,110,115,.25)" : HU(c * 3 + d * 20 + T * 15, 78, [0.27, 0.27, 0.2, 0.14, 0, 0.32][st]), O.floor); } }
+      // ── 어린 시절 장난감들: 0 비눗방울 · 1 종이비행기와 풍선 · 2 몇 개 남은 비눗방울이 터져요 · 5 전부 다시
+      if (st === 1 || st === 5) for (let k = 0; k < 3; k++){ const x = ((T * (3 + k) + k * vis / 3) % (vis + 10)) - 5, y = 5 + k * 4 + Math.sin(T * 1.2 + k) * 2; text(x, y, -56, "-=>", HU(k * 90 + 200, 88, 0.85), 0, 0); }
+      if (st === 0 || st === 2 || st === 5){ const nb = st === 2 ? 5 : 14; for (let k = 0; k < nb; k++){ const q = ((T * 0.12 + k / nb) % 1), x = (k * 41) % vis + Math.sin(T + k) * 2, y = G - 2 - q * (G - 2); if (st === 2 && q > 0.45){ if (q < 0.5) put(x, y, -57, "*", "rgba(220,220,230,.5)", 0); continue; } put(x, y, -57, k % 3 ? "o" : "O", HU(k * 30 + T * 60, 85, 0.5 * (1 - q) + 0.2), 0, 1); } }
+      if (st === 1 || st === 5) for (let k = 0; k < 4; k++){ const x = vis * (0.12 + k * 0.25), y = 7 + Math.sin(T * 0.8 + k * 1.7) * 1.5; text(x - 1, y, -57, "( )", HU(k * 80, 78), 0, 0); vline(x, y + 1, y + 4, -57, "|", "rgba(240,230,255,.4)", 0); }
+      if (st === 5) for (let c = 0; c < cols; c++){ const y = Math.round(2 + Math.sin(c / 9 + T * 0.7) * 1.4 + Math.sin(c / 4 - T)); put(c, y, -59, "~", HU(c * 4 + T * 40, 82, 0.6), 0, 1); }
+      // ── 반짝이: 0·1 가득 → 2 반 → 3 몇 개 → 4 없음 → 5 가득
+      for (let k = 0, nS = [30, 30, 14, 4, 0, 46][st]; k < nS; k++){ const x = (k * 37 + T * (1 + k % 5) * 0.8) % vis, y = (k * 17 + Math.sin(T * 0.5 + k) * 3 + rows) % (G - 2); put(x, y, -58, "✦*·+°"[k % 5], HU(k * 40 + T * 40, 86, 0.4 + (k % 3) * 0.15), 0, k % 5 === 0 ? 1 : 0); }
+      // ── 방을 도는 에그들 (0·1·5)
+      if (kid) for (let k = 0; k < 5; k++){ const a = T * 0.35 + k / 5 * TAU, x = vis / 2 + Math.cos(a) * vis * 0.34, y = G * 0.48 + Math.sin(a) * G * 0.2; text(x - 1, y, -57, "(  )", HU(k * 60 + T * 40, 82, 0.5), 0, 0); }
       // ── 무지개 가랜드 (글자 깃발)
       { const b = B.neon, txt = " EGG  HUNTER ", lit = fxOn("neon", "t3") ? Math.min(txt.length, Math.floor((T - S.fx.neon.t) * 8)) : txt.length;
         const sway = fxOn("neon", "down", 3) ? Math.sin(T * 8) : 0, flow = fxOn("neon", "side", 3) ? ((T * 8) | 0) : 0, rb = fxOn("neon", "circ", 6) || st >= 1;
@@ -10456,13 +10488,13 @@ const HARD = (() => {
           if (ch2 === " ") continue;
           put(x, y, -54, ch2, on ? (rb ? HU(i * 28 + T * 50, 76) : "#fff3e0") : "#6a5a7a", O.neon, on && st >= 1 ? 1 : 0); put(x, y + 1, -54, "v", on ? HU(i * 28 + (rb ? T * 50 : 0), 70, 0.9) : "#5a4a6a", O.neon); }
         if (fxOn("neon", "shake")) for (let k = 0; k < 8; k++) put(b.c + 2 + k * 3, b.r + 3 + ((T - S.fx.neon.t) * 6 + k) % 6, -53, "*", HU(k * 45, 80), 0, 1); }
-      // ── 트로피 진열장
-      { const b = B.trophy, sh = fxOn("trophy", "side", 4) ? 2 : 0, spin = fxOn("trophy", "circ") ? ((T * 8) | 0) % 2 : 0;
+      // ── 알 보관함 (칸칸이 알이 놓인 장)
+      { const b = B.trophy, sh = fxOn("trophy", "side", 4) ? 2 : 0, spin = fxOn("trophy", "circ") ? ((T * 8) | 0) % 2 : 0, wig = fxOn("trophy", "t3") ? Math.round(Math.sin(T * 24)) : 0;
         frameBox(b.c, b.r, b.w, b.h, -62, "#d8b890", O.trophy, true);
         for (let k = 1; k < 4; k++) hline(b.c + 1, b.c + b.w - 1, b.r + k * 3, -61.5, "=", "#b8946a", O.trophy);
-        const cups = [spin ? " Y " : "\\Y/", spin ? "-o-" : "\\o/", "[oo]"];
-        for (let k = 0; k < 3; k++) text(b.c + 2 + sh * (k === 2 ? 1 : 0), b.r + 1 + k * 3, -61, cups[k], k === 2 ? "#ffd34d" : HU(40 + k * 10, 65), O.trophy, fxOn("trophy", "t3") || st >= 1 ? 1 : 0);
-        text(b.c + 6, b.r + 1, -61, fxOn("trophy", "hold", 9) || n >= 1 ? "(G)" : "( )", "#ffd34d", O.trophy, 1); text(b.c + 6, b.r + 7, -61, "[o_o]".slice(0, 4), "#9ad0ff", O.trophy);
+        const EC = [["#ffb3c8", "#b3e0ff", "#fff0a0"], ["#c8f0b8", "#e0c8ff", "#ffd0a0"], ["#a0e8e0", "#f0b0e0", "#d0d0ff"]];
+        for (let k = 0; k < 3; k++) for (let j = 0; j < 3; j++){ const gold = k === 0 && j === 1 && (fxOn("trophy", "hold", 9) || n >= 1);
+          text(b.c + 1 + j * 3 + (k === 0 && j === 0 ? wig : 0) + (k === 2 ? sh * (j === 2 ? 1 : 0) : 0), b.r + 2 + k * 3, -61, spin && k === 1 && j === 1 ? ")(" : "()", gold ? "#ffd34d" : EC[k][j], O.trophy, gold || st >= 5 ? 1 : 0); }
         if (fxOn("trophy", "down")) put(b.c + 4, Math.min(G - 1, b.r + 6 + (T - S.fx.trophy.t) * 6), -60, "o", "#ffd34d", 0, 1);
         if (sh) text(b.c + b.w, b.r + 7, -60, "[*]", "#7fd0ff", 0, 1); }
       // ── 오르골 (뚜껑 속 춤추는 인형)
@@ -10517,11 +10549,13 @@ const HARD = (() => {
         if (fxOn("incub", "up", 5) || st >= 3) for (let k = 0; k < 3; k++) put(b.c + 2 + k * 2 + Math.sin(T + k), b.r + 2 - ((T * 1.5 + k) % 4), -59, "~", "rgba(255,245,230,.7)", O.incub);
         if (low) text(b.c + 6, b.r + 1, -58, "zZ", "#c8d8ff", 0, 1);
         if (fxOn("incub", "dt", 3)) text(b.c - 1, b.r - 1, -58, "톡톡?", "#ffffff", 0, 1); }
-      // ── 탐험 모자 걸이
-      { const b = B.hat, jmp = fxOn("hat", "t3") ? Math.abs(Math.round(Math.sin((T - S.fx.hat.t) * 10))) : 0, fe = fxOn("hat", "up", 4);
-        vline(b.c + 3, b.r + 2, G, -62, "|", "#a87a4a", O.hat); hline(b.c, b.c + 7, G - 1, -62, "_", "#a87a4a", O.hat);
-        sprite([fe ? "  ~/ " : "     ", " ___ ", "(___)"], b.c + 1, b.r - 1 - jmp, -61, (ch2) => ch2 === "~" || ch2 === "/" ? HU(T * 120, 70) : "#c8a060", O.hat);
-        sprite(["/|", "||", "||", "\\|"], b.c + 4, b.r + 3, -61.5, fxOn("hat", "hold", 4) ? "#ffd34d" : "#6a8a5a", O.hat);
+      // ── 옷장 (문틈으로 옷이 살짝)
+      { const b = B.hat, jmp = fxOn("hat", "t3") ? Math.abs(Math.round(Math.sin((T - S.fx.hat.t) * 10))) : 0, fe = fxOn("hat", "up", 4), op = fxOn("hat", "hold", 4);
+        frameBox(b.c, b.r + 1, b.w, b.h - 1, -62, "#c8a070", O.hat, true);
+        if (!op) vline(b.c + 3, b.r + 2, b.r + b.h - 1, -61.5, "|", "#a87a4a", O.hat);
+        else for (let r2 = b.r + 2; r2 < b.r + b.h - 1; r2++) text(b.c + 1, r2, -61.5, r2 === b.r + 4 ? "/O\\ " : r2 < b.r + 8 ? "|#| " : "    ", "#ffd34d", O.hat);
+        if (!op){ put(b.c + 2, b.r + 6, -61, "o", "#ffd34d", O.hat); put(b.c + 4, b.r + 6, -61, "o", "#ffd34d", O.hat); put(b.c + 1, b.r + b.h - 3, -61, "~", "#ff8fb0", O.hat); }
+        sprite([fe ? "  ~/ " : "     ", " ___ ", "(___)"], b.c + 1, b.r - 2 - jmp, -61, (ch2) => ch2 === "~" || ch2 === "/" ? HU(T * 120, 70) : "#c8a060", O.hat);
         if (fxOn("hat", "shake", 3)) text(b.c - 3, G - 1, -60, "=D", "#fff3a0", 0, 1);
         if (fxOn("hat", "circ", 3)){ const a = T * 6; put(b.c + 3 + Math.cos(a) * 7, b.r + 5 + Math.sin(a) * 2, -58, "<", "#ffb36b", 0, 1); } }
       // ── 보물 깡통 (과자 깡통 속 구슬·딱지)
@@ -10533,8 +10567,9 @@ const HARD = (() => {
       // ── 5단계: 불꽃놀이 + 배너
       if (st >= 5){ for (let k = 0; k < 4; k++){ const ph = (T * 0.6 + k * 0.25) % 1, x = vis * (0.2 + k * 0.2), y = 6 + k % 2 * 3; if (ph < 0.6) for (let a2 = 0; a2 < 10; a2++){ const an = a2 / 10 * TAU; put(x + Math.cos(an) * ph * 14, y + Math.sin(an) * ph * 5, -45, "*", HU(k * 90 + a2 * 20, 70, 1 - ph), 0, 1); } }
         text(Math.round(vis / 2 - 10), 8, -44, "★ ORIGINAL EGG HUNTER ★", HU(T * 60, 82), 0, 1); }
+      if (L.st !== st){ L.st = st; L.bg = BGS[st]; document.body.style.background = BGS[st]; }
       // 단계가 오를 때 한 번 번쩍
-      if (S.up && T - S.up < 2.5) text(Math.round(vis / 2 - 8), Math.round(G / 2), -40, `LEVEL ${st} · ${STNAME[st]}`, HU(T * 200, 75), 0, 1);
+      if (S.up && T - S.up < 2.5) text(Math.round(vis / 2 - 8), Math.round(G / 2), -40, `— ${STNAME[st]} —`, st >= 2 && st <= 4 ? "rgba(220,225,235,.9)" : HU(T * 200, 75), 0, 1);
       // 아닌 동작
       if (S.nope && t - S.nope.t < 0.8){ const b = B[S.nope.k]; text(b.c + b.w / 2 - 1, b.r - 1, -40, "…", "rgba(220,210,240,.8)", 0); }
       // 진행도
@@ -11359,7 +11394,7 @@ const LIFE = (() => {
         if (ok) b.onclick = () => { const i = WEAR.off.indexOf(d.th); if (i >= 0) WEAR.off.splice(i, 1); else WEAR.off.push(d.th); saveWear(); blip(); renderDeco(); renderTitle(); };
         g1.appendChild(b);
       }
-      const DECOR = [...GIFTS, ...PLAYS, ...SPECIALS].map((x, i) => [x, i]).sort((a, b) => (a[0].rare || 1) - (b[0].rare || 1) || a[1] - b[1]).map(a => a[0]);
+      const DECOR = [...GIFTS, ...PLAYS, ...SPECIALS].filter(x => !SKYBG.includes(x.id)).map((x, i) => [x, i]).sort((a, b) => (a[0].rare || 1) - (b[0].rare || 1) || a[1] - b[1]).map(a => a[0]);
       const g2 = sec(`꾸미기 아이템 · ★ 노말 · ★★ 레어 · ★★★ 초레어 (${DECOR.filter(x => GOT.has(x.id)).length} / ${DECOR.length})`);
       const itemBtn = (it, gr) => {
         const ok = GOT.has(it.id), on = ok && (WEAR[it.kind] === it.id || (it.kind === "st" && WEAR.st.includes(it.id)));
@@ -11403,9 +11438,9 @@ const LIFE = (() => {
           if (ok) b.onclick = () => { ROOM[c] = it.id; if (c === "view" && SKYBG.includes(WEAR.bg)){ WEAR.bg = null; saveWear(); } saveRoom(); blip(); renderDeco(); renderTitle(); };
           gr.appendChild(b);
         }
-        if (c === "view") for (const id of SKYBG){ if (!GOT.has(id)) continue; const it = ITEM[id];
-          const b = document.createElement("div"); b.className = "dit" + (now2 === id ? " on" : ""); b.appendChild(rthumb({ view: id })); b.insertAdjacentHTML("beforeend", `${it.name}<small>🎁 선물 상자</small>`);
-          b.onclick = () => { WEAR.bg = id; saveWear(); blip(); renderDeco(); renderTitle(); }; gr.appendChild(b); }
+        if (c === "view") for (const id of SKYBG){ const it = ITEM[id], ok = GOT.has(id), src = it.sr ? "✦ 숨은 미션" : it.hr ? `🌈 하드 모드 ${it.hr}개` : it.map && MAPBY[it.map] ? `${MAPBY[it.map].icon} ${esc(MAPBY[it.map].name)}` : "🎁 선물 상자";
+          const b = document.createElement("div"); b.className = "dit" + (ok ? (now2 === id ? " on" : "") : " lock") + (it.rare === 3 ? " r3" : it.rare === 2 ? " r2" : ""); b.appendChild(rthumb({ view: id }, !ok)); b.insertAdjacentHTML("beforeend", `${ok ? it.name : "???"}<small>${src}</small>`);
+          if (ok) b.onclick = () => { WEAR.bg = id; saveWear(); blip(); renderDeco(); renderTitle(); }; gr.appendChild(b); }
       }
     } else {
       if (!SEL || !FORMS.some(x => x.id === SEL)) SEL = FORM;
@@ -11443,6 +11478,11 @@ const LIFE = (() => {
   }
   let PICKNOTE = false;
   bindPlay($("#lifeEgg")); bindPlay($("#decoEgg"));
+  // 알 꾸미기 창이 열려 있는 동안엔 따로 흐르는 노래 (통통 튀는 오르골)
+  const DECO_SONG = mkTune({ bpm: 108, vol: 1.3, ch: [[48, 55, 64], [53, 57, 65], [43, 50, 59], [48, 52, 60]],
+    mel: [72, 0, 76, 79, 76, 0, 77, 0,  81, 79, 77, 0, 74, 0, 0, 0,  72, 0, 76, 79, 84, 0, 83, 81,  79, 0, 74, 0, 72, 0, 0, 0],
+    melT: "triangle", len: 0.8, pad: 2.4, mv: 0.024, bass: 1 });
+  new MutationObserver(() => { const open = !$("#deco").classList.contains("hidden") || document.body.classList.contains("inroom"); if (window.EPI) return; MUSIC.play(open ? DECO_SONG : (M && M.music)); }).observe($("#deco"), { attributes: true, attributeFilter: ["class"] });
   function openDeco(tab){ TAB = tab || "wear"; $("#deco").classList.remove("hidden"); requestAnimationFrame(renderDeco); blip(); }
   document.querySelectorAll("#deco .tab").forEach(b => b.onclick = () => { TAB = b.dataset.tab; blip(); renderDeco(); const dr = document.querySelector(".decoR"); if (dr) dr.scrollTop = 0; });
 
@@ -11454,7 +11494,7 @@ const LIFE = (() => {
       ov.innerHTML = `<div class="fxL"><pre style="color:#ffd34d;text-shadow:0 0 8px rgba(255,211,77,.7)">   \\  |  /\n  ·  ✦   ·</pre><div class="pop" id="fxIt"></div>
         <pre style="color:#ff8fb0;font-size:16px;text-shadow:0 0 6px rgba(255,120,160,.6)">  _\\_/_ __\n |  ═╪═   |\n |___║____|</pre><pre style="color:#7fd0ff;margin-top:2px">  .  ·  ✧  ·  .</pre></div>
         <div class="fxR" style="color:${["", "#ffd34d", "#7fd0ff", "#ff9ef0"][it.rare]}"><div class="t0">${RSTAR[it.rare]} ${RN[it.rare]}</div><div class="t1">${it.rare === 3 ? "✦ 초레어 아이템 획득! ✦" : it.rare === 2 ? "레어 아이템 획득!" : "🎁 꾸미기 아이템 획득!"}</div><div class="t2">${esc(it.name)} <span style="color:#ffd34d">✦ 빛 +${RLIGHT[it.rare]}</span></div>
-        <div class="t3">${it.play ? "알과 놀다가 생겼어요 · " : it.sr ? "숨은 미션을 해냈어요 · " : it.hr ? `하드 모드 에그 ${it.hr}개 달성 · ` : ""}${it.kind === "room" ? "알 꾸미기 › 방 꾸미기 › 소품에 들어갔어요" : "알 꾸미기 › 장식 탭에 들어갔어요"}<br>누르면 계속해요</div><span class="cnt">꾸미기 아이템 ${ALLDECOR().filter(x => GOT.has(x.id)).length} / ${ALLDECOR().length}</span></div>`;
+        <div class="t3">${it.play ? "알과 놀다가 생겼어요 · " : it.sr ? "숨은 미션을 해냈어요 · " : it.hr ? `하드 모드 에그 ${it.hr}개 달성 · ` : ""}${it.kind === "room" ? "알 꾸미기 › 방 꾸미기 › 소품에 들어갔어요" : SKYBG.includes(it.id) ? "알 꾸미기 › 방 꾸미기 › 창밖 풍경에 들어갔어요" : "알 꾸미기 › 장식 탭에 들어갔어요"}<br>누르면 계속해요</div><span class="cnt">꾸미기 아이템 ${ALLDECOR().filter(x => GOT.has(x.id)).length} / ${ALLDECOR().length}</span></div>`;
       if (it.rare === 3) ov.classList.add("sr"); else if (it.rare === 2) ov.classList.add("rr");
       const c = thumb(it.px); c.style.width = "110px"; c.style.height = "80px"; c.style.imageRendering = "pixelated"; $("#fxIt").appendChild(c);
       if (it.rare === 3) melody([784, 988, 1175, 1568, 1976, 2349, 3136], 0.08, "square", 0.03); else melody([784, 988, 1175, 1568], 0.09, "square", 0.03);
@@ -11587,7 +11627,7 @@ const LIFE = (() => {
   function hardReward(n){
     const it = ITEMS.find(x => x.hr === n); if (it && !GOT.has(it.id)) giveItem(it.id);
     const lg = HLOG[n]; if (lg) setTimeout(() => queueFound(() => showPaper(lg[0], lg[1], lg[2]())), 700);
-    if (n === 50) setTimeout(() => queueFound(() => { localStorage.setItem(LS("trueend"), "1"); $("#clear").classList.add("hidden"); EPILOGUE.play(() => { syncEndingBtn(); renderTitle && renderTitle(); toast("★ THE TRUE END · 첫 화면에 「원조 에그 헌터」 칭호가 생겼어요"); }); }), 900);
+    if (n === 50) setTimeout(() => queueFound(() => { localStorage.setItem(LS("trueend"), "1"); $("#clear").classList.add("hidden"); dotReveal(() => EPILOGUE.play(() => { syncEndingBtn(); renderTitle && renderTitle(); toast("★ THE TRUE END · 첫 화면에 「원조 에그 헌터」 칭호가 생겼어요"); })); }), 900);
   }
   function giveHidden(form, c, r){
     if (c !== undefined) burst(c, r, 40, 18, "✦*·+", ["#ffffff", "#cfe0ff", "#9fd0ff"]);
@@ -11667,7 +11707,7 @@ const LIFE = (() => {
   const TRACES = {
     living:     { n: "소파",     dx: 1, dy: -2, t: () => `♥ ${NM()} 7살 ♥`, col: "rgba(255,143,176,.85)", m: "크레용으로 쓴 낙서예요. 꽤 오래돼 보여요" },
     country:    { n: "할머니 집", dx: 2, dy: -1, t: () => `${NM()} 왔다 감 ✎`, col: "rgba(255,224,160,.85)", m: "누가 기둥에 새겨 놓은 글씨예요" },
-    playground: { n: "모래밭",   dx: 1, dy: -3, t: () => `${NM()} ♡ 비밀기지`, col: "rgba(255,217,160,.85)", m: "모래 위에 삐뚤빼뚤 써 있어요" },
+    playground: { n: "모래밭",   dx: 1, dy: -9, t: () => `${NM()} ♡ 비밀기지`, col: "rgba(255,217,160,.85)", m: "모래 위에 삐뚤빼뚤 써 있어요" },
     stationery: { n: "공책",     dx: 0, dy: -2, t: () => `${NM()}의 비밀 지도`, col: "rgba(127,208,255,.85)", m: "공책 표지에 적힌 제목이에요" },
     bedroom:    { n: "일기장",   dx: 0, dy: -2, t: () => "에그 헌터 일지 1권", col: "rgba(255,211,77,.85)", m: "오래된 일기장이에요. 자물쇠가 잠겨 있어요" },
     desktop:    { n: "메모장",   dx: 2, dy: 6, t: () => "TODO: 보고서 23:59", col: "rgba(200,40,40,.9)", m: "누군가의 할 일 메모예요" },
@@ -11675,6 +11715,7 @@ const LIFE = (() => {
     lab:        { n: "화이트보드", dx: 2, dy: -2, t: () => "야근 또 야근", col: "rgba(255,106,106,.8)", m: "화이트보드 구석의 낙서예요" },
   };
   const KID = new Set(["living", "bedroom", "bath", "kitchen", "country", "playground", "stationery", "garden", "park"]), WORK = new Set(["desktop", "subway", "lab", "library"]);
+  function traceAt(){ const tr = TRACES[M.id]; if (!tr) return null; const bb = bbox(tr.n); if (!bb) return null; const txt = tr.t(), c = Math.max(1, Math.min(cols - txt.length * 2 - 1, bb.c0 + tr.dx)), r = Math.max(6, bb.r0 + tr.dy); return [(c + txt.length * 0.8) * cw, (r + 0.5) * ch]; }
   function drawTraces(){
     const tr = TRACES[M.id]; if (!tr) return; const bb = bbox(tr.n); if (!bb) return;
     const txt = tr.t(), c = Math.max(1, Math.min(cols - txt.length * 2 - 1, bb.c0 + tr.dx)), r = Math.max(6, bb.r0 + tr.dy);
@@ -11693,7 +11734,7 @@ const LIFE = (() => {
     const cand = (typeof M !== "undefined" && M && M.id) ? SRM.filter(x => x.hosts.includes(M.id) && !NOTES.has(x.id) && !GOT.has(x.id)) : [];
     if (!window.EPI && cand.length && (Math.random() < 0.45 || window.__forceNote)) X.note = { id: cand[(Math.random() * cand.length) | 0].id, spot: null };
     // 들어올 때 가끔 혼잣말
-    if (!window.EPI && typeof M !== "undefined" && M && Math.random() < 0.2){ const mid = M.id, line = KID.has(mid) ? ["…바람이 따뜻하다", "…어디선가 웃음소리가 들린 것 같아", "…조용하고 포근해"][(Math.random() * 3) | 0] : WORK.has(mid) ? ["…시계 소리가 유난히 크네", "…형광등이 깜빡여", "…공기가 조금 무거워"][(Math.random() * 3) | 0] : null; if (line) setTimeout(() => { if (M.id === mid && !window.EPI) toast(line); }, 1400); } }
+    if (!window.EPI && typeof M !== "undefined" && M && Math.random() < 0.4){ const mid = M.id, line = KID.has(mid) ? ["…바람이 따뜻하다", "…어디선가 웃음소리가 들린 것 같아", "…조용하고 포근해"][(Math.random() * 3) | 0] : WORK.has(mid) ? ["…시계 소리가 유난히 크네", "…형광등이 깜빡여", "…공기가 조금 무거워"][(Math.random() * 3) | 0] : null; if (line) setTimeout(() => { if (M.id === mid && !window.EPI) toast(line); }, 1400); } }
   reset();
   const nameOf = o => o >= 900 ? XNAME[o] : (NAMES[M.id] || [])[o - 1];
   function bbox(name){
@@ -11889,7 +11930,7 @@ const LIFE = (() => {
   }
   const giftOf = id => { const l = ITEMS.filter(x => x.map === id); return l.length ? { n: l.length, got: l.filter(x => GOT.has(x.id)).length } : null; };
   sync();
-const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비","carrot":"눈사람","rabbit":"토끼","window":"창문","blizzard":"*","owl":"부엉이","aurora":"달","santa":"선물"},"card":{"open":"카드","deco":"오너먼트","star":"별","stock":"양말","bell":"종","ginger":"진저브레드","jack":"선물 상자","globe":"카드","deer":"순록","pop":"글자"},"santa":{"mail":"산타","bow":"선물","load":"선물","deer":"순록","elf":"요정","chim":"산타","aurora":"*","clock":"시계","peek":"작업장","fly":"썰매"},"hangang":{"fountain":"다리","ramen":"편의점","chicken":"휴대폰","duck":"오리배","subway":"다리","black":"남산타워","wish":"별똥별","fire":"불꽃","heart":"불꽃","fish":"강물"},"alley":{"kara":"노래방 간판","pot":"포장마차","soju":"소주병","umb":"우산","pole":"이발소 회전간판","sky":"*","vend":"자판기","puddle":"물웅덩이","dog":"쓰레기봉투","taxi":"*"},"rooftop":{"dish":"*","sockfly":"양말","sock":"양말","plant":"물뿌리개","plane":"비행기","moon":"달","kettle":"주전자","pigeon":"물탱크","stars":"별","mate":"옥탑방"},"horror":{"ghost":"손","clock":"시계","piano":"음악실","statue":"동상","swing":"그네","crows":"까마귀","hand":"손","eyes":"손","charm":"부적","redmoon":"달"},"grave":{"fire":"도깨비불","pump":"호박","coffin":"관","dance":"해골","flower":"무덤","owl":"비석","fog":"비석","crypt":"납골당","ghost":"유령","wolf":"달"},"hospital":{"404":"404호","light":"형광등","chair":"휠체어","knock":"401호","surg":"수술중 표시등","elev":"엘리베이터","iv":"링거","chart":"간호사실","foot":"발자국","exit":"비상구"},"backalley":{"thunder":"*","shadow":"검은 형체","lamp":"가로등","phone":"공중전화","torch":"손전등","cctv":"CCTV","door":"초인종","steps":"*","black":"*","rat":"쓰레기통"},"garden":{"basket":"색칠한 달걀","hidden":"풀숲","tulip":"튤립","water":"물뿌리개","bfly":"나비","house":"새집","snail":"달팽이","petal":"*","wheel":"바람개비","lights":"나무"},"sakura":{"depart":"꼬마 기차","whistle":"꼬마 기차","storm":"*","cross":"건널목","vend":"자판기","ticket":"매표소","lamp":"가로등","petal":"별 꽃잎","clock":"역 시계","sign":"역 이름판"},"park":{"fly":"풍선 장수","catch":"풍선","top":"관람차","wild":"회전목마","unicorn":"회전목마","popcorn":"팝콘 기계","birds":"참새","plush":"인형","hot":"열기구","music":"회전목마"},"sea":{"bottle":"유리병","letter":"유리병","keeper":"등대","dark":"등대","sos":"배","whale":"먼바다","crab":"바위","castle":"모래","wave":"먼바다","gull":"갈매기"},"country":{"melon":"수박","fan":"선풍기","coil":"모기향","heart":"논","frog":"개구리","dog":"할머니 집","milky":"*","persim":"감나무","pump":"펌프","grandma":"창문"},"lab":{"coffee":"커피","build":"키보드","accept":"논문","prof":"문","mol":"분자 모형","server":"서버","geese":"문","board":"화이트보드","dawn":"블라인드","flask":"빨간 플라스크"},"library":{"globe":"지구본","domino":"기울어진 책","lamps":"스탠드 1","shh":"정숙 팻말","secret":"빨간 책","return":"책상","wake":"학생","heart":"창문","cat":"책장","pages":"책장"},"ceremony":{"caps":"졸업생들","bouq":"꽃다발","photo":"카메라","speech":"마이크","ball":"풍선","scroll":"학위증","geese":"풍선","confetti":"*","spin":"학사모","shake":"학위증"},"kaist":{"goose":"거위","bread":"빵","ripple":"오리연못","fount":"분수","robot":"순찰 로봇","home":"연구실 창문","bike":"자전거","paper":"*","raccoon":"덤불","star":"별똥별"},"pixel":{"jump":"주인공","block":"! 블록","rush":"코인","slime":"슬라임","chest":"열쇠","flag":"깃대","warp":"별 문","oneup":"하트","glitch":"*","bird":"구름"},"arcade":{"coin":"동전 투입구","start":"100원 동전","shoot":"발사 버튼","ufo":"UFO","roll":"조이스틱","hiscore":"최고 기록","tilt":"오락기","warp":"*","boss":"보스","demo":"게임 화면"},"tennis":{"serve":"내 선수","ace":"날아가는 공","net":"네트","chair":"심판석","boy":"코트","mach":"볼머신","cloud":"구름","racket":"라켓","rain":"*","pigeon":"벤치"},"cathedral":{"rose":"장미창","candle":"봉헌 초","organ":"파이프 오르간","bell":"종 줄","conf":"고해소","dove":"장미창","choir":"성가대석","coin":"동전","dust":"*","door":"정문"},"opera":{"curtain":"붉은 막","cond":"지휘자","aria":"무대","chand":"샹들리에","rose":"박스석","bravo":"박스석","glass":"오페라 글라스","mask":"가면","shadow":"박스석","trap":"무대"},"studio":{"flip":"카메라","flash":"플래시","still":"의자","wink":"액자","develop":"인화지","dark":"암실 문","bell":"카운터 종","reel":"*","blur":"*","blinds":"창문"},"desktop":{"noopen":"열지마세요 폴더","trash":"숙제 파일","start":"시작 버튼","error":"오류창","clock":"시계","select":"아이콘","saver":"화면 보호기","hour":"모래시계","crash":"*","memo":"메모장"},"tarot":{"ball":"수정구슬","moon":"첫 번째 카드","star":"두 번째 카드","tower":"세 번째 카드","fate":"수정구슬","candle":"촛불","cat":"낡은 책","shuffle":"*","amulet":"부적","hour":"모래시계"},"living":{"tv":"리모컨","coin":"쿠션","belly":"강아지","fetch":"공","cuckoo":"벽시계","moon":"커튼","fish":"어항","glow":"스탠드","robot":"로봇청소기","calendar":"달력"},"bedroom":{"cat":"이불","feather":"베개","alarm":"알람시계","closet":"옷장","sock":"손전등","mirror":"거울","stars":"무드등","sheep":"*","piggy":"돼지 저금통","diary":"일기장"},"bath":{"fill":"수도꼭지","duck":"고무오리","heart":"거울","paper":"휴지","flush":"변기 레버","bubble":"샴푸","brush":"칫솔","octopus":"샤워 커튼","scale":"체중계","drip":"*"},"kitchen":{"cake":"냉장고","fry":"달걀","popcorn":"전자레인지","kettle":"가스 불","soup":"냄비","cookie":"쿠키 통","toast":"토스터","rice":"밥솥","chop":"도마","spin":"*"},"cafe":{"shot":"커피 머신","latte":"라떼 잔","buzzer":"진동벨","sugar":"각설탕","secret":"메뉴판","cream":"휘핑크림","free":"쿠폰","bell":"카페 문","ice":"아이스 컵","jazz":"턴테이블"},"mart":{"cart":"카트","beep":"우유","sample":"시식 접시","sale":"*","melon":"수박","tower":"깡통 탑","freezer":"냉동고","weigh":"저울","roulette":"룰렛","receipt":"영수증"},"stationery":{"gacha":"뽑기 기계","sharp":"연필깎이","erase":"낙서장","sticker":"칭찬 스티커","flip":"공책","granny":"종","crayon":"크레파스","top":"팽이","cat":"*","slime":"슬라임"},"workshop":{"belt":"컨베이어 벨트","wrap":"곰 인형","horse":"작업대","music":"오르골","train":"장난감 기차","list":"소원 목록","nap":"요정","paint":"물감 통","sack":"선물 자루","snack":"작업 종"},"subway":{"tag":"교통카드","esc":"에스컬레이터","loop":"노선도","arrive":"*","psd":"스크린도어","encore":"버스커","can":"자판기","locker":"물품 보관함","poster":"광고판","umb":"우산"},"camp":{"smore":"마시멜로","fire":"모닥불","tent":"텐트","lantern":"랜턴","song":"기타","star":"밤하늘","melon":"아이스박스","swing":"해먹","owl":"나무","fish":"낚싯대"},"farm":{"pick":"딸기","bloom":"물뿌리개","dance":"벌통","crow":"허수아비","tractor":"트랙터","jam":"딸기","gift":"농부 할아버지","fly":"*","breeze":"비닐하우스","worm":"흙더미"},"picnic":{"lunch":"도시락","kite":"얼레","bubble":"비눗방울 막대","seed":"민들레","ants":"과자 부스러기","photo":"카메라","tea":"보온병","dust":"돗자리","sparrow":"*","spin":"*"},"puzzle":{"line":"젤리 막대","rotate":"회전 버튼","drop":"떨어지는 젤리","hold":"HOLD 칸","next":"NEXT 칸","bomb":"폭탄 블록","quake":"쌓인 젤리","pause":"일시 정지 버튼","combo":"젤리 줄","yawn":"*"},"dungeon":{"slime":"슬라임","heal":"물약","sword":"바위 속 검","gate":"레버","torch":"꺼진 횃불","mimic":"보물상자","bats":"*","trade":"상인","bones":"해골","secret":"금 간 벽"},"dream":{"clock":"녹는 시계","fish":"하늘 물고기","door":"하늘의 문","zip":"지퍼 달","swirl":"거대한 찻잔","stairs":"끝없는 계단","sheep":"양","rain":"뒤집힌 우산","mirror":"웅덩이","flip":"*"},"wonderland":{"late":"흰 토끼","small":"마셔요 병","big":"먹어요 케이크","grin":"*","tea":"찻주전자","dorm":"모자","paint":"페인트 붓","cards":"카드 병정","door":"작은 문","fall":"*"},"maple":{"acorn":"도토리","pile":"낙엽 더미","echo":"먼 산","tower":"돌탑","chest":"밤송이","spin":"단풍나무","boat":"계곡물","top":"이정표","hello":"*","gust":"*"},"sportsday":{"gourd":"콩주머니","tug":"줄다리기 줄","cheer":"응원 술","flags":"만국기","start":"선생님","roll":"큰 공","bread":"매달린 빵","score":"점수판","medal":"시상대","last":"*"},"playground":{"slide":"미끄럼틀","swing":"그네","seesaw":"시소","flag":"정글짐","castle":"모래 양동이","merry":"뺑뺑이","horse":"스프링 말","pile":"낙엽 더미","storm":"*","cat":"*"},"halloween":{"jack":"잭오랜턴","treat":"문","brew":"가마솥","fly":"빗자루","candy":"사탕","spider":"거미","sheet":"이불 유령","cat":"검은 고양이","shadow":"창문","bats":"*"},"sled":{"sled":"썰매","nose":"당근","roll":"눈덩이","fight":"눈싸움 친구","shake":"눈 쌓인 나무","lift":"리프트","angel":"눈밭","warm":"손난로","icicle":"고드름","hare":"*"},"icefish":{"bite":"낚싯대","school":"얼음 구멍","crack":"얼음판","ramen":"컵라면","flag":"깃발","bucket":"양동이","snowman":"눈사람","warm":"핫팩","aurora":"*","snore":"*"},"streetfood":{"flip":"붕어빵 틀","press":"호떡","potato":"군고구마 통","dip":"어묵 꼬치","bonus":"사장님","nuts":"군밤 팬","menu":"메뉴판","cat":"*","cash":"돈통","bun":"찜기"},"cabin":{"fire":"장작","aurora":"김 서린 창문","icicle":"고드름","tea":"주전자","mitten":"빨랫줄","story":"흔들의자","book":"동화책","loaf":"*","radio":"라디오","attic":"다락 사다리"},"backrooms":{"lights":"형광등","exit":"출구 표지판","noclip":"얼룩진 벽","water":"아몬드 물","phone":"전화기","carpet":"카펫","door":"문","hum":"*","eyes":"어두운 통로","level":"*"},"wizard":{"rune":"마법진","potion":"물약 병","broom":"빗자루","book":"주문책","owl":"부엉이","frog":"지팡이","scope":"망원경","mandrake":"맨드레이크","swirl":"*","candle":"*"},"hard":{"trophy_t3":"추억 선반","trophy_hold":"추억 선반","trophy_down":"추억 선반","trophy_side":"추억 선반","trophy_circ":"추억 선반","radar_dt":"오르골","radar_hold":"오르골","radar_up":"오르골","radar_side":"오르골","radar_shake":"오르골","globe_t3":"장난감 지구본","globe_hold":"장난감 지구본","globe_down":"장난감 지구본","globe_shake":"장난감 지구본","globe_circ":"장난감 지구본","mapb_dt":"크레파스 보물 지도","mapb_hold":"크레파스 보물 지도","mapb_up":"크레파스 보물 지도","mapb_side":"크레파스 보물 지도","mapb_circ":"크레파스 보물 지도","neon_t3":"무지개 가랜드","neon_down":"무지개 가랜드","neon_side":"무지개 가랜드","neon_shake":"무지개 가랜드","incub_dt":"부활절 바구니","incub_hold":"부활절 바구니","incub_up":"부활절 바구니","incub_down":"부활절 바구니","incub_shake":"부활절 바구니","prism_t3":"무지개 프리즘","prism_hold":"무지개 프리즘","prism_up":"무지개 프리즘","prism_side":"무지개 프리즘","prism_circ":"무지개 프리즘","term_dt":"브라운관 TV","term_down":"브라운관 TV","term_side":"브라운관 TV","term_shake":"브라운관 TV","term_circ":"브라운관 TV","hat_t3":"모자 걸이","hat_hold":"모자 걸이","hat_up":"모자 걸이","hat_shake":"모자 걸이","hat_circ":"모자 걸이","vault_dt":"보물 깡통","vault_hold":"보물 깡통","vault_up":"보물 깡통","vault_side":"보물 깡통","vault_shake":"보물 깡통","neon_circ":"무지개 가랜드"}};
+const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비","carrot":"눈사람","rabbit":"토끼","window":"창문","blizzard":"*","owl":"부엉이","aurora":"달","santa":"선물"},"card":{"open":"카드","deco":"오너먼트","star":"별","stock":"양말","bell":"종","ginger":"진저브레드","jack":"선물 상자","globe":"카드","deer":"순록","pop":"글자"},"santa":{"mail":"산타","bow":"선물","load":"선물","deer":"순록","elf":"요정","chim":"산타","aurora":"*","clock":"시계","peek":"작업장","fly":"썰매"},"hangang":{"fountain":"다리","ramen":"편의점","chicken":"휴대폰","duck":"오리배","subway":"다리","black":"남산타워","wish":"별똥별","fire":"불꽃","heart":"불꽃","fish":"강물"},"alley":{"kara":"노래방 간판","pot":"포장마차","soju":"소주병","umb":"우산","pole":"이발소 회전간판","sky":"*","vend":"자판기","puddle":"물웅덩이","dog":"쓰레기봉투","taxi":"*"},"rooftop":{"dish":"*","sockfly":"양말","sock":"양말","plant":"물뿌리개","plane":"비행기","moon":"달","kettle":"주전자","pigeon":"물탱크","stars":"별","mate":"옥탑방"},"horror":{"ghost":"손","clock":"시계","piano":"음악실","statue":"동상","swing":"그네","crows":"까마귀","hand":"손","eyes":"손","charm":"부적","redmoon":"달"},"grave":{"fire":"도깨비불","pump":"호박","coffin":"관","dance":"해골","flower":"무덤","owl":"비석","fog":"비석","crypt":"납골당","ghost":"유령","wolf":"달"},"hospital":{"404":"404호","light":"형광등","chair":"휠체어","knock":"401호","surg":"수술중 표시등","elev":"엘리베이터","iv":"링거","chart":"간호사실","foot":"발자국","exit":"비상구"},"backalley":{"thunder":"*","shadow":"검은 형체","lamp":"가로등","phone":"공중전화","torch":"손전등","cctv":"CCTV","door":"초인종","steps":"*","black":"*","rat":"쓰레기통"},"garden":{"basket":"색칠한 달걀","hidden":"풀숲","tulip":"튤립","water":"물뿌리개","bfly":"나비","house":"새집","snail":"달팽이","petal":"*","wheel":"바람개비","lights":"나무"},"sakura":{"depart":"꼬마 기차","whistle":"꼬마 기차","storm":"*","cross":"건널목","vend":"자판기","ticket":"매표소","lamp":"가로등","petal":"별 꽃잎","clock":"역 시계","sign":"역 이름판"},"park":{"fly":"풍선 장수","catch":"풍선","top":"관람차","wild":"회전목마","unicorn":"회전목마","popcorn":"팝콘 기계","birds":"참새","plush":"인형","hot":"열기구","music":"회전목마"},"sea":{"bottle":"유리병","letter":"유리병","keeper":"등대","dark":"등대","sos":"배","whale":"먼바다","crab":"바위","castle":"모래","wave":"먼바다","gull":"갈매기"},"country":{"melon":"수박","fan":"선풍기","coil":"모기향","heart":"논","frog":"개구리","dog":"할머니 집","milky":"*","persim":"감나무","pump":"펌프","grandma":"창문"},"lab":{"coffee":"커피","build":"키보드","accept":"논문","prof":"문","mol":"분자 모형","server":"서버","geese":"문","board":"화이트보드","dawn":"블라인드","flask":"빨간 플라스크"},"library":{"globe":"지구본","domino":"기울어진 책","lamps":"스탠드 1","shh":"정숙 팻말","secret":"빨간 책","return":"책상","wake":"학생","heart":"창문","cat":"책장","pages":"책장"},"ceremony":{"caps":"졸업생들","bouq":"꽃다발","photo":"카메라","speech":"마이크","ball":"풍선","scroll":"학위증","geese":"풍선","confetti":"*","spin":"학사모","shake":"학위증"},"kaist":{"goose":"거위","bread":"빵","ripple":"오리연못","fount":"분수","robot":"순찰 로봇","home":"연구실 창문","bike":"자전거","paper":"*","raccoon":"덤불","star":"별똥별"},"pixel":{"jump":"주인공","block":"! 블록","rush":"코인","slime":"슬라임","chest":"열쇠","flag":"깃대","warp":"별 문","oneup":"하트","glitch":"*","bird":"구름"},"arcade":{"coin":"동전 투입구","start":"100원 동전","shoot":"발사 버튼","ufo":"UFO","roll":"조이스틱","hiscore":"최고 기록","tilt":"오락기","warp":"*","boss":"보스","demo":"게임 화면"},"tennis":{"serve":"내 선수","ace":"날아가는 공","net":"네트","chair":"심판석","boy":"코트","mach":"볼머신","cloud":"구름","racket":"라켓","rain":"*","pigeon":"벤치"},"cathedral":{"rose":"장미창","candle":"봉헌 초","organ":"파이프 오르간","bell":"종 줄","conf":"고해소","dove":"장미창","choir":"성가대석","coin":"동전","dust":"*","door":"정문"},"opera":{"curtain":"붉은 막","cond":"지휘자","aria":"무대","chand":"샹들리에","rose":"박스석","bravo":"박스석","glass":"오페라 글라스","mask":"가면","shadow":"박스석","trap":"무대"},"studio":{"flip":"카메라","flash":"플래시","still":"의자","wink":"액자","develop":"인화지","dark":"암실 문","bell":"카운터 종","reel":"*","blur":"*","blinds":"창문"},"desktop":{"noopen":"열지마세요 폴더","trash":"숙제 파일","start":"시작 버튼","error":"오류창","clock":"시계","select":"아이콘","saver":"화면 보호기","hour":"모래시계","crash":"*","memo":"메모장"},"tarot":{"ball":"수정구슬","moon":"첫 번째 카드","star":"두 번째 카드","tower":"세 번째 카드","fate":"수정구슬","candle":"촛불","cat":"낡은 책","shuffle":"*","amulet":"부적","hour":"모래시계"},"living":{"tv":"리모컨","coin":"쿠션","belly":"강아지","fetch":"공","cuckoo":"벽시계","moon":"커튼","fish":"어항","glow":"스탠드","robot":"로봇청소기","calendar":"달력"},"bedroom":{"cat":"이불","feather":"베개","alarm":"알람시계","closet":"옷장","sock":"손전등","mirror":"거울","stars":"무드등","sheep":"*","piggy":"돼지 저금통","diary":"일기장"},"bath":{"fill":"수도꼭지","duck":"고무오리","heart":"거울","paper":"휴지","flush":"변기 레버","bubble":"샴푸","brush":"칫솔","octopus":"샤워 커튼","scale":"체중계","drip":"*"},"kitchen":{"cake":"냉장고","fry":"달걀","popcorn":"전자레인지","kettle":"가스 불","soup":"냄비","cookie":"쿠키 통","toast":"토스터","rice":"밥솥","chop":"도마","spin":"*"},"cafe":{"shot":"커피 머신","latte":"라떼 잔","buzzer":"진동벨","sugar":"각설탕","secret":"메뉴판","cream":"휘핑크림","free":"쿠폰","bell":"카페 문","ice":"아이스 컵","jazz":"턴테이블"},"mart":{"cart":"카트","beep":"우유","sample":"시식 접시","sale":"*","melon":"수박","tower":"깡통 탑","freezer":"냉동고","weigh":"저울","roulette":"룰렛","receipt":"영수증"},"stationery":{"gacha":"뽑기 기계","sharp":"연필깎이","erase":"낙서장","sticker":"칭찬 스티커","flip":"공책","granny":"종","crayon":"크레파스","top":"팽이","cat":"*","slime":"슬라임"},"workshop":{"belt":"컨베이어 벨트","wrap":"곰 인형","horse":"작업대","music":"오르골","train":"장난감 기차","list":"소원 목록","nap":"요정","paint":"물감 통","sack":"선물 자루","snack":"작업 종"},"subway":{"tag":"교통카드","esc":"에스컬레이터","loop":"노선도","arrive":"*","psd":"스크린도어","encore":"버스커","can":"자판기","locker":"물품 보관함","poster":"광고판","umb":"우산"},"camp":{"smore":"마시멜로","fire":"모닥불","tent":"텐트","lantern":"랜턴","song":"기타","star":"밤하늘","melon":"아이스박스","swing":"해먹","owl":"나무","fish":"낚싯대"},"farm":{"pick":"딸기","bloom":"물뿌리개","dance":"벌통","crow":"허수아비","tractor":"트랙터","jam":"딸기","gift":"농부 할아버지","fly":"*","breeze":"비닐하우스","worm":"흙더미"},"picnic":{"lunch":"도시락","kite":"얼레","bubble":"비눗방울 막대","seed":"민들레","ants":"과자 부스러기","photo":"카메라","tea":"보온병","dust":"돗자리","sparrow":"*","spin":"*"},"puzzle":{"line":"젤리 막대","rotate":"회전 버튼","drop":"떨어지는 젤리","hold":"HOLD 칸","next":"NEXT 칸","bomb":"폭탄 블록","quake":"쌓인 젤리","pause":"일시 정지 버튼","combo":"젤리 줄","yawn":"*"},"dungeon":{"slime":"슬라임","heal":"물약","sword":"바위 속 검","gate":"레버","torch":"꺼진 횃불","mimic":"보물상자","bats":"*","trade":"상인","bones":"해골","secret":"금 간 벽"},"dream":{"clock":"녹는 시계","fish":"하늘 물고기","door":"하늘의 문","zip":"지퍼 달","swirl":"거대한 찻잔","stairs":"끝없는 계단","sheep":"양","rain":"뒤집힌 우산","mirror":"웅덩이","flip":"*"},"wonderland":{"late":"흰 토끼","small":"마셔요 병","big":"먹어요 케이크","grin":"*","tea":"찻주전자","dorm":"모자","paint":"페인트 붓","cards":"카드 병정","door":"작은 문","fall":"*"},"maple":{"acorn":"도토리","pile":"낙엽 더미","echo":"먼 산","tower":"돌탑","chest":"밤송이","spin":"단풍나무","boat":"계곡물","top":"이정표","hello":"*","gust":"*"},"sportsday":{"gourd":"콩주머니","tug":"줄다리기 줄","cheer":"응원 술","flags":"만국기","start":"선생님","roll":"큰 공","bread":"매달린 빵","score":"점수판","medal":"시상대","last":"*"},"playground":{"slide":"미끄럼틀","swing":"그네","seesaw":"시소","flag":"정글짐","castle":"모래 양동이","merry":"뺑뺑이","horse":"스프링 말","pile":"낙엽 더미","storm":"*","cat":"*"},"halloween":{"jack":"잭오랜턴","treat":"문","brew":"가마솥","fly":"빗자루","candy":"사탕","spider":"거미","sheet":"이불 유령","cat":"검은 고양이","shadow":"창문","bats":"*"},"sled":{"sled":"썰매","nose":"당근","roll":"눈덩이","fight":"눈싸움 친구","shake":"눈 쌓인 나무","lift":"리프트","angel":"눈밭","warm":"손난로","icicle":"고드름","hare":"*"},"icefish":{"bite":"낚싯대","school":"얼음 구멍","crack":"얼음판","ramen":"컵라면","flag":"깃발","bucket":"양동이","snowman":"눈사람","warm":"핫팩","aurora":"*","snore":"*"},"streetfood":{"flip":"붕어빵 틀","press":"호떡","potato":"군고구마 통","dip":"어묵 꼬치","bonus":"사장님","nuts":"군밤 팬","menu":"메뉴판","cat":"*","cash":"돈통","bun":"찜기"},"cabin":{"fire":"장작","aurora":"김 서린 창문","icicle":"고드름","tea":"주전자","mitten":"빨랫줄","story":"흔들의자","book":"동화책","loaf":"*","radio":"라디오","attic":"다락 사다리"},"backrooms":{"lights":"형광등","exit":"출구 표지판","noclip":"얼룩진 벽","water":"아몬드 물","phone":"전화기","carpet":"카펫","door":"문","hum":"*","eyes":"어두운 통로","level":"*"},"wizard":{"rune":"마법진","potion":"물약 병","broom":"빗자루","book":"주문책","owl":"부엉이","frog":"지팡이","scope":"망원경","mandrake":"맨드레이크","swirl":"*","candle":"*"},"hard":{"trophy_t3":"알 보관함","trophy_hold":"알 보관함","trophy_down":"알 보관함","trophy_side":"알 보관함","trophy_circ":"알 보관함","radar_dt":"오르골","radar_hold":"오르골","radar_up":"오르골","radar_side":"오르골","radar_shake":"오르골","globe_t3":"장난감 지구본","globe_hold":"장난감 지구본","globe_down":"장난감 지구본","globe_shake":"장난감 지구본","globe_circ":"장난감 지구본","mapb_dt":"크레파스 보물 지도","mapb_hold":"크레파스 보물 지도","mapb_up":"크레파스 보물 지도","mapb_side":"크레파스 보물 지도","mapb_circ":"크레파스 보물 지도","neon_t3":"무지개 가랜드","neon_down":"무지개 가랜드","neon_side":"무지개 가랜드","neon_shake":"무지개 가랜드","incub_dt":"부활절 바구니","incub_hold":"부활절 바구니","incub_up":"부활절 바구니","incub_down":"부활절 바구니","incub_shake":"부활절 바구니","prism_t3":"무지개 프리즘","prism_hold":"무지개 프리즘","prism_up":"무지개 프리즘","prism_side":"무지개 프리즘","prism_circ":"무지개 프리즘","term_dt":"브라운관 TV","term_down":"브라운관 TV","term_side":"브라운관 TV","term_shake":"브라운관 TV","term_circ":"브라운관 TV","hat_t3":"옷장","hat_hold":"옷장","hat_up":"옷장","hat_shake":"옷장","hat_circ":"옷장","vault_dt":"보물 깡통","vault_hold":"보물 깡통","vault_up":"보물 깡통","vault_side":"보물 깡통","vault_shake":"보물 깡통","neon_circ":"무지개 가랜드"}};
   /* ---- 힌트: 테마마다 맵 수만큼 ---- */
   const HUSED = load("hintUsed", {}), HINTED = load("hinted", {});
   let HINT = null;
@@ -11945,7 +11986,148 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
   }
   const roomNote = id => { const p = PART_OF[id]; return p ? `🪟 알의 방 꾸미기 획득 · ${PARTS[p.cat].name} 「${p.it.name}」` : ""; };
   function drawDoll(g, cx, cy, size, form){ SHELLM = "none"; try { drawForm(g, cx, cy, size, form, HATCH); } finally { SHELLM = null; } }
-  return { drawDoll, HLOG, showPaper, stored, lightGain, hardReward, showNote, SRM, NOTES, giveItem, giveHidden, drawDecos, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
+  /* ---- 에그 헌터의 방 (도트): 하드 모드 「무지갯빛 꿈의 방」과 같은 자리에 같은 물건들을 도트로 그려요 ---- */
+  const PP = Object.assign({}, IC, { d: "#5a3a26", D: "#8a5a3a", l: "#c8945a", L: "#e8c08a", c: "#fff3d8", e: "#ffe0ec", z: "#3a2a40", u: "#9a8ad8", U: "#6a5ab0" });
+  function hrGeom(W, H){
+    const fs = clamp(Math.round(Math.min(W / 100, H / 46)), 7, 13); ctx.save(); ctx.font = `${fs}px ${FAM}`; const cwv = ctx.measureText("M").width; ctx.restore();
+    const chv = Math.round(fs * 1.12), vis = Math.floor(W / cwv), rws = Math.ceil(H / chv), G = Math.round(rws * 0.74);
+    const R = (c, r, w, h) => ({ x: Math.round(c) * cwv, y: Math.round(r) * chv, w: w * cwv, h: h * chv });
+    return { gy: G * chv, ob: { neon: R(vis * 0.40, 4, 22, 3), trophy: R(vis * 0.03, G - 12, 11, 12), radar: R(vis * 0.17, 9, 11, 7), mapb: R(vis * 0.29, 9, 14, 7),
+      globe: R(vis * 0.45, G - 12, 13, 12), prism: R(vis * 0.31, G - 5, 7, 5), term: R(vis * 0.60, G - 9, 13, 9), incub: R(vis * 0.75, G - 10, 9, 10), hat: R(vis * 0.89, G - 12, 7, 12), vault: R(vis * 0.18, G + 3, 9, 4) } };
+  }
+  function spr(g, rc, gw, gh, fn){ const p = Math.max(1, Math.floor(Math.min(rc.w / gw, rc.h / gh))), ox = Math.round(rc.x + (rc.w - gw * p) / 2), oy = Math.round(rc.y + rc.h - gh * p);
+    fn((x, y, w, h, c) => { g.fillStyle = PP[c] || c; g.fillRect(ox + x * p, oy + y * p, w * p, h * p); }, p); }
+  const pegg = (B, x, y, c) => { B(x + 1, y, 1, 1, c); B(x, y + 1, 3, 2, c); B(x + 1, y + 3, 1, 1, c); B(x + 1, y + 1, 1, 1, "w"); };
+  const CURC = { awning: ["#3f8a5a", "#f4efe0"], dots: ["#fff3dc", "#ffe8c0"], pink: ["#e98aa8", "#c85a7a"], rag: ["#7a7a88", "#5c5c6a"], velvet: ["#8a2e9a", "#5e1a6e"], starry: ["#2a3678", "#1c2556"], check: ["#c8303e", "#e65060"], wave: ["#5eb0ec", "#f2f8ff"] };
+  function drawHRoom(g, W, H, t){
+    const GM = hrGeom(W, H), gy = GM.gy, O = GM.ob, A = ANI, q = Math.max(2, Math.round(H / 130));
+    // 벽: 라벤더 벽지 + 별 무늬
+    let gr = g.createLinearGradient(0, 0, 0, gy); gr.addColorStop(0, "#a894e0"); gr.addColorStop(1, "#d4c2f2"); g.fillStyle = gr; g.fillRect(0, 0, W, gy);
+    g.fillStyle = "rgba(255,255,255,.16)"; for (let y = q * 6; y < gy - q * 10; y += q * 14) for (let x = ((y / (q * 14)) % 2) * q * 9; x < W; x += q * 18){ g.fillRect(x, y, q, q * 3); g.fillRect(x - q, y + q, q * 3, q); }
+    g.fillStyle = "#f0d0e0"; g.fillRect(0, gy - q * 9, W, q * 9); g.fillStyle = "#e0b8cc"; for (let x = 0; x < W; x += q * 6) g.fillRect(x, gy - q * 9, q, q * 9); g.fillStyle = "#c898b0"; g.fillRect(0, gy - q * 10, W, q);
+    // 바닥: 나무 마루 + 러그
+    g.fillStyle = "#c8945a"; g.fillRect(0, gy, W, H - gy); g.fillStyle = "#a8784e"; for (let y = gy; y < H; y += q * 6){ g.fillRect(0, y, W, q * 0.6 | 1); for (let x = ((y - gy) / (q * 6)) % 2 * q * 20; x < W; x += q * 40) g.fillRect(x, y, q * 0.6 | 1, q * 6); }
+    g.fillStyle = "#6a4a32"; g.fillRect(0, gy, W, q);
+    const rcx = W * 0.5, rcy = gy + (H - gy) * 0.55, rx = W * 0.3, ry = (H - gy) * 0.34;
+    for (let y = -ry; y <= ry; y += q) { const hw = Math.round(rx * Math.sqrt(1 - (y / ry) ** 2) / q) * q; g.fillStyle = Math.abs(y) > ry - q * 2 ? "#ff6a9a" : (Math.abs(y) < q * 2 ? "#ffd0e0" : "#ff9ec0"); g.fillRect(rcx - hw, rcy + y, hw * 2, q); }
+    g.fillStyle = "#ffe8f0"; for (let k = 0; k < 9; k++){ const x = rcx - rx * 0.7 + k * rx * 0.175; g.fillRect(x, rcy - q, q, q); g.fillRect(x - q, rcy, q * 3, q); g.fillRect(x, rcy + q, q, q); }
+    // 창문 (방 꾸미기에서 고른 창밖 풍경과 커튼)
+    const wx = W * 0.64, wy = H * 0.07, ww = W * 0.21, wh = H * 0.34, cu = CURC[curP("curtain")] || CURC.pink;
+    g.fillStyle = "#8a5a3a"; g.fillRect(wx - q * 3, wy - q * 3, ww + q * 6, wh + q * 6); drawView(g, windowView(), Math.round(wx), Math.round(wy), Math.round(ww), Math.round(wh), H / 80);
+    g.fillStyle = "#8a5a3a"; g.fillRect(wx + ww / 2 - q, wy, q * 2, wh); g.fillRect(wx, wy + wh / 2 - q, ww, q * 2); g.fillStyle = "#6a4a2a"; g.fillRect(wx - q * 5, wy + wh + q * 3, ww + q * 10, q * 2);
+    g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(wx + q * 2, wy + q * 2, q * 6, wh * 0.35);
+    for (const side of [0, 1]) for (let k = 0; k < 5; k++){ const x = side ? wx + ww + q * 2 - k * q * 2 : wx - q * 4 + k * q * 2, sw = Math.sin(t * 1.2 + k) * q * 0.6; g.fillStyle = cu[k % 2]; g.fillRect(x + sw, wy - q * 5, q * 2, wh + q * 8 - k * q * 2); }
+    g.fillStyle = "#6a4a2a"; g.fillRect(wx - q * 7, wy - q * 6, ww + q * 14, q * 2);
+    { const gl = g.createRadialGradient(wx + ww / 2, wy + wh / 2, 0, wx + ww / 2, wy + wh / 2, W * 0.35); gl.addColorStop(0, "rgba(255,240,210,.18)"); gl.addColorStop(1, "rgba(255,240,210,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H); }
+    // 무지개 가랜드
+    { const b = O.neon, n = 11, RB = ["#ff5a6e", "#ffa14d", "#ffd34d", "#7dff9a", "#62c6ff", "#c99bff"];
+      for (let i = 0; i <= 40; i++){ const x = b.x + i / 40 * b.w, y = b.y + Math.sin(i / 40 * Math.PI) * b.h * 0.5; g.fillStyle = "#fff3d8"; g.fillRect(x, y, q, q); }
+      for (let i = 0; i < n; i++){ const fx = b.x + (i + 0.5) / n * b.w, fy = b.y + Math.sin((i + 0.5) / n * Math.PI) * b.h * 0.5 + q, s2 = Math.max(2, Math.round(b.w / n / 5)), sw = Math.round(Math.sin(t * 2 + i) * 0.6) * s2 * 0.5;
+        g.fillStyle = RB[i % 6]; for (let r2 = 0; r2 < 4; r2++) g.fillRect(fx - (4 - r2) * s2 / 2 + sw * r2 / 4, fy + r2 * s2, (4 - r2) * s2, s2); } }
+    // 오르골
+    spr(g, O.radar, 14, 10, (B) => { const sp = (A >> 1) % 2; B(6, 0, 2, 1, "c"); B(6, 1, 2, 2, "e"); if (sp){ B(5, 1, 1, 1, "e"); B(8, 1, 1, 1, "e"); } else { B(5, 2, 1, 1, "e"); B(8, 2, 1, 1, "e"); } B(5, 3, 4, 1, "p"); B(6, 4, 2, 1, "Y");
+      B(1, 5, 12, 5, "P"); B(1, 5, 12, 1, "y"); B(1, 9, 12, 1, "R"); B(4, 7, 1, 1, "y"); B(9, 7, 1, 1, "y"); B(13, 7, 1, 1, "m"); });
+    { const b = O.radar; for (let k = 0; k < 2; k++){ const qq = (t * 0.5 + k / 2) % 1; g.globalAlpha = 1 - qq; g.fillStyle = "#c99bff"; g.fillRect(b.x + b.w * (0.15 + k * 0.7), b.y - qq * b.h * 0.6, q, q * 3); g.fillRect(b.x + b.w * (0.15 + k * 0.7), b.y - qq * b.h * 0.6, q * 2, q); g.globalAlpha = 1; } }
+    // 크레파스 보물 지도
+    spr(g, O.mapb, 16, 13, (B) => { B(0, 1, 16, 12, "s"); B(0, 1, 16, 1, "S"); B(15, 1, 1, 12, "S"); B(14, 11, 2, 2, "S"); B(7, 0, 2, 2, "r");
+      [[2, 10], [4, 9], [6, 9], [7, 7], [9, 6], [11, 5]].forEach(([x, y]) => B(x, y, 1, 1, "R")); B(12, 3, 1, 1, "R"); B(14, 3, 1, 1, "R"); B(13, 4, 1, 1, "R"); B(12, 5, 1, 1, "R"); B(14, 5, 1, 1, "R");
+      B(3, 4, 2, 2, "g"); B(4, 6, 1, 1, "D"); B(9, 10, 4, 1, "b"); });
+    // 알 보관함
+    spr(g, O.trophy, 12, 22, (B) => { B(0, 0, 12, 22, "d"); B(1, 1, 10, 20, "z"); B(0, 0, 12, 1, "L"); B(1, 7, 10, 1, "l"); B(1, 14, 10, 1, "l"); B(1, 20, 10, 1, "l");
+      const EC = [["p", "b", "y"], ["g", "v", "o"], ["W", "r", "P"]]; [1, 8, 15].forEach((sy, k) => EC[k].forEach((c, j) => pegg(B, 1 + j * 3 + (j > 0 ? 0 : 0), sy + 1, c))); });
+    // 장난감 지구본
+    spr(g, O.globe, 14, 17, (B) => { const off = Math.floor(t * 2); for (let y = 0; y <= 12; y++) for (let x = 0; x <= 13; x++){ const dx = x - 6.5, dy = y - 6; if (dx * dx + dy * dy > 36) continue; const land = ((x + off) % 7 < 3 && y % 5 < 3) || ((x + off + 3) % 9 < 2 && y % 4 === 1); B(x, y, 1, 1, land ? "g" : "b"); }
+      B(13, 3, 1, 7, "Y"); B(12, 10, 1, 1, "Y"); B(6, 13, 2, 2, "Y"); B(3, 15, 8, 2, "D"); B(4, 3, 1, 1, "w"); });
+    // 무지개 프리즘
+    spr(g, O.prism, 12, 7, (B) => { for (let y = 0; y < 6; y++){ const w = 1 + Math.floor(y * 0.9) * 2, x0 = 3 - Math.floor(y * 0.9); B(x0, y, w, 1, y === 5 ? "W" : "w"); }
+      const RB = ["r", "o", "y", "g", "b", "v"]; RB.forEach((c, k) => B(7, 1 + k * 0.8, 5, 1, c)); B(0, 6, 8, 1, "D"); });
+    // 브라운관 TV
+    spr(g, O.term, 16, 13, (B) => { B(5, 0, 1, 3, "m"); B(10, 0, 1, 3, "m"); B(0, 3, 16, 9, "D"); B(0, 3, 16, 1, "l"); B(2, 5, 10, 6, "n");
+      const sc = ((t / 3) | 0) % 3; if (sc === 0){ B(5, 6, 4, 4, "y"); B(6, 7, 1, 1, "k"); B(8, 7, 1, 1, "k"); B(6, 9, 2, 1, "O"); } else if (sc === 1){ ["r", "o", "y", "g", "b", "v"].forEach((c, k) => B(2, 5 + k, 10, 1, c)); } else { B(3, 9, 8, 2, "g"); B(7, 6, 2, 3, "w"); B(6, 7, 1, 1, "p"); }
+      B(13, 6, 2, 2, "m"); B(13, 9, 2, 1, "k"); B(2, 12, 1, 1, "d"); B(13, 12, 1, 1, "d"); });
+    // 부활절 바구니
+    spr(g, O.incub, 12, 12, (B) => { B(2, 1, 1, 5, "D"); B(9, 1, 1, 5, "D"); B(3, 0, 6, 1, "D"); pegg(B, 1, 3, "p"); pegg(B, 4, 2, "b"); pegg(B, 7, 3, "y");
+      B(0, 6, 12, 6, "l"); for (let x = 1; x < 12; x += 2) B(x, 7, 1, 4, "D"); B(0, 6, 12, 1, "D"); B(1, 11, 10, 1, "D"); });
+    // 옷장
+    spr(g, O.hat, 9, 24, (B) => { B(3, 0, 3, 2, "k"); B(2, 2, 5, 1, "k"); B(3, 1, 3, 1, "r"); B(0, 4, 9, 20, "D"); B(1, 3, 7, 1, "d"); B(0, 4, 9, 1, "l");
+      B(1, 5, 3, 17, "l"); B(5, 5, 3, 17, "l"); B(3, 12, 1, 1, "y"); B(5, 12, 1, 1, "y"); B(4, 17, 1, 3, "r"); B(1, 23, 1, 1, "d"); B(7, 23, 1, 1, "d"); });
+    // 보물 깡통
+    spr(g, O.vault, 12, 6, (B) => { B(0, 1, 12, 5, "b"); B(0, 0, 12, 2, "N"); B(3, 3, 6, 2, "c"); B(4, 3, 1, 1, "o"); B(7, 4, 1, 1, "o"); });
+    return GM;
+  }
+  // 방 안을 돌아다니는 친구들
+  const HRF = { list: [], t0: 0 };
+  function hrSync(W, H, gy){
+    const ids = FORMS.filter(f => owned(f.id) && level(f.id) === HATCH).map(f => f.id);
+    HRF.list = HRF.list.filter(o => ids.includes(o.f));
+    for (const id of ids) if (!HRF.list.some(o => o.f === id)) HRF.list.push({ f: id, x: 0.12 + Math.random() * 0.76, y: Math.random(), vx: 0, pause: Math.random() * 2, dir: Math.random() < 0.5 ? -1 : 1, bub: null, hop: 0 });
+  }
+  function hrStep(dt){ for (const o of HRF.list){ o.pause -= dt; if (o.pause <= 0 && !o.vx){ o.vx = (0.03 + Math.random() * 0.05) * (Math.random() < 0.5 ? -1 : 1); o.dir = Math.sign(o.vx); o.walk = 1.5 + Math.random() * 3; }
+      if (o.vx){ o.x += o.vx * dt; o.y = Math.max(0, Math.min(1, o.y + (Math.random() - 0.5) * dt * 0.2)); o.walk -= dt; if (o.x < 0.06 || o.x > 0.94){ o.vx = -o.vx; o.dir = Math.sign(o.vx); } if (o.walk <= 0){ o.vx = 0; o.pause = 1 + Math.random() * 3; } }
+      if (!o.bub && Math.random() < dt * 0.06) o.bub = { s: (REACT[o.f] && REACT[o.f][0]) || "♪", t: performance.now() / 1000 };
+      if (o.bub && performance.now() / 1000 - o.bub.t > 2.2) o.bub = null; o.hop = Math.max(0, o.hop - dt * 3); } }
+  function hrDrawFriends(g, W, H, gy, t, opt){
+    opt = opt || {};
+    const size = Math.max(34, H * 0.14), y0 = gy + size * 0.85, y1 = H - size * 0.12;
+    [...HRF.list].sort((a, b) => a.y - b.y).forEach(o => { const x = o.x * W, y = y0 + o.y * (y1 - y0), bob = o.vx ? Math.abs(Math.sin(t * 9 + o.x * 20)) * size * 0.06 : 0, hop = Math.sin(o.hop * Math.PI) * size * 0.35;
+      g.fillStyle = "rgba(60,30,20,.28)"; g.fillRect(x - size * 0.26, y - 2, size * 0.52, 4);
+      const ti = opt.still ? opt.still * (((o.f.length * 7) % 3) - 1) * 0.16 : 0;
+      const saveA = ANI; if (opt.still > 0.3) ANI = 0;   // 멈춰 앉으면 꼼짝도 안 해요 (유령도 둥실거리지 않게)
+      g.save(); g.translate(x, y - bob - hop); g.rotate(ti); if (o.dir < 0) g.scale(-1, 1); drawDoll(g, 0, -size / 2, size, o.f); g.restore(); ANI = saveA;
+      // 꼬리표: 어릴 적 인형마다 달아 둔 이름표 (삐뚤빼뚤한 글씨)
+      if (opt.tag){ const fz2 = Math.max(8, Math.round(size * 0.12)), lab = `${(NAME || "내").slice(0, 4)} 꺼♥`; g.save(); g.globalAlpha = opt.tag; g.font = `${fz2}px ${FAM}`; const tw2 = g.measureText(lab).width + 8, tx = x + size * 0.1, ty = y - size * 0.22;
+        g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x + size * 0.05, y - size * 0.38); g.lineTo(tx + 3, ty + 2); g.stroke();
+        g.translate(tx, ty); g.rotate(0.18); g.fillStyle = "#fff6ea"; g.fillRect(0, 0, tw2, fz2 + 5); g.fillStyle = "#e05a7a"; g.textBaseline = "top"; g.fillText(lab, 4, 3); g.restore(); }
+      o.sx = x; o.sy = y - size / 2; o.sz = size;
+      if (o.bub){ const s = o.bub.s, fz = Math.max(11, Math.round(H / 32)); g.font = `${fz}px ${FAM}`; const tw = g.measureText(s).width + 14, bx = x - tw / 2, by = y - size - fz * 1.9;
+        g.fillStyle = "#fff8ee"; g.fillRect(bx, by, tw, fz * 1.5); g.fillRect(x - 3, by + fz * 1.5, 6, 4); g.fillStyle = "#4a3050"; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(s, x, by + fz * 0.78); g.textAlign = "left"; g.textBaseline = "alphabetic"; } });
+  }
+  // 하드 모드를 다 깨면: 아스키로 그려진 꿈의 방이, 한 칸씩 선명한 도트 방으로 바뀌어요
+  function dotReveal(cb){
+    const ov = document.createElement("div"); ov.className = "dotRev"; ov.innerHTML = `<canvas></canvas><div class="drT"></div>`; document.body.appendChild(ov);
+    const c = ov.querySelector("canvas"), off = document.createElement("canvas"), t0 = performance.now(), DUR = 3600, HOLD = 3200, FADE = 1200; let last = t0;
+    melody([523, 659, 784, 1047, 1319, 1568, 2093], 0.22, "sine", 0.03);
+    const loop = () => { const now2 = performance.now(), el = now2 - t0, dt = Math.min(0.1, (now2 - last) / 1000); last = now2;
+      const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+      if (c.width !== Math.round(W * dpr)){ c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); off.width = c.width; off.height = c.height; }
+      const og = off.getContext("2d"); og.setTransform(dpr, 0, 0, dpr, 0, 0); og.imageSmoothingEnabled = false; const GM = drawHRoom(og, W, H, now2 / 1000);
+      if (el > DUR * 0.7){ hrSync(W, H, GM.gy); hrStep(dt); og.globalAlpha = Math.min(1, (el - DUR * 0.7) / 900); hrDrawFriends(og, W, H, GM.gy, now2 / 1000); og.globalAlpha = 1; }
+      const g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+      const ts = Math.round(18 * dpr), cx = c.width / 2, cy = c.height * 0.55, md = Math.hypot(cx, cy), pr = Math.min(1.2, el / DUR * 1.2);
+      for (let y = 0; y < c.height; y += ts) for (let x = 0; x < c.width; x += ts){ const h2 = ((x * 7919 + y * 104729) >>> 0) % 1000 / 1000, d = Math.hypot(x + ts / 2 - cx, y + ts / 2 - cy) / md + h2 * 0.18;
+        if (d < pr){ g.drawImage(off, x, y, ts, ts, x, y, ts, ts); if (pr - d < 0.06){ g.fillStyle = `rgba(255,255,255,${(0.06 - (pr - d)) / 0.06 * 0.8})`; g.fillRect(x, y, ts, ts); } } }
+      const T = ov.querySelector(".drT"); if (el > DUR + 400 && !T.textContent){ T.textContent = "…아, 이 방."; T.classList.add("in"); }
+      if (el > DUR + HOLD){ ov.style.opacity = String(Math.max(0, 1 - (el - DUR - HOLD) / FADE)); ov.style.background = "#000"; }
+      if (el > DUR + HOLD + FADE){ ov.remove(); cb && cb(); return; }
+      requestAnimationFrame(loop); };
+    loop();
+  }
+  let HR = null;
+  function openHRoom(){
+    if (!HR){
+      HR = document.createElement("div"); HR.id = "hroom"; HR.className = "hidden";
+      HR.innerHTML = `<canvas class="hrCv"></canvas><div class="hrBar"><b>🏠 에그 헌터의 방</b><span class="hrN"></span><span class="hrSp"></span><button type="button" data-h="wear">👗 옷장</button><button type="button" data-h="form">🥚 알 보관함</button><button type="button" data-h="room">🛋 꾸미기</button><button type="button" data-h="exit">🚪 나가기</button></div><div class="hrTip">친구를 톡 누르면 반응해요 · 옷장과 알 보관함도 눌러 보세요</div>`;
+      $("#deco").before(HR);
+      HR.querySelectorAll("[data-h]").forEach(b => b.onclick = e => { e.stopPropagation(); blip(); const h = b.dataset.h; if (h === "exit") closeHRoom(); else openDeco(h); });
+      HR.querySelector(".hrCv").addEventListener("click", e => { const x = e.clientX, y = e.clientY, GM = HR._gm; if (!GM) return;
+        const fr = HRF.list.find(o => o.sz && Math.abs(x - o.sx) < o.sz * 0.4 && Math.abs(y - o.sy) < o.sz * 0.5);
+        if (fr){ fr.hop = 1; const r = REACT[fr.f]; fr.bub = { s: (r && r[0]) || `${NAME || "안녕"}!`, t: performance.now() / 1000 }; if (r){ tone(r[1][0], 0.02, .12, .03, "square"); tone(r[1][1], 0.15, .14, .03, "square"); } return; }
+        const inR = rc => x >= rc.x - 14 && x <= rc.x + rc.w + 14 && y >= rc.y - 16 && y <= rc.y + rc.h + 6;
+        if (inR(GM.ob.hat)){ blip(); openDeco("wear"); } else if (inR(GM.ob.trophy) || inR(GM.ob.incub)){ blip(); openDeco("form"); } });
+    }
+    HR.classList.remove("hidden"); document.body.classList.add("inroom"); HRF.t0 = performance.now(); MUSIC.play(DECO_SONG);
+    let last = performance.now();
+    const loop = () => { if (!HR || HR.classList.contains("hidden")) return; requestAnimationFrame(loop);
+      const now2 = performance.now(), dt = Math.min(0.1, (now2 - last) / 1000); last = now2;
+      const c = HR.querySelector(".hrCv"), dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight;
+      if (c.width !== Math.round(W * dpr) || c.height !== Math.round(H * dpr)){ c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+      const g = c.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
+      const GM = drawHRoom(g, W, H, now2 / 1000); HR._gm = GM; hrSync(W, H, GM.gy); hrStep(dt); hrDrawFriends(g, W, H, GM.gy, now2 / 1000);
+      HR.querySelector(".hrN").textContent = `친구 ${HRF.list.length} / ${FORMS.length}`; };
+    loop();
+  }
+  function closeHRoom(){ if (!HR) return; HR.classList.add("hidden"); document.body.classList.remove("inroom"); MUSIC.play(M && M.music); renderTitle(); }
+  return { dotReveal, openHRoom, closeHRoom, drawHRoom, hrSync, hrStep, hrDrawFriends, HRF, traceAt, drawDoll, HLOG, showPaper, stored, lightGain, hardReward, showNote, SRM, NOTES, giveItem, giveHidden, drawDecos, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
 })();
 
 
@@ -12100,11 +12282,10 @@ MAPBY.tut = TUT; FOUND.tut = new Set();
 /* ---------------- 처음 한 번: 짧은 이야기 (페이드 인·아웃) ---------------- */
 const STORY = (() => {
   const INTRO = [
-    { a: "basket",  t: "부활절 밤, 에그 바구니가 와르르 쏟아졌어요" },
-    { a: "scatter", t: "에그들은 세상 곳곳으로 숨어 버렸어요" },
-    { a: "one",     t: "바구니에 남은 건 작은 알 하나뿐" },
+    { a: "scatter", t: "부활절 밤, 누군가 세상 곳곳에 에그를 숨겨 두었어요" },
+    { a: "one",     t: "남은 건 작은 알 하나와, 삐뚤빼뚤한 글씨의 쪽지 한 장. 「다 찾아 줘. 꼭이야.」" },
     { a: "glow",    t: "숨은 에그를 찾을수록 알에 빛이 모여 자라나요" },
-    { a: "hand",    t: "먼저, 에그 찾는 법을 연습해 볼까요?" },
+    { a: "hand",    t: "자, 숨바꼭질을 시작해 볼까요? 먼저 에그 찾는 법부터!" },
   ];
   const ENDING = [
     { a: "return",  t: () => `세상 곳곳에 숨었던 에그 ${TOTAL_ALL}개가 모두 돌아왔어요` },
@@ -12209,17 +12390,22 @@ const EPI_SONG = Object.assign(mkTune({ bpm: 76, vol: 1.6,
         76, 0, 79, 0, 84, 0, 86, 0,  84, 0, 83, 81, 79, 0, 76, 0,  77, 0, 76, 74, 72, 0, 74, 0,  74, 0, 0, 71, 72, 0, 0, 0],
   melT: "sine", len: 1.1, pad: 3.4, mv: 0.026, bass: 1 }), { force: 1 });
 const EPILOGUE = (() => {
+  // "~"로 시작하는 줄은 나의 독백(1인칭)이에요. 검은 화면에서 시작해, 에그를 찾으며 지나온 맵들에서 추억을 하나씩 되찾아요
   const SL = [
-    ["@roof",      () => `밤 열한 시, 회사 옥상. ${NAME || "나"}의 하루는 오늘도 야근으로 저물고 있었어요`],
-    ["@roof",      () => "틈틈이 켜던 작은 게임에서, 마지막 에그를 방금 찾았어요"],
-    ["living",     () => "에그를 하나씩 찾을 때마다 잊고 있던 장면이 떠올랐어요. 거실 소파 뒤 숨바꼭질"],
-    ["country",    () => "할머니 집 마루의 수박 냄새, 감나무 밑 보물찾기"],
-    ["playground", () => "해 질 녘까지 놀던 놀이터, 모래성 속에 묻어 둔 비밀 에그"],
-    ["stationery", () => "용돈을 꼭 쥐고 달려가던 학교 앞 문구점"],
-    ["garden",     () => `부활절마다 바구니 가득 에그를 숨기던 꼬마 에그 헌터. 그 꼬마가 바로 ${NAME || "나"}였어요`],
-    ["@roof2",     () => "추억은 사라진 게 아니라, 숨어 있었을 뿐이에요"],
+    ["@black",     () => "~…언제부터였을까."],
+    ["@black",     () => "~누군가 세상 곳곳에 숨겨 둔 에그들. 하나씩 찾을 때마다, 낯익은 장면이 스쳐 지나갔어."],
+    ["@black",     () => "~삐뚤빼뚤한 쪽지, 어디선가 본 낙서, 오래된 일지…"],
+    ["@black",     () => "~아. 그 에그를 숨긴 건… 어린 시절의 나였구나."],
+    ["living",     () => "~비 오는 날이면 거실이 내 세상이었어. 소파 쿠션으로 성을 쌓고, 엄마가 부를 때까지 숨바꼭질을 했지.", 1],
+    ["country",    () => "~여름방학마다 할머니 집에 갔어. 마루에 엎드려 수박을 먹고, 감나무 그늘에서 낮잠을 잤지.", 1],
+    ["playground", () => "~학교가 끝나면 곧장 놀이터로 달려갔어. 친구들이랑 해가 질 때까지 모래성을 쌓고 또 쌓았지.", 1],
+    ["stationery", () => "~백 원짜리 동전을 꼭 쥐고 문구점 앞을 서성였어. 뽑기 하나에 하루가 통째로 행복했지.", 1],
+    ["bedroom",    () => "~잠들기 전엔 이불 속에서 손전등을 켜고 일기를 썼어. 오늘 있었던 일, 내일 하고 싶은 일.", 1],
+    ["garden",     () => "~부활절이면 바구니 가득 에그를 숨기며 생각했어. 언젠가 어른이 된 내가, 이걸 찾아 줬으면 좋겠다고."],
+    ["garden",     () => "~꼬마야, 네가 숨긴 에그… 전부 찾았어. 오래 기다리게 해서 미안해."],
+    ["garden",     () => "추억은 사라진 게 아니라, 숨어 있었을 뿐이에요"],
   ];
-  const DUR = [5600, 6200, 5400, 5000, 5000, 4600, 6400, 6400];
+  const DUR = [3600, 5600, 4800, 5800, 6800, 6400, 6800, 6400, 6400, 6800, 5800, 6400];
   // 노래가 흐르는 동안 보여 줄 장면: 인형이 놓인 자리 [x, 바닥 y] (화면 비율)
   const MT = [
     ["living",     [[0.30, 0.80], [0.47, 0.84], [0.88, 0.545], [0.63, 0.76]]],
@@ -12235,7 +12421,7 @@ const EPILOGUE = (() => {
   function layout(spots, off){ const fl = friends(); return spots.map((p, k) => ({ f: fl[(off + k) % fl.length], x: p[0], y: p[1], d: 0.35 + k * 0.45, tilt: ((off + k) % 3 - 1) * 0.12 })); }
   function fade(fn){ const f = box.querySelector(".epFade"); f.classList.add("on"); setTimeout(() => { fn(); f.classList.remove("on"); }, 420); }
   // 회사 옥상 (아스키 그림): 도시 야경 · 난간 · 휴대폰 불빛
-  let scene = null;
+  let scene = null, spot = false;
   function roof(g, W, H, t, late){
     const fs = Math.max(10, Math.round(H / 28)), cwR = fs * 0.62, cols = Math.ceil(W / cwR), rowsR = Math.ceil(H / fs);
     const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, late ? "#1c1a3e" : "#0b0d1e"); sky.addColorStop(0.45, late ? "#5a4a7a" : "#2a2448"); sky.addColorStop(0.6, late ? "#c08aa0" : "#4a3a5a"); sky.addColorStop(1, "#141020");
@@ -12310,12 +12496,61 @@ const EPILOGUE = (() => {
     // 바닥: 낡은 러그
     for (let r = Math.round(rowsR * 0.8); r < rowsR; r++) for (let c = 0; c < cols; c++) if ((c + r * 2) % 5 === 0) P(c, r, "~", "rgba(200,150,170,.25)");
   }
+  // 1인칭: 밤 옥상에서 두 손으로 쥔 휴대폰, 화면엔 방금까지 하던 게임(진짜 게임 화면)이 떠 있어요
+  const GBG = ["#1a1440", "#5a3f8e", "#f0a8b8", "#22183a"];
+  function pov(g, W, H, t, late){
+    const sway = Math.sin(t * 0.9) * 2, sw2 = Math.cos(t * 0.7) * 1.5, zoom = late ? 1 : 1 + Math.min(0.06, (performance.now() - mt0) / 1000 * 0.008);
+    g.fillStyle = "#07060c"; g.fillRect(0, 0, W, H);
+    // 흐릿한 도시 불빛 (초점이 화면에 있어서 뒤는 번져 보여요)
+    for (let k = 0; k < 26; k++){ const x = ((k * 97) % 100) / 100 * W, y = H * (0.05 + ((k * 37) % 30) / 100), r = 6 + (k % 4) * 5; const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, k % 5 ? `rgba(255,200,120,${0.12 + 0.05 * Math.sin(t + k)})` : "rgba(255,90,90,.12)"); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+    const pw = Math.min(W * 0.5, H * 1.25) * zoom, ph = pw * 0.47, px0 = W / 2 - pw / 2 + sway, py0 = H * 0.4 - ph / 2 + sw2;
+    // 화면 불빛이 얼굴 쪽으로 번져요
+    const gl = g.createRadialGradient(W / 2, H / 2, ph * 0.3, W / 2, H / 2, W * 0.6); gl.addColorStop(0, late ? "rgba(240,190,220,.16)" : "rgba(170,190,255,.14)"); gl.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H);
+    // 휴대폰 몸체
+    const rr = (x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+    g.fillStyle = "#0d0d12"; rr(px0 - 10, py0 - 10, pw + 20, ph + 20, 16); g.fill(); g.strokeStyle = "#2a2a34"; g.lineWidth = 2; g.stroke();
+    // 화면: 진짜 게임 화면을 그대로
+    g.save(); rr(px0, py0, pw, ph, 8); g.clip();
+    const bg = g.createLinearGradient(0, py0, 0, py0 + ph); bg.addColorStop(0, GBG[0]); bg.addColorStop(0.55, GBG[1]); bg.addColorStop(0.74, GBG[2]); bg.addColorStop(0.75, GBG[3]); bg.addColorStop(1, "#140e24"); g.fillStyle = bg; g.fillRect(px0, py0, pw, ph);
+    try { const gc = document.getElementById("c"); g.imageSmoothingEnabled = true; g.drawImage(gc, px0, py0, pw, ph); } catch (e){}
+    g.fillStyle = "rgba(255,255,255,.04)"; g.fillRect(px0, py0, pw, ph * 0.35);   // 유리 반사
+    if (!late){ g.font = `${Math.round(ph * 0.09)}px "Galmuri11", monospace`; g.textAlign = "center"; g.fillStyle = `rgba(255,240,200,${0.6 + 0.3 * Math.sin(t * 3)})`; g.fillText("★ 50 / 50 ★", px0 + pw / 2, py0 + ph * 0.16); g.textAlign = "left"; }
+    g.restore();
+    // 두 손: 휴대폰 양쪽 끝을 감싸 쥐고, 엄지만 화면 가장자리에 살짝 (화면 불빛에 윤곽만 보여요)
+    const rim = late ? "rgba(240,190,220,.45)" : "rgba(170,190,255,.4)";
+    const hand = dir => { g.save(); g.translate(dir > 0 ? px0 - 6 : px0 + pw + 6, py0 + ph * 0.5); g.scale(dir, 1);
+      g.fillStyle = "#1e1820"; g.beginPath(); g.moveTo(-pw * 0.02, -ph * 0.42); g.quadraticCurveTo(-pw * 0.1, -ph * 0.3, -pw * 0.11, ph * 0.2); g.quadraticCurveTo(-pw * 0.13, ph * 1.2, -pw * 0.2, H); g.lineTo(pw * 0.1, H); g.quadraticCurveTo(pw * 0.06, ph * 0.9, pw * 0.02, ph * 0.56); g.lineTo(pw * 0.02, -ph * 0.42); g.closePath(); g.fill();
+      g.strokeStyle = rim; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-pw * 0.02, -ph * 0.42); g.quadraticCurveTo(-pw * 0.1, -ph * 0.3, -pw * 0.11, ph * 0.2); g.stroke();
+      // 엄지
+      g.fillStyle = "#2a2028"; g.beginPath(); g.ellipse(pw * 0.035, ph * 0.18, pw * 0.05, ph * 0.075, -0.35, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = rim; g.beginPath(); g.ellipse(pw * 0.035, ph * 0.18, pw * 0.05, ph * 0.075, -0.35, -2.6, -0.6); g.stroke();
+      g.restore(); };
+    hand(1); hand(-1);
+    // 손목·소매 아래쪽
+    g.fillStyle = "#0e0b12"; g.fillRect(0, H * 0.9, W, H * 0.1);
+  }
   function draw(){
     raf = requestAnimationFrame(draw); if (!box || !cv) return;
     const dpr = Math.min(2, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
     if (cv.width !== Math.round(W * dpr)){ cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
     const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.imageSmoothingEnabled = false;
     if (scene === "@shelf"){ shelf(g, W, H, (performance.now() - mt0) / 1000); return; }
+    if (scene === "@room"){ const nw = performance.now(), dt = Math.min(0.1, (nw - (draw.lt || nw)) / 1000), el = (nw - mt0) / 1000; draw.lt = nw; const GM = LIFE.drawHRoom(g, W, H, nw / 1000); LIFE.hrSync(W, H, GM.gy);
+      // 처음엔 신나게 돌아다니다가… 하나둘 멈춰 앉아요. 원래 그 자리에 놓여 있던 것처럼
+      const still = Math.max(0, Math.min(1, (el - 7) / 1.5));
+      if (still > 0){ const L2 = [...LIFE.HRF.list].sort((a, b) => a.x - b.x), n2 = L2.length;
+        L2.forEach((o, i) => { o.vx = 0; o.pause = 99; o.bub = null; o.hop = 0; o.dir = 1; const tx = 0.08 + 0.84 * (i + 0.5) / n2, ty = n2 > 7 ? (i % 2 ? 0.85 : 0.2) : 0.5; o.x += (tx - o.x) * Math.min(1, dt * 2.2); o.y += (ty - o.y) * Math.min(1, dt * 2.2); }); } else LIFE.hrStep(dt);
+      LIFE.hrDrawFriends(g, W, H, GM.gy, nw / 1000, { still });
+      if (still > 0){ g.fillStyle = `rgba(20,10,30,${still * 0.18})`; g.fillRect(0, 0, W, H); }
+      if (el > 10 && !box.classList.contains("songcap")){ const T = box.querySelector(".epT"); T.textContent = "…다들, 여기 있었구나."; T.classList.add("mono"); T.classList.remove("in"); void box.offsetWidth; T.classList.add("in"); box.classList.add("songcap"); }
+      return; }
+    if (scene === "@black"){ g.fillStyle = "#000"; g.fillRect(0, 0, W, H); const tt = performance.now() / 1000; for (let k = 0; k < 14; k++){ const a = 0.05 + 0.05 * Math.sin(tt * 0.6 + k * 1.3); g.fillStyle = `rgba(255,230,190,${a})`; g.fillRect(((k * 137) % 100) / 100 * W, ((k * 71) % 100) / 100 * H, 2, 2); } return; }
+    box.classList.toggle("top", false);
+    if (!scene && spot){ const p = LIFE.traceAt(), tt = (performance.now() - mt0) / 1000; if (p){ const rad = Math.min(W, H) * (0.12 + Math.min(1, tt / 2) * 0.22), gr = g.createRadialGradient(p[0], p[1], rad * 0.25, p[0], p[1], rad * 1.8);
+      gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.45, "rgba(0,0,0,.18)"); gr.addColorStop(1, `rgba(0,0,0,${0.6 - Math.min(0.2, tt * 0.04)})`); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const gl = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], rad * 0.6); gl.addColorStop(0, `rgba(255,230,180,${0.16 + 0.06 * Math.sin(tt * 2)})`); gl.addColorStop(1, "rgba(255,230,180,0)"); g.fillStyle = gl; g.fillRect(0, 0, W, H); } }
+    if (scene === "@pov" || scene === "@pov2"){ pov(g, W, H, performance.now() / 1000, scene === "@pov2"); return; }
     if (scene){ roof(g, W, H, performance.now() / 1000, scene === "@roof2"); return; }
     if (!dolls.length) return;
     const size = Math.max(30, H * 0.105);
@@ -12331,10 +12566,11 @@ const EPILOGUE = (() => {
     if (i >= SL.length){ montage(); return; }
     const [mid, tx] = SL[i];
     const go = () => {
-      scene = mid[0] === "@" ? mid : null;
+      scene = mid[0] === "@" ? mid : null; spot = !!SL[i][2]; box.classList.remove("mid");
+      if (scene && scene.startsWith("@pov") && MAPBY.hard && M.id !== "hard") setMap("hard");
       if (!scene && MAPBY[mid] && M.id !== mid) setMap(mid);
       dolls = []; mt0 = performance.now();
-      const T = box.querySelector(".epT"); T.textContent = tx(); T.classList.remove("in"); void box.offsetWidth; T.classList.add("in");
+      const T = box.querySelector(".epT"), raw = tx(), mono = raw[0] === "~"; T.textContent = mono ? raw.slice(1) : raw; T.classList.toggle("mono", mono); T.classList.remove("in"); void box.offsetWidth; T.classList.add("in");
       box.querySelector(".epN").textContent = `${i + 1} / ${SL.length}`;
     };
     if (i > 0 && SL[i - 1][0] !== mid) fade(go); else go();
@@ -12345,8 +12581,8 @@ const EPILOGUE = (() => {
     if (ph !== "song"){ ph = "song"; box.classList.add("song"); mi = 0; window.EPI_SONG = EPI_SONG; MUSIC.play(EPI_SONG); }
     if (mi >= 1){ final(); return; }
     // 한 장면: 오래된 방 선반 위에 친구들(인형)이 나란히
-    fade(() => { scene = "@shelf"; dolls = []; mt0 = performance.now(); });
-    tmr = setTimeout(() => { mi++; montage(); }, 14000);
+    fade(() => { scene = "@room"; dolls = []; mt0 = performance.now(); });
+    tmr = setTimeout(() => { mi++; montage(); }, 16500);
   }
   function final(){
     clearTimeout(tmr); fin = 1;
@@ -12355,7 +12591,7 @@ const EPILOGUE = (() => {
   }
   function end(){ clearTimeout(tmr); cancelAnimationFrame(raf); window.EPI = false; window.EPI_SONG = null; MUSIC.stop(); document.body.classList.remove("epi"); box.remove(); box = null; cv = null; if (prev && MAPBY[prev]) setMap(prev); if (cb) cb(); }
   function play(done){
-    cb = done; prev = M && M.id; i = 0; fin = 0; ph = "cap"; dolls = []; scene = null; window.EPI = true; document.body.classList.add("epi");
+    cb = done; prev = M && M.id; i = 0; fin = 0; ph = "cap"; dolls = []; scene = null; window.__sc = 0; window.EPI = true; document.body.classList.add("epi");
     box = document.createElement("div"); box.className = "epiBox";
     box.innerHTML = `<canvas class="epDolls"></canvas><div class="epCap"><div class="epT"></div><div class="epN"></div><div class="epS">누르면 넘어가요</div></div><div class="epNote">♪</div><div class="epFin"></div><div class="epFade"></div>`;
     box.onclick = () => { if (fin){ if (box.classList.contains("fin")) end(); return; } blip(); if (ph === "song"){ mi++; montage(); } else { i++; show(); } };
@@ -12469,6 +12705,7 @@ function frame(now){
   depth.fill(-1e9); chars.fill(undefined); owner.fill(0); glow.fill(0); dimA.fill(0); PXQ.length = 0; FRQ.length = 0;
   ca = Math.cos(angle); sa = Math.sin(angle);
   ASC = !!M.ascii; M.draw(dt); ASC = false;
+  { const f = (M.filter && !window.EPI) ? M.filter() : ""; if (cv.style.filter !== f) cv.style.filter = f; }
   LIFE.draw();
   drawParts();
   if (M.post) M.post();
@@ -12525,7 +12762,7 @@ const NAMES = {
   cabin: ["벽난로", "장작", "김 서린 창문", "고드름", "주전자", "빨랫줄", "흔들의자", "동화책", "고양이", "라디오", "다락 사다리", "옷걸이", "러그", "벽", "선반"],
   backrooms: ["형광등", "출구 표지판", "얼룩진 벽", "아몬드 물", "탐험가", "전화기", "카펫", "문", "콘센트", "어두운 통로", "꼬마 유령", "천장", "벽", "웅덩이"],
   wizard: ["마법진", "물약 병", "빗자루", "주문책", "부엉이", "지팡이", "개구리", "망원경", "맨드레이크", "마법 모자", "촛불", "별자리 지도", "창문", "책장"],
-  hard: ["추억 선반", "오르골", "장난감 지구본", "크레파스 보물 지도", "무지개 가랜드", "부활절 바구니", "무지개 프리즘", "브라운관 TV", "모자 걸이", "보물 깡통", "벽", "바닥", "책상", "구슬"],
+  hard: ["알 보관함", "오르골", "장난감 지구본", "크레파스 보물 지도", "무지개 가랜드", "부활절 바구니", "무지개 프리즘", "브라운관 TV", "옷장", "보물 깡통", "벽", "바닥", "책상", "구슬"],
   living: ["TV", "리모컨", "소파", "쿠션", "강아지", "공", "벽시계", "커튼", "어항", "스탠드", "로봇청소기", "달력", "러그", "책장", "화분", "벽"],
   bedroom: ["침대", "이불", "베개", "알람시계", "옷장", "손전등", "침대 밑", "거울", "무드등", "돼지 저금통", "일기장", "창문", "화장대", "러그"],
   bath: ["욕조", "수도꼭지", "고무오리", "거울", "휴지", "변기", "변기 레버", "샴푸", "칫솔", "샤워 커튼", "체중계", "타일", "세면대", "수건"],
@@ -12817,9 +13054,9 @@ $("#tutAgain").onclick = () => { blip(); tutStart(); };
 $("#nick").addEventListener("keydown", e => { if (e.key === "Enter") $("#start").click(); });
 $("#btnDex").onclick = openDex;
 $("#btnHint").onclick = () => LIFE.useHint();
-$("#btnDeco").onclick = () => { audio(); LIFE.openDeco(); };
-document.querySelectorAll(".scrTools button").forEach(b => b.onclick = e => { e.stopPropagation(); audio(); if (b.dataset.act === "deco") LIFE.openDeco(); else { blip(); $("#setting").classList.remove("hidden"); } });
-$("#lifeL").onclick = e => { if (e.target.id === "lifeEgg") return; audio(); LIFE.openDeco(); };
+$("#btnDeco").onclick = () => { audio(); LIFE.openHRoom(); };
+document.querySelectorAll(".scrTools button").forEach(b => b.onclick = e => { e.stopPropagation(); audio(); if (b.dataset.act === "deco") LIFE.openHRoom(); else { blip(); $("#setting").classList.remove("hidden"); } });
+$("#lifeL").onclick = e => { if (e.target.id === "lifeEgg") return; audio(); LIFE.openHRoom(); };
 $("#deco").addEventListener("click", e => { if (e.target.id === "deco" || e.target.closest("[data-close]")) LIFE.renderTitle(); });
 $("#btnMap").onclick = () => openTitle(true, true);
 function syncSound(){ const b = $("#btnSound"); b.innerHTML = soundOn ? "🔊 효과음<small>켜짐</small>" : "🔇 효과음<small>꺼짐</small>"; b.classList.toggle("on", soundOn); }

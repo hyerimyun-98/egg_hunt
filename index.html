@@ -10769,7 +10769,7 @@ const LIFE = (() => {
   // 알마다 따로 꾸며요 (같은 아이템을 여러 알이 함께 써도 돼요)
   const WDEF = () => ({ hat: null, neck: null, back: null, st: [], bg: null, off: [] });
   const WEARS = load("wears", null) || (() => { const o = {}; o[FORM] = Object.assign(WDEF(), load("wear", {})); return o; })();
-  const getWear = f => (WEARS[f] = Object.assign(WDEF(), WEARS[f] || {}));
+  const getWear = f => { let w = WEARS[f]; if (!w){ w = WEARS[f] = WDEF(); } else { const d = WDEF(); for (const k in d) if (!(k in w)) w[k] = d[k]; } return w; };   // 같은 객체를 계속 써요 (새로 만들면 꾸민 게 사라져요)
   let WEAR = getWear(FORM);
   const setForm = f => { FORM = f; save("form", FORM); WEAR = getWear(f); };
   const saveWear = () => save("wears", WEARS);

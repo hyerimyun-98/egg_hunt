@@ -10580,7 +10580,7 @@ const THEMES = [
   { id: "game",       icon: "🕹️", name: "게임",       maps: ["pixel", "arcade", "puzzle", "dungeon"] },
   { id: "place",      icon: "📍", name: "장소",       maps: ["tennis", "cathedral", "opera", "studio", "cafe", "mart", "stationery"] },
   { id: "weird",      icon: "❓", name: "???",        maps: ["desktop", "wizard", "dream", "wonderland"] },
-  { id: "hard",       icon: "💀", name: "하드 모드",  maps: ["hard"], hard: true },
+  { id: "hard",       icon: "🌈", name: "하드 모드",  maps: ["hard"], hard: true },
 ];
 const themeOf = id => THEMES.find(th => th.maps.includes(id)) || THEMES[0];
 const MAPBY = Object.fromEntries(MAPS.map(m => [m.id, m]));
@@ -10690,14 +10690,24 @@ const LIFE = (() => {
   const GIFTS = ITEMS.filter(x => x.map), PLAYS = ITEMS.filter(x => x.play), SPECIALS = ITEMS.filter(x => x.sr || x.hr);
   const ALLDECOR = () => [...GIFTS, ...PLAYS, ...SPECIALS];
   // 초레어 미션: 그 맵의 에그를 다 찾은 뒤 이 동작을 하면 생겨요
+  // 초레어 숨은 미션: 정해진 순서대로 동작을 이어서 해야 해요 (30초 안에). 맵을 다 깨지 않아도 돼요
   const SRM = [
-    { id: "aurora",    map: "tree",   g: "hold",  n: "별",      hosts: ["card", "santa", "sled", "workshop"], note: "크리스마스 트리의 에그를 하나도 빠짐없이 찾은 뒤, 꼭대기 별을 꾹 붙잡아 봐. 하늘빛 망토가 내려온대." },
-    { id: "goldgoose", map: "kaist",  g: "hold",  n: "거위",    hosts: ["lab", "library", "ceremony"], note: "캠퍼스의 에그를 모두 모은 사람에게만 거위가 황금 배지를 준대. 거위를 꾹 안아 줘 봐." },
-    { id: "tiara",     map: "opera",  g: "shake", n: "샹들리에", hosts: ["cathedral", "studio", "tennis", "cafe"], note: "오페라 극장의 에그를 전부 찾고 나서 샹들리에를 흔들어 봐. 반짝이는 무언가가 떨어진다는 소문이…" },
-    { id: "galaxybg",  map: "camp",   g: "hold",  n: "밤하늘",  hosts: ["park", "sea", "country", "picnic"], note: "별빛 캠핑장의 에그를 다 찾은 밤, 밤하늘을 꾹 누르고 있으면 은하수가 쏟아진대." },
-    { id: "rainbow",   map: "sea",    g: "hold",  n: "등대",    hosts: ["hangang", "rooftop", "camp", "farm"], note: "바닷가의 에그를 남김없이 찾았다면 등대를 꾹 눌러 봐. 등대지기가 일곱 빛깔 선물을 준비해 뒀대." },
-    { id: "redmoon",   map: "horror", g: "tap3",  n: "달",      hosts: ["backrooms", "hospital", "backalley", "halloween"], note: "폐교의 에그를 모두 찾은 사람만… 붉은 달을 세 번 두드려. 절대 혼자 하지 말 것." },
+    { id: "aurora",    map: "tree",   seq: [["tap3", "별"], ["hold", "달"]], hosts: ["card", "santa", "sled", "workshop"],
+      note: "크리스마스 트리 꼭대기 별에게 세 번 인사한 다음, 달을 꼭 안아 줘. 별과 달이 함께 하늘빛 망토를 짜 준대." },
+    { id: "goldgoose", map: "kaist",  seq: [["dtap", "거위"], ["dtap", "벤치"], ["hold", "거위"]], hosts: ["lab", "library", "ceremony"],
+      note: "캠퍼스 거위는 천천히 친해져야 해. 거위에게 두 번 인사하고, 벤치를 두 번 두드려 옆자리를 내준 다음… 거위를 꼭 안아 줘." },
+    { id: "tiara",     map: "opera",  seq: [["tap3", "객석"], ["shake", "샹들리에"]], hosts: ["cathedral", "studio", "tennis", "cafe"],
+      note: "공연이 끝나면 객석에서 박수를 세 번 쳐 줘. 그 박수 소리에 샹들리에가 흔들리면… 반짝이는 무언가가 떨어진대." },
+    { id: "galaxybg",  map: "camp",   seq: [["swipe:down", "모닥불"], ["hold", "밤하늘"]], hosts: ["park", "sea", "country", "picnic"],
+      note: "캠핑장의 불을 꺼야 은하수가 보여. 모닥불을 아래로 덮은 다음, 밤하늘을 오래오래 올려다봐." },
+    { id: "rainbow",   map: "sea",    seq: [["tap3", "등대 문"], ["dtap", "배"], ["hold", "등대"]], hosts: ["hangang", "rooftop", "camp", "farm"],
+      note: "등대지기를 만나려면 문을 세 번 두드려. 그리고 배에게 신호를 두 번 보낸 다음, 등대를 꼭 안고 기다리면 일곱 빛깔 선물이 내려온대." },
+    { id: "redmoon",   map: "horror", seq: [["tap3", "시계"], ["tap3", "달"]], hosts: ["backrooms", "hospital", "backalley", "halloween"],
+      note: "폐교의 자정 의식. 시계를 세 번 울린 뒤… 붉은 달을 세 번 두드려. 절대 혼자 하지 말 것." },
   ];
+  const SQ = {};  // 미션 진행 상황 { id: { i, t, map } }
+  const srStep = x => { const st = SQ[x.id]; return st && st.map === M.id && t - st.t <= 30 ? st.i : 0; };
+
   const NOTES = new Set(JSON.parse(localStorage.getItem("egghunt.notes") || "[]"));
   const giftGot = () => GIFTS.filter(x => GOT.has(x.id)).length;
   const RLIGHT = [0, 1, 2, 3], itemLight = () => ITEMS.reduce((a, x) => a + (GOT.has(x.id) ? RLIGHT[x.rare || 1] : 0), 0);
@@ -11349,20 +11359,18 @@ const LIFE = (() => {
         if (ok) b.onclick = () => { const i = WEAR.off.indexOf(d.th); if (i >= 0) WEAR.off.splice(i, 1); else WEAR.off.push(d.th); saveWear(); blip(); renderDeco(); renderTitle(); };
         g1.appendChild(b);
       }
-      const DECOR = [...GIFTS, ...PLAYS];
-      const g2 = sec(`꾸미기 아이템 · 선물 상자와 알과 놀기에서 생겨요 (${DECOR.filter(x => GOT.has(x.id)).length} / ${DECOR.length})`);
+      const DECOR = [...GIFTS, ...PLAYS, ...SPECIALS].map((x, i) => [x, i]).sort((a, b) => (a[0].rare || 1) - (b[0].rare || 1) || a[1] - b[1]).map(a => a[0]);
+      const g2 = sec(`꾸미기 아이템 · ★ 노말 · ★★ 레어 · ★★★ 초레어 (${DECOR.filter(x => GOT.has(x.id)).length} / ${DECOR.length})`);
       const itemBtn = (it, gr) => {
         const ok = GOT.has(it.id), on = ok && (WEAR[it.kind] === it.id || (it.kind === "st" && WEAR.st.includes(it.id)));
         const b = document.createElement("div"); b.className = "dit r" + it.rare + (ok ? (on ? " on" : "") : " lock");
-        const how = it.sr ? (NOTES.has(it.id) ? "🗒 쪽지를 읽었어요" : "🗒 쪽지를 찾아요") : it.hr ? `💀 하드 모드 ${it.hr}개` : KIND[it.kind];
+        const how = it.sr ? (NOTES.has(it.id) ? "🗒 쪽지 다시 보기" : "✦ 숨은 미션") : it.hr ? `🌈 하드 모드 ${it.hr}개` : KIND[it.kind];
         b.appendChild(thumb(it.px, !ok)); b.insertAdjacentHTML("beforeend", `<span class="rs">${RSTAR[it.rare]}</span>${ok ? it.name : "???"}<small>${ok ? `${RN[it.rare]} · ${KIND[it.kind]} · ✦${RLIGHT[it.rare]}` : how}</small>`);
         if (ok) b.onclick = () => { if (it.kind === "room"){ TAB = "room"; blip(); renderDeco(); return; } wearToggle(it); blip(); renderDeco(); renderTitle(); };
         else if (it.sr && NOTES.has(it.id)){ b.classList.add("hasnote"); b.onclick = () => { blip(); showNote(it.id); }; }
         gr.appendChild(b);
       };
       for (const it of DECOR) itemBtn(it, g2);
-      const g3 = sec(`✦ 레어 · 초레어 · 숨은 미션과 하드 모드에서 생겨요 (${SPECIALS.filter(x => GOT.has(x.id)).length} / ${SPECIALS.length})`);
-      for (const it of SPECIALS) itemBtn(it, g3);
     } else if (TAB === "room"){
       const g0 = sec("방");
       for (const [on, ic, nm, sm] of [[true, "🏠", "방에 두기", "창문·커튼·소품"], [false, "🥚", "알만 보기", "예전처럼 크게"]]){
@@ -11704,7 +11712,14 @@ const LIFE = (() => {
   function fire(g, o, c, r){
     const nm = nameOf(o); let hit = false;
     for (const x of TR[M.id] || []) if (x.g === g && x.n === nm && (!x.need || FOUND[M.id].has(x.need))){ if (x.a.startsWith("hid:") && HID.has(x.a.slice(4))) continue; act(x.a, c, r); hit = true; }
-    for (const x of SRM) if (x.map === M.id && x.g === g && x.n === nm && mapDone(M.id) && !GOT.has(x.id)){ giveItem(x.id, c, r); hit = true; }
+    for (const x of SRM){
+      if (x.map !== M.id || GOT.has(x.id)) continue;
+      const i = srStep(x), s1 = x.seq[i];
+      if (s1 && s1[0] === g && s1[1] === nm){
+        if (i + 1 >= x.seq.length){ delete SQ[x.id]; giveItem(x.id, c, r); hit = true; }
+        else { SQ[x.id] = { i: i + 1, t, map: M.id }; if (i > 0){ tone(660 + i * 110, 0, .12, .018, "sine"); burst(c, r, 4 + i * 2, 4, "·✧", ["#e8dcc0", "#ffffff"]); } }
+      } else if (i > 0 && x.seq[0][0] === g && x.seq[0][1] === nm) SQ[x.id] = { i: 1, t, map: M.id };
+    }
     return hit;
   }
   // 숨은 히든 에그 동작들
@@ -11731,7 +11746,7 @@ const LIFE = (() => {
     if (X.taps.n === 2 && M.id === "garden" && nameOf(o) === "토끼" && S.bunny && t > S.bunny){ tone(880, 0, .1, .03, "sine"); tone(1175, .1, .15, .03, "sine"); giveHidden("bunny", c, r); }
     if (X.taps.n === 3) fire("tap3", o, c, r);
   }
-  const srHold = o => !!o && SRM.some(x => x.map === M.id && x.g === "hold" && x.n === nameOf(o) && mapDone(M.id) && !GOT.has(x.id));
+  const srHold = o => !!o && SRM.some(x => { if (x.map !== M.id || GOT.has(x.id)) return false; const i = srStep(x), s1 = x.seq[i]; return i > 0 && s1 && s1[0] === "hold" && s1[1] === nameOf(o); });
   const wantsHold = o => !!o && (srHold(o) || (TR[M.id] || []).some(x => x.g === "hold" && x.n === nameOf(o)) || (M.id === "pixel" && nameOf(o) === "성") || (M.id === "grave" && nameOf(o) === "비석"));
   function onHold(o, c, r){
     if (M.id === "grave" && nameOf(o) === "비석"){

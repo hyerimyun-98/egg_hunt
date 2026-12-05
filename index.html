@@ -11377,6 +11377,7 @@ const LIFE = (() => {
   /* ---- 타이틀 ---- */
   function fit(cvEl){ const r = cvEl.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1); const w = Math.max(60, Math.round(r.width * d)), h = Math.max(60, Math.round(r.height * d)); if (cvEl.width !== w || cvEl.height !== h){ cvEl.width = w; cvEl.height = h; } return [w, h]; }
   function renderTitle(){
+    syncRoomName();
     const el = $("#lifeEgg"); if (!el || !el.offsetParent) return;
     const [w, h] = fit(el), g = el.getContext("2d"); g.imageSmoothingEnabled = false; paint(g, w, h);
     const lv = level(), pts = ptsOf(FORM), st = stored(), f = FORMS.find(x => x.id === FORM);
@@ -11511,7 +11512,15 @@ const LIFE = (() => {
   const DECO_SONG = mkTune({ bpm: 108, vol: 1.3, ch: [[48, 55, 64], [53, 57, 65], [43, 50, 59], [48, 52, 60]],
     mel: [72, 0, 76, 79, 76, 0, 77, 0,  81, 79, 77, 0, 74, 0, 0, 0,  72, 0, 76, 79, 84, 0, 83, 81,  79, 0, 74, 0, 72, 0, 0, 0],
     melT: "triangle", len: 0.8, pad: 2.4, mv: 0.024, bass: 1 });
-  new MutationObserver(() => { const open = !$("#deco").classList.contains("hidden") || document.body.classList.contains("inroom"); if (window.EPI) return; MUSIC.play(open ? DECO_SONG : (M && M.music)); }).observe($("#deco"), { attributes: true, attributeFilter: ["class"] });
+  // 방·꾸미기·설정·테마/맵 고르는 화면에서는 「에그 헌터의 방」 노래가 흘러요. 맵에 들어가면 그 맵의 노래로
+  const vis = id => { const e = $(id); return e && !e.classList.contains("hidden"); };
+  const wantSong = () => (document.body.classList.contains("inroom") || vis("#deco") || vis("#setting") || (vis("#title") && (vis("#scrTheme") || vis("#scrMap")))) ? DECO_SONG : (M && M.music);
+  const syncSong = () => { if (window.EPI || document.body.classList.contains("epi")) return; MUSIC.play(wantSong()); };
+  const MO = new MutationObserver(syncSong); ["#deco", "#setting", "#title", "#scrTheme", "#scrMap"].forEach(id => $(id) && MO.observe($(id), { attributes: true, attributeFilter: ["class"] })); MO.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  let HR = null;
+  // 진짜 엔딩을 보고 나면 방 이름이 「닉네임의 방」으로 바뀌어요
+  const roomName = () => (localStorage.getItem(LS("trueend")) && NAME) ? `${NAME}의 방` : "에그 헌터의 방";
+  function syncRoomName(){ const n = roomName(); const b = $("#btnDeco"); if (b) b.textContent = "🏠 " + n; document.querySelectorAll('.scrTools [data-act="deco"]').forEach(x => x.textContent = "🏠 " + n); const d = $("#decoT"); if (d) d.textContent = "🏠 " + n; if (HR){ const hb = HR.querySelector(".hrBar b"); if (hb) hb.textContent = "🏠 " + n; } }
   function openDeco(tab){ TAB = tab || "wear"; $("#deco").classList.remove("hidden"); requestAnimationFrame(renderDeco); blip(); }
   document.querySelectorAll("#deco .tab").forEach(b => b.onclick = () => { TAB = b.dataset.tab; blip(); renderDeco(); const dr = document.querySelector(".decoR"); if (dr) dr.scrollTop = 0; });
 
@@ -11641,8 +11650,7 @@ const LIFE = (() => {
     const s0 = stored(); GOT.add(id); save("items", [...GOT]); updateHud();
     if (stored() > s0) setTimeout(() => lightGain(stored() - s0), 3200);
     const it = ITEM[id];
-    if (it.kind === "room"){ ROOM[it.cat] = it.part; saveRoom(); } else if (it.kind === "st"){ if (WEAR.st.length < 5) WEAR.st.push(id); } else if (!WEAR[it.kind]) WEAR[it.kind] = id;
-    saveWear();
+    // 얻은 아이템은 자동으로 입히지 않아요 (옷장에서 직접 골라 입혀요)
     setTimeout(() => showFound("item", id), 350);
   }
   function showNote(id){ NOTES.add(id); localStorage.setItem("egghunt.notes", JSON.stringify([...NOTES])); showFound("note", id); if (!$("#deco").classList.contains("hidden")) renderDeco(); }
@@ -12136,7 +12144,6 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
       requestAnimationFrame(loop); };
     loop();
   }
-  let HR = null;
   function openHRoom(){
     if (!HR){
       HR = document.createElement("div"); HR.id = "hroom"; HR.className = "hidden";
@@ -12149,7 +12156,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
         const inR = rc => x >= rc.x - 14 && x <= rc.x + rc.w + 14 && y >= rc.y - 16 && y <= rc.y + rc.h + 6;
         if (inR(GM.ob.hat)){ blip(); openDeco("wear"); } else if (inR(GM.ob.trophy) || inR(GM.ob.incub)){ blip(); openDeco("form"); } });
     }
-    HR.classList.remove("hidden"); document.body.classList.add("inroom"); HRF.t0 = performance.now(); MUSIC.play(DECO_SONG);
+    HR.classList.remove("hidden"); document.body.classList.add("inroom"); HRF.t0 = performance.now(); MUSIC.play(DECO_SONG); syncRoomName();
     let last = performance.now();
     const loop = () => { if (!HR || HR.classList.contains("hidden")) return; requestAnimationFrame(loop);
       const now2 = performance.now(), dt = Math.min(0.1, (now2 - last) / 1000); last = now2;
@@ -12160,7 +12167,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
       HR.querySelector(".hrN").textContent = `친구 ${HRF.list.length} / ${FORMS.length}`; };
     loop();
   }
-  function closeHRoom(){ if (!HR) return; HR.classList.add("hidden"); document.body.classList.remove("inroom"); MUSIC.play(M && M.music); renderTitle(); }
+  function closeHRoom(){ if (!HR) return; HR.classList.add("hidden"); document.body.classList.remove("inroom"); renderTitle(); }
   return { dotReveal, openHRoom, closeHRoom, drawHRoom, hrSync, hrStep, hrDrawFriends, HRF, traceAt, drawDoll, HLOG, showPaper, stored, lightGain, hardReward, showNote, SRM, NOTES, giveItem, giveHidden, drawDecos, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
 })();
 

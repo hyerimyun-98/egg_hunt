@@ -221,9 +221,10 @@
   .epiBox.cred{background:none}.epiBox.cred .epCap,.epiBox.cred .epNote,.epiBox.cred .epFin{display:none}
   .crRoll{position:absolute;top:0;right:0;bottom:0;width:38%;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(4,4,10,.74) 20%,rgba(4,4,10,.82));overflow:hidden;pointer-events:none}
   .crIn{position:absolute;left:16%;right:6%;top:0;text-align:center;font-family:var(--kr);color:#e8e4f4;will-change:transform}
-  .crT{font:clamp(18px,3vw,24px)/1.2 var(--pixel);color:var(--gold);letter-spacing:.12em;text-shadow:0 0 12px rgba(255,210,120,.4)}.crS{font-size:11px;color:#a8a2c0;margin:6px 0 26px;letter-spacing:.3em}
-  .crH{font-size:10px;color:#a99be0;letter-spacing:.2em;margin-top:22px}.crV{font-size:13px;line-height:1.8;margin-top:6px;color:#f4f0ff}
-  .crL{margin:40px 0 20px;font-size:13px;line-height:1.8;color:#ffe4b8}
+  .crT{font:clamp(18px,3vw,24px)/1.2 var(--pixel);color:var(--gold);letter-spacing:.12em;text-shadow:0 0 12px rgba(255,210,120,.4)}.crS{font-size:11px;color:#a8a2c0;margin:8px 0 48px;letter-spacing:.3em}
+  .crH{font-size:10px;color:#a99be0;letter-spacing:.2em;margin-top:46px}.crV{font-size:13px;line-height:2.1;margin-top:10px;color:#f4f0ff}
+  .crP{margin-top:26px;font-size:11px;line-height:1.7;color:#b8b0d0}
+  .crL{margin:70px 0 30px;font-size:13px;line-height:1.8;color:#ffe4b8}
   .crEnd{position:absolute;inset:0;left:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.6s}
   .epiBox.crfin .crEnd{opacity:1}.crEnd img{width:84px;height:93px;image-rendering:pixelated}.crN{font:12px/1 var(--pixel);letter-spacing:.5em;padding-left:.5em;color:#c8c4dc;margin-top:12px}
   .crE{font:clamp(14px,2.4vw,18px)/1 var(--pixel);color:var(--gold);letter-spacing:.3em;margin-top:18px}.crEnd .epS{margin-top:16px;opacity:0;transition:opacity 1s}.epiBox.crdone .crEnd .epS{opacity:.7}
@@ -12964,13 +12965,14 @@ const EPILOGUE = (() => {
     cr.list = F.filter(f => f.map && MAPBY[f.map] && f.id !== "whale").map(f => ({ map: f.map, f: f.id === "parrot" ? ["parrot", "whale"] : [f.id], lab: "" }));
     cr.list.unshift({ map: "living", f: ["chick"], lab: "" });
     cr.list.push({ map: "garden", f: F.map(f => f.id), lab: "", last: 1 });
-    const SC = 4300, LAST = 9000; cr.dur = SC * (cr.list.length - 1) + 2000;
+    const SC = 5000, LAST = 9000; cr.dur = SC * (cr.list.length - 1) + 2000;
     const sec = (h, v) => `<div class="crH">${h}</div><div class="crV">${v}</div>`;
     const roll = document.createElement("div"); roll.className = "crRoll";
     roll.innerHTML = `<div class="crIn"><div class="crT">EGG HUNT</div><div class="crS">에그 헌트</div>`
       + sec("만든 곳", "공성") + sec("총괄 기획 · 이야기", "haem") + sec("직접적인 일", "클로드") + sec("원조 에그 헌터", esc(NAME || "당신"))
-      + sec("함께한 친구들", F.map(f => `${f.egg}의 ${f.nm}`).join("<br>"))
+      + sec("함께한 친구들", F.map(f => f.map && MAPBY[f.map] ? `${MAPBY[f.map].name}에서 찾은 ${f.nm}` : `처음부터 함께한 ${f.nm}`).join("<br>"))
       + sec("지나온 곳들", TH.join("<br>"))
+      + sec("작가의 말", "아, 세상이 좋아졌어요.<br>하고 싶은 게임이 있으면<br>만들어서 하면 되는 시대.<br>야호!") + `<div class="crP">추신. 게임을 열심히 플레이해 준<br>상은씨에게 감사를 남깁니다.</div>`
       + `<div class="crL">그리고 끝까지 함께해 준<br>당신에게, 고마워요.</div></div>`
       + `<div class="crEnd">${window.LOGO_SRC ? `<img alt="공성" src="${window.LOGO_SRC}">` : ""}<div class="crN">공성</div><div class="crE">THE END</div><div class="epS">누르면 돌아가요</div></div><div class="crSk">한 번 더 누르면 나가요</div>`;
     fade(() => { box.classList.remove("fin", "song", "songcap", "mid", "top"); box.classList.add("cred"); box.appendChild(roll); cr.t0 = performance.now(); cr.k = -1; next(); });

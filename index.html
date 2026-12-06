@@ -233,6 +233,8 @@
   #splash{position:fixed;inset:0;z-index:9999;background:#04060b;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transition:opacity .7s ease}
   #splash img{width:112px;height:124px;image-rendering:pixelated;opacity:0;transform:translateY(6px);animation:spIn 1s ease .15s forwards}
   #splash .spN{margin-top:18px;font:13px/1 var(--pixel);letter-spacing:.5em;padding-left:.5em;color:#c8c4dc;opacity:0;animation:spIn .9s ease .7s forwards}
+  #splash .spW{display:flex;flex-direction:column;align-items:center}
+  @media (orientation:portrait){#splash .spW{transform:rotate(90deg)}}
   #splash.out{opacity:0;pointer-events:none}
   @keyframes spIn{to{opacity:1;transform:none}}
   .efM{margin:16px 0 6px;font:11px/1 var(--pixel);letter-spacing:.3em;color:#c8c4dc;opacity:.75}
@@ -394,7 +396,7 @@
 </style>
 </head>
 <body class="titling">
-<div id="splash" aria-label="공성"><img alt="공성" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA+CAYAAAB+39gDAAACJUlEQVR4Xu2aS1LDMAyGW4YDsGTB/U/GgiU3gPFCHceVrLecpPlm2PSR+PMvOU7K7XZxEcrP9+9f+4s66D3qQF6a1OfXx52Sa+9ZzvFm+VIEICJNC5KVfh4oF9QO0AspOA5EO+MjUWKzMsZ4EoSBQM17B+b9vpcnwbOIkT3IzXjUBFQhXmQoMapXM9H0ISt4tMRGSEGpmPUCXIV5kZFOQBbSMn3vB8AtMI1eDEsPe20lZIKN8eLeb4RBZG9Coh7kBt3vCyWpZyEpU3aRwegngJoM6vVqppeJNkhMBm5t9iIxg70OYguLRkzz2Qw2qyhF32fanssWhD6kzvMQhLKjem72voRsUQo0QSolbXp9eQPVoqggNghvgiORorMyVe1kIhLMFMXYCM5mNTrBKtHHomJJR4K2FLlxaEMwJcgNwoNk+6XB1IPaVKKwnNeUYDUWMZRZ6WWWJYb1fOP3RHvRFYypYfembVzcA+ndCVIiVpYLcgl42QhGL9Gz3rL22AxsM1KWYIaQBJFg9jYtE/Sp2qrZzkCU4JE5lSC24zmVIAYqWHG50GJ9kv6aCe4J753EbhPkxLj3RUTtE/tfpaLhjp2a4HjyFRuIFEFuViPhSpX9BzeYde5A/c0nh+RYUYh+fOFYUXpSzIIeqcq7E7WgR2wFbA9qektLRS+mrKJSKqpBlCBFxACzU3QJjliFMyVDBa3ChxXEoFLOlFxK5bZuKdb+vTg7/2cevUWYppM5AAAAAElFTkSuQmCC"><div class="spN">공성</div></div>
+<div id="splash" aria-label="공성"><div class="spW"><img alt="공성" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA+CAYAAAB+39gDAAACJUlEQVR4Xu2aS1LDMAyGW4YDsGTB/U/GgiU3gPFCHceVrLecpPlm2PSR+PMvOU7K7XZxEcrP9+9f+4s66D3qQF6a1OfXx52Sa+9ZzvFm+VIEICJNC5KVfh4oF9QO0AspOA5EO+MjUWKzMsZ4EoSBQM17B+b9vpcnwbOIkT3IzXjUBFQhXmQoMapXM9H0ISt4tMRGSEGpmPUCXIV5kZFOQBbSMn3vB8AtMI1eDEsPe20lZIKN8eLeb4RBZG9Coh7kBt3vCyWpZyEpU3aRwegngJoM6vVqppeJNkhMBm5t9iIxg70OYguLRkzz2Qw2qyhF32fanssWhD6kzvMQhLKjem72voRsUQo0QSolbXp9eQPVoqggNghvgiORorMyVe1kIhLMFMXYCM5mNTrBKtHHomJJR4K2FLlxaEMwJcgNwoNk+6XB1IPaVKKwnNeUYDUWMZRZ6WWWJYb1fOP3RHvRFYypYfembVzcA+ndCVIiVpYLcgl42QhGL9Gz3rL22AxsM1KWYIaQBJFg9jYtE/Sp2qrZzkCU4JE5lSC24zmVIAYqWHG50GJ9kv6aCe4J753EbhPkxLj3RUTtE/tfpaLhjp2a4HjyFRuIFEFuViPhSpX9BzeYde5A/c0nh+RYUYh+fOFYUXpSzIIeqcq7E7WgR2wFbA9qektLRS+mrKJSKqpBlCBFxACzU3QJjliFMyVDBa3ChxXEoFLOlFxK5bZuKdb+vTg7/2cevUWYppM5AAAAAElFTkSuQmCC"><div class="spN">공성</div></div></div>
 <div id="safeProbe"></div>
 <div id="app">
 <canvas id="c" aria-label="움직이는 ASCII 게임 화면"></canvas>
@@ -12944,7 +12946,7 @@ const EPILOGUE = (() => {
   }
   function montage(){
     clearTimeout(tmr);
-    if (ph !== "song"){ ph = "song"; box.classList.add("song"); mi = 0; window.EPI_SONG = EPI_SONG; MUSIC.play(EPI_SONG); }
+    if (ph !== "song"){ ph = "song"; box.classList.add("song"); mi = 0; }
     if (mi >= 1){ final(); return; }
     // 한 장면: 오래된 방 선반 위에 친구들(인형)이 나란히
     fade(() => { scene = "@room"; dolls = []; mt0 = performance.now(); });
@@ -12953,7 +12955,7 @@ const EPILOGUE = (() => {
   function final(){
     clearTimeout(tmr); fin = 1;
     fade(() => { dolls = []; box.classList.add("fin");
-      box.querySelector(".epFin").innerHTML = `<div class="efT">플레이해 주셔서 감사합니다</div><div class="efS">THE TRUE END</div><div class="efB">★ 원조 에그 헌터 ${esc(NAME || "")}</div><div class="efM">MADE BY haem</div>${allHid() ? "" : `<div class="efH">아직 찾지 못한 알이 ${LIFE.FORMS.length - 1 - LIFE.HID.size}개 남아 있어요.<br>세상 곳곳에 숨은 알을 마저 찾아보세요. 모두 찾으면… 또 다른 이야기가 기다리고 있을지도?</div>`}<div class="epS">누르면 ${allHid() ? "넘어가요" : "돌아가요"}</div>`; });
+      box.querySelector(".epFin").innerHTML = `<div class="efT">플레이해 주셔서 감사합니다</div><div class="efS">THE TRUE END</div><div class="efB">★ 원조 에그 헌터 ${esc(NAME || "")}</div><div class="efM">MADE BY haem</div>${allHid() ? "" : `<div class="efH">아직 찾지 못한 알이 ${LIFE.FORMS.length - 1 - LIFE.HID.size}개 남아 있어요.</div>`}<div class="epS">누르면 ${allHid() ? "넘어가요" : "돌아가요"}</div>`; });
   }
   // ── 찐엔딩: 숨은 알을 모두 찾은 뒤 다시 엔딩을 보면, 크레딧이 올라가며 친구들이 각자 고향 맵에서 뛰어놀아요
   const allHid = () => LIFE.HID.size >= LIFE.FORMS.length - 1;
@@ -13007,6 +13009,7 @@ const EPILOGUE = (() => {
   function end(){ clearTimeout(tmr); cancelAnimationFrame(raf); window.EPI = false; window.EPI_SONG = null; MUSIC.stop(); document.body.classList.remove("epi"); box.remove(); box = null; cv = null; if (prev && MAPBY[prev]) setMap(prev); if (cb) cb(); }
   function play(done){
     cb = done; prev = M && M.id; i = 0; fin = 0; ph = "cap"; dolls = []; scene = null; window.__sc = 0; window.EPI = true; document.body.classList.add("epi");
+    window.EPI_SONG = EPI_SONG; MUSIC.play(EPI_SONG);   // 맵이 바뀌어도 처음부터 끝까지 노래 하나만 이어져요
     box = document.createElement("div"); box.className = "epiBox";
     box.innerHTML = `<canvas class="epDolls"></canvas><div class="epCap"><div class="epT"></div><div class="epN"></div><div class="epS">누르면 넘어가요</div></div><div class="epNote">♪</div><div class="epFin"></div><div class="epFade"></div>`;
     box.onclick = () => { if (fin === 2){ if (cr.done || cr.tap) end(); else { cr.tap = 1; box.classList.add("crtap"); setTimeout(() => { cr.tap = 0; box && box.classList.remove("crtap"); }, 2500); } return; }

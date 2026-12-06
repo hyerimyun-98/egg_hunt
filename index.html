@@ -468,8 +468,8 @@
         <button type="button" id="setStory">📖 이야기 다시 보기<small>처음 이야기를 다시 봐요</small></button>
         <button type="button" id="setEnding" class="hidden">🎬 엔딩 다시 보기<small>모든 에그를 찾은 뒤의 이야기를 다시 봐요</small></button>
         <button type="button" id="setEpi" class="hidden">🌅 진짜 엔딩 다시 보기<small>무지개 문 너머를 끝낸 뒤의 이야기</small></button>
-        <button type="button" id="setHardTest">🧪 무지개 문 너머 처음부터<small>테스트용 · 무지개 문 너머 기록만 지우고 바로 시작해요 (다른 맵 기록은 그대로)</small></button>
-        <button type="button" id="setHardSkip">🧪 무지개 문 너머 다음 단계 직전까지<small>테스트용 · 에그를 9개째까지 채워 줘요. 10번째는 직접 찾아 보세요</small></button>
+        <button type="button" id="setHardTest" class="hidden">🧪 무지개 문 너머 처음부터<small>테스트용 · 무지개 문 너머 기록만 지우고 바로 시작해요 (다른 맵 기록은 그대로)</small></button>
+        <button type="button" id="setHardSkip" class="hidden">🧪 무지개 문 너머 다음 단계 직전까지<small>테스트용 · 에그를 9개째까지 채워 줘요. 10번째는 직접 찾아 보세요</small></button>
       </div>
     </div>
   </div>
@@ -10504,6 +10504,7 @@ const HARD = (() => {
   const stage = () => Math.min(5, Math.floor((FOUND.hard ? FOUND.hard.size : 0) / 10));
   function hit(k, g){
     const b = L.ob[k]; if (!b) return false;
+    if (FOUND.hard && FOUND.hard.has(k + "_" + g)) return false;   // 이미 찾은 미션은 조용히 넘어가요
     if (!has(k, g)){ S.nope = { k, t }; tone(180, 0, .08, .02, "triangle"); return false; }
     S.fx[k] = { g, t }; const before = stage(); findEgg(k + "_" + g, b.c + b.w / 2, b.r + 1);
     const f = SND[g]; tone(f[0], 0, .12, .025, "triangle"); tone(f[1], .1, .2, .02, "sine");
@@ -10523,24 +10524,26 @@ const HARD = (() => {
     "linear-gradient(180deg, #15112e 0%, #241c4a 38%, #46336e 58%, #7a5288 68%, #c48a9c 74.5%, #2c2140 75%, #1c1630 100%)",
   ];
   // 에그를 찾을 때 떠오르는 혼잣말 — 단계(나이)마다 같은 물건이 다르게 기억돼요
-  const MEMO = {
-    trophy: ["…맨 윗칸은 제일 예쁜 알 자리였어.", "…할머니는 내 보물을 한 번도 버리지 않으셨어.", "…언제부턴가 알 대신 상장이 놓였어.", "…보관함 칸마다 문제집이 꽂혔지.", "…서류 사이에, 알 하나가 아직 있었네."],
-    radar:  ["…이 노래를 끝까지 들으면 소원이 이루어진댔어.", "…저녁 먹으라는 소리에 노래가 끊기곤 했지.", "…태엽을 마지막으로 감아 준 게 언제였더라.", "…조용히 해야 하는 곳에선 노래도 멈췄어.", "…알람 소리 말고, 음악을 들은 게 언제지."],
-    globe:  ["…여기 다 가 보자고, 누구랑 약속했더라.", "…할머니 동네는 지구본에 없다고 울었었는데.", "…지구본은 숙제할 때만 돌렸어.", "…세상은 넓다던데, 내 세상은 책상만 했어.", "…출장 가는 곳만 찾아봤지."],
-    mapb:   ["…보물 지도는 꼭 크레파스로 그려야 했어.", "…지도 끝에 할머니 집을 그려 넣었었지.", "…X 표시를 끝내 찾으러 가지 않았어.", "…지도 위에 성적표를 붙여 버렸어.", "…마감 날짜 밑으로 크레파스 자국이 비쳐."],
-    neon:   ["…EGG HUNTER. 삐뚤빼뚤해도 내가 붙인 글자.", "…노을이 지면 글자가 더 반짝였어.", "…글자 하나가 떨어졌는데, 다시 붙이지 않았어.", "…이제 무슨 글자였는지도 잘 안 읽혀.", "…끊어진 줄 끝에, 뭔가 아직 매달려 있어."],
-    incub:  ["…따뜻하게 해 주면 언젠가 깨어날 거라 믿었어.", "…할머니가 덮어 주던 담요 냄새.", "…이건 이제 애들 장난이라고 생각했었나.", "…바구니엔 다 쓴 볼펜만 쌓였어.", "…서류함 밑바닥이, 이상하게 따뜻해."],
-    prism:  ["…햇빛이 들면 방이 온통 무지개였지.", "…노을빛이 지나가면 꼭 꿈 같았어.", "…무지개보다 시간표를 더 자주 봤어.", "…스탠드 불빛엔 무지개가 생기지 않았어.", "…모니터 불빛 속에서 잠깐, 무지개를 본 것 같아."],
-    term:   ["…만화 시작 전 그 노래가 제일 신났어.", "…할머니 옆에서 연속극 보다 잠들던 저녁.", "…해가 지면 놀이터엔 아무도 없었어.", "…TV 위에 '공부 중' 쪽지를 붙였지.", "…보고서 마지막 장, 누가 낙서를 해 놨지?"],
-    hat:    ["…옷장 안은 나만 아는 비밀 기지였어.", "…할머니 큰 옷을 입고 어른 흉내를 냈었지.", "…옷장에 처음 교복이 걸리던 날.", "…비 오는 날엔 우산부터 챙겼어.", "…정장 주머니에서 크레파스 한 자루가 나왔어."],
-    vault:  ["…제일 소중한 건 전부 이 깡통에.", "…할머니가 준 사탕은 아까워서 못 먹었어.", "…딱지는 동생한테 다 줘 버렸었지.", "…깡통엔 이제 지우개 가루뿐.", "…깡통 바닥에 삐뚤빼뚤한 글씨. '꼭이야.'"],
+  const MEMO = {   // 아직 '에그 헌터'가 누구인지 모르는 채로 떠오르는 생각들
+    trophy: ["칸마다 알이 하나씩. 누가 이렇게 정성껏 모아 뒀을까.", "장식장 유리에 노을이 비친다.", "상장이 놓였다. 이름 칸은 번져서 읽을 수 없다.", "문제집 사이에 알 하나가 끼어 있었다.", "서류철 사이, 알 하나가 아직 남아 있다."],
+    radar:  ["태엽이 조금 남아 있다. 누군가 자주 감았던 모양이다.", "어디선가 밥 짓는 냄새가 나는 것 같다.", "인형이 반쯤 돌다 멈춰 있다.", "오르골 위에 먼지가 얇게 앉았다.", "'추억 상자'라고 적힌 상자. 테이프가 한 번도 뜯기지 않았다."],
+    globe:  ["바다 한가운데 연필로 동그라미가 그려져 있다.", "지구본 옆에 낡은 돋보기안경이 놓여 있다.", "숙제 메모가 테이프로 붙어 있다.", "지구본보다 단어장이 더 손때가 묻었다.", "출장 가는 곳에만 핀이 꽂혀 있다."],
+    mapb:   ["크레파스로 그린 지도. 글씨가 아직 서툴다.", "지도 귀퉁이에 '여기 = 시골집'이라고 적혀 있다.", "X 표시까지 반쯤 왔다. 그 뒤로 길이 끊겼다.", "성적표 아래로 크레파스 선이 삐져나와 있다.", "마감 달력 아래로 크레파스 자국이 비친다."],
+    neon:   ["삐뚤빼뚤 붙인 글자. 손이 작은 아이였나 보다.", "괘종시계가 여섯 번 울렸다.", "떨어진 글자 하나가 바닥에 뒹군다.", "무슨 글자였는지 이제 잘 안 읽힌다.", "끊어진 줄 끝에 무언가 아직 매달려 있다."],
+    incub:  ["담요가 깔린 바구니. 무언가를 깨우려던 걸까.", "담요에서 오래된 장롱 냄새가 난다.", "바구니 안이 조금씩 비어 간다.", "다 쓴 볼펜이 바구니를 채웠다.", "서류함 밑바닥이 이상하게 따뜻하다."],
+    prism:  ["햇빛이 닿자 바닥에 작은 무지개가 생겼다.", "노을빛이 지나가자 방이 잠깐 주황색이 됐다.", "프리즘 위에 시간표가 덮여 있다.", "스탠드 불빛엔 무지개가 생기지 않는다.", "모니터 불빛 사이로 잠깐 무지개가 지나갔다."],
+    term:   ["채널이 만화에 맞춰진 채로 멈춰 있다.", "저녁 연속극 주제가. 어디서 들어 봤더라.", "게임 패드 두 개. 하나는 거의 새것이다.", "'공부 중' 쪽지. 글씨체가 아까 그 지도랑 닮았다.", "보고서 마지막 장 구석에 작은 낙서가 있다."],
+    hat:    ["옷장 안쪽 벽에 키를 잰 눈금이 있다.", "어른 옷 소매가 길게 늘어져 있다. 누가 입어 봤을까.", "옷장 문틈으로 교복 소매가 보인다.", "젖은 우산이 기대어 있다. 비는 쉽게 그칠 것 같지 않다.", "정장 주머니에서 크레파스 한 자루가 나왔다. 이게 왜 여기에."],
+    vault:  ["누군가 예전에 아끼던 보물들 같다.", "사탕 껍질만 잔뜩. 아껴 먹다 만 모양이다.", "딱지 몇 장. 나머지는 누구에게 줬을까.", "깡통엔 지우개 가루뿐이다.", "깡통 바닥의 삐뚤빼뚤한 글씨. '꼭이야.' …어디서 봤더라."],
   };
+
   return {
     id: "hard", name: "무지갯빛 꿈의 방", icon: "🌈", get greet(){ return GREETS[stage()]; }, hard: true,
     bg: "linear-gradient(180deg, #15112e 0%, #241c4a 38%, #46336e 58%, #7a5288 68%, #c48a9c 74.5%, #2c2140 75%, #1c1630 100%)",
     eggs,
     holds: Object.fromEntries(K.filter(k => has(k, "hold")).map(k => [O[k], 1.0])),
     reset(){ return { _taps: {}, fx: {}, nope: null, up: 0 }; },
+    stnames: STNAME,
     memo(id, n){ const k = id.split("_")[0], m = MEMO[k]; return m ? m[Math.min(4, Math.floor((n - 1) / 10))] : ""; },
     metrics(){ fs = clamp(Math.round(Math.min(W / 100, H / 46)), 7, 13); },
     layout(){
@@ -10578,6 +10581,7 @@ const HARD = (() => {
       gl(B.globe, 14, 200, 0.05 + st * 0.02); gl(B.incub, 10, 40, 0.10); gl(B.neon, 18, T * 30, 0.04 + st * 0.02); gl(B.radar, 10, 300, 0.08);
       if (st >= 2) gl(B.prism, 14, T * 60, 0.12);
       if (st >= 4) for (let k = 0; k < 3; k++) radial((L.vis * (0.2 + k * 0.3)) * cw, (2 + Math.sin(T * 0.6 + k) * 1.5) * ch, cw * 26, HU(T * 20 + k * 120, 70, 0.08));
+      if (L.msgB){ ctx.fillStyle = "rgba(10,8,20,.55)"; ctx.fillRect(L.msgB[0] * cw, (L.G + 5.8) * ch, L.msgB[1] * cw, ch * 1.4); }   // 아래 글씨 뒤 어두운 띠
       if (S.up && T - S.up < 2.5) radial(W / 2, H / 2, Math.max(W, H) * 0.6, HU(T * 80, 80, 0.18 * (1 - (T - S.up) / 2.5)));
     },
     draw(){
@@ -10715,7 +10719,7 @@ const HARD = (() => {
         text(b.c + 3 + ant, b.r - 1, -60, "\\ /", "#c8c8d8", O.term); 
         frameBox(b.c, b.r, b.w, 7, -60, "#e0c0a0", O.term, true);
         const shows = [[" (^o^)", "  EGG " + String(n).padStart(2, "0") + "/50", " ~~~~~~~~"], ["  .-.", " (o o)", "  |=|  zZ"], [" *  ☆  *", "  무지개", " *  ☆  *"]];
-        const SH = [null, [" 9시 뉴스", " ~~~~~~", " 할머니 zZ"], ["  GAME", "  1P  2P", " >_ READY"], ["", " (공부 중)", ""], [" 보고서_", " 최종_진짜", " 최종.hwp"]];
+        const SH = [null, [" 9시 뉴스", " ~~~~~~", " 꾸벅 zZ"], ["  GAME", "  1P  2P", " >_ READY"], ["", " (공부 중)", ""], [" 보고서_", " 최종_진짜", " 최종.hwp"]];
         const sh2 = st >= 1 && !(ch3 % 3) ? SH[st] : shows[ch3 % 3];
         if (st === 3 && !anyFx("term", 4)) text(b.c + 3, b.r - 2, -59, "[공부 중]", "#f0e68a", O.term);
         if (ref) for (let k = 0; k < 5; k++) text(b.c + 1, b.r + 1 + k, -59, "#:.#:.#:.#:.".slice(k % 3, k % 3 + b.w - 2), "rgba(220,220,230,.6)", O.term);
@@ -10754,13 +10758,15 @@ const HARD = (() => {
       // ── 5단계: 불꽃놀이 + 배너
       if (st >= 5){ for (let k = 0; k < 4; k++){ const ph = (T * 0.6 + k * 0.25) % 1, x = vis * (0.2 + k * 0.2), y = 6 + k % 2 * 3; if (ph < 0.6) for (let a2 = 0; a2 < 10; a2++){ const an = a2 / 10 * TAU; put(x + Math.cos(an) * ph * 14, y + Math.sin(an) * ph * 5, -45, "*", HU(k * 90 + a2 * 20, 70, 1 - ph), 0, 1); } }
         text(Math.round(vis / 2 - 10), 8, -44, "★ ORIGINAL EGG HUNTER ★", HU(T * 60, 82), 0, 1); }
-      if (L.st !== st){ L.st = st; L.bg = BGS[st]; document.body.style.background = (typeof ROT !== "undefined" && ROT) ? BGS[st].replace(/linear-gradient\(180deg/g, "linear-gradient(270deg") : BGS[st]; }
+      if (L.st !== st0 && !L._rs){ L._rs = 1; setTimeout(resize, 0); }   // 단계가 바뀌면 배경은 화면 방향에 맞춰 다시 그려요
       // 단계가 오를 때 한 번 번쩍
       if (S.up && T - S.up < 2.5) text(Math.round(vis / 2 - 8), Math.round(G / 2), -40, `— ${STNAME[st0]} —`, st >= 2 && st <= 4 ? "rgba(220,225,235,.9)" : HU(T * 200, 75), 0, 1);
       // 아닌 동작
       if (S.nope && t - S.nope.t < 0.8){ const b = B[S.nope.k]; text(b.c + b.w / 2 - 1, b.r - 1, -40, "…", "rgba(220,210,240,.8)", 0); }
       // 진행도
-      text(Math.round(vis * 0.40), G + 6, -40, `· ${n} / 50 · ${STNAME[st0]} · ${n >= 50 ? "다시, 처음으로" : "다음 단계까지 " + (10 - n % 10)} ·`, HU(T * 40, 75, 0.7), 0);
+      { const msg = `· ${n} / 50 · ${STNAME[st0]} · ${n >= 50 ? "다시, 처음으로" : "다음 단계까지 " + (10 - n % 10)} ·`, x0 = Math.round(vis * 0.40);
+        L.msgB = [x0 - 2, [...msg].reduce((w, ch) => w + (/[가-힣★]/.test(ch) ? 2 : 1), 0) + 4];
+        text(x0, G + 6, -40, msg, "#fff6e8", 0, 1); }
     },
   };
 })();
@@ -12397,7 +12403,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
       const dpr = Math.min(2, devicePixelRatio || 1), W = AW || innerWidth, H = AH || innerHeight;
       if (c.width !== Math.round(W * dpr)){ c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); off.width = c.width; off.height = c.height; }
       const og = off.getContext("2d"); og.setTransform(dpr, 0, 0, dpr, 0, 0); og.imageSmoothingEnabled = false; const GM = drawHRoom(og, W, H, now2 / 1000);
-      if (el > DUR * 0.7){ hrSync(W, H, GM.gy, true); hrStep(dt); og.globalAlpha = Math.min(1, (el - DUR * 0.7) / 900); hrDrawFriends(og, W, H, GM.gy, now2 / 1000); og.globalAlpha = 1; }
+      if (el > DUR * 0.7){ hrSync(W, H, GM.gy, true); hrStep(dt); }   // 바뀌는 순간엔 방만 (친구들은 나중에)
       const g = c.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
       const ts = Math.round(18 * dpr), cx = c.width / 2, cy = c.height * 0.55, md = Math.hypot(cx, cy), pr = Math.min(1.2, el / DUR * 1.2);
       for (let y = 0; y < c.height; y += ts) for (let x = 0; x < c.width; x += ts){ const h2 = ((x * 7919 + y * 104729) >>> 0) % 1000 / 1000, d = Math.hypot(x + ts / 2 - cx, y + ts / 2 - cy) / md + h2 * 0.18;
@@ -12919,7 +12925,8 @@ const EPILOGUE = (() => {
   }
   return { play };
 })();
-function syncEndingBtn(){ const b = $("#setEnding"); if (b) b.classList.toggle("hidden", !localStorage.getItem(LS("ending"))); const e = $("#setEpi"); if (e) e.classList.toggle("hidden", !localStorage.getItem(LS("trueend"))); }
+function syncEndingBtn(){ const b = $("#setEnding"); if (b) b.classList.toggle("hidden", !localStorage.getItem(LS("ending"))); const e = $("#setEpi"); if (e) e.classList.toggle("hidden", !localStorage.getItem(LS("trueend")));
+  for (const id of ["#setHardTest", "#setHardSkip"]){ const t = $(id); if (t) t.classList.toggle("hidden", !localStorage.getItem(LS("ending"))); } }   // 테스트 버튼도 일반 엔딩을 본 사람만
 let TUT_BACK = null;
 function tutStart(){
   audio(); TUT_BACK = M && !M.tut ? M.id : selected;
@@ -13299,6 +13306,12 @@ function openDex(){
   $("#dexT").textContent = `${M.icon} ${M.name} 에그 도감`;
   $("#dexSub").textContent = set.size === n ? "모든 에그를 찾았어요! 🎉" : `${n}개 중 ${set.size}개를 찾았어요. 장면 곳곳을 만지고, 돌리고, 꾹 눌러 보세요.`;
   $("#dexBar").style.width = (set.size / n * 100) + "%";
+  if (M.hard){   // 무지개 문 너머: 찾은 순서대로 1→50, 10개마다 그때의 방 이름
+    const got = [...set].map(id => M.eggs.find(e => e.id === id)).filter(Boolean), SN = M.stnames || [];
+    let h = ""; for (let i = 0; i < n; i++){ if (i % 10 === 0) h += `<div class="nm" style="grid-column:1/-1;margin:${i ? 10 : 0}px 0 2px;opacity:.8;font-size:12px">— ${i + 1}~${i + 10} · ${esc(SN[i / 10] || "")} —</div>`;
+      const e = got[i]; h += e ? `<div class="slot"><div class="i">${e.icon}</div><div class="nm">${String(i + 1).padStart(2, "0")}. ${esc(e.name)}</div><div class="ds">${esc(e.desc)}</div></div>` : `<div class="slot no"><div class="i">🥚</div><div class="nm">${String(i + 1).padStart(2, "0")} ???</div></div>`; }
+    $("#slots").innerHTML = h + LIFE.dexExtra(M.id); $("#dex").classList.remove("hidden"); return;
+  }
   $("#slots").innerHTML = M.eggs.map((e, i) => set.has(e.id)
     ? `<div class="slot"><div class="i">${e.icon}</div><div class="nm">${String(i + 1).padStart(2, "0")}. ${esc(e.name)}</div><div class="ds">${esc(e.desc)}</div></div>`
     : `<div class="slot no"><div class="i">🥚</div><div class="nm">${String(i + 1).padStart(2, "0")} ???</div></div>`).join("") + LIFE.dexExtra(M.id);

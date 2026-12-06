@@ -10754,7 +10754,7 @@ const HARD = (() => {
       // ── 5단계: 불꽃놀이 + 배너
       if (st >= 5){ for (let k = 0; k < 4; k++){ const ph = (T * 0.6 + k * 0.25) % 1, x = vis * (0.2 + k * 0.2), y = 6 + k % 2 * 3; if (ph < 0.6) for (let a2 = 0; a2 < 10; a2++){ const an = a2 / 10 * TAU; put(x + Math.cos(an) * ph * 14, y + Math.sin(an) * ph * 5, -45, "*", HU(k * 90 + a2 * 20, 70, 1 - ph), 0, 1); } }
         text(Math.round(vis / 2 - 10), 8, -44, "★ ORIGINAL EGG HUNTER ★", HU(T * 60, 82), 0, 1); }
-      if (L.st !== st){ L.st = st; L.bg = BGS[st]; document.body.style.background = BGS[st]; }
+      if (L.st !== st){ L.st = st; L.bg = BGS[st]; document.body.style.background = (typeof ROT !== "undefined" && ROT) ? BGS[st].replace(/linear-gradient\(180deg/g, "linear-gradient(270deg") : BGS[st]; }
       // 단계가 오를 때 한 번 번쩍
       if (S.up && T - S.up < 2.5) text(Math.round(vis / 2 - 8), Math.round(G / 2), -40, `— ${STNAME[st0]} —`, st >= 2 && st <= 4 ? "rgba(220,225,235,.9)" : HU(T * 200, 75), 0, 1);
       // 아닌 동작

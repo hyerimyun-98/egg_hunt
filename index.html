@@ -282,7 +282,14 @@
   #lvup.hatch .lt1{color:#ffffff;text-shadow:0 0 16px rgba(255,180,220,.9)}
   body:not(.land) #lvup{flex-direction:column;text-align:center}
   /* 타이틀 */
-  #title{background:rgba(2,4,8,.62)}
+  /* 첫 화면: 뒤에 깔린 맵 없이 따로 떨어진 화면 (밤하늘 + 작은 별) */
+  #title{background:
+    radial-gradient(1px 1px at 12% 18%,rgba(255,244,220,.55),transparent 60%),radial-gradient(1px 1px at 78% 12%,rgba(255,244,220,.45),transparent 60%),
+    radial-gradient(1.5px 1.5px at 30% 72%,rgba(200,196,240,.4),transparent 60%),radial-gradient(1px 1px at 88% 64%,rgba(255,244,220,.4),transparent 60%),
+    radial-gradient(1px 1px at 55% 35%,rgba(200,196,240,.35),transparent 60%),radial-gradient(1.5px 1.5px at 6% 88%,rgba(255,220,150,.35),transparent 60%),
+    radial-gradient(1px 1px at 66% 90%,rgba(255,244,220,.3),transparent 60%),radial-gradient(1px 1px at 94% 30%,rgba(200,196,240,.4),transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 110%,rgba(90,60,140,.28),transparent 70%),
+    linear-gradient(180deg,#05060d 0%,#0a0b1c 60%,#120f26 100%)}
   .credit{margin-top:14px;font:9px/1.6 var(--mono);color:rgba(143,181,155,.55)}
   .resumeHint{display:none;margin-top:12px;font:11px var(--kr);color:#8fb59b;opacity:.8;cursor:pointer}
   #title.resumable .resumeHint{display:block}
@@ -728,7 +735,7 @@ function audio(){
   if (unlockEl && unlockEl.paused) unlockEl.play().catch(() => {});
 }
 function tone(f, at, dur, vol, type){
-  if (!soundOn || !AC) return;
+  if (!soundOn || !AC || window.CRED) return;
   const o = AC.createOscillator(), g = AC.createGain();
   o.type = type || "square"; o.frequency.value = f;
   g.gain.setValueAtTime(vol, AC.currentTime + at); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + at + dur);
@@ -11802,7 +11809,7 @@ const LIFE = (() => {
     melT: "triangle", len: 0.8, pad: 2.4, mv: 0.024, bass: 1 });
   // 방·꾸미기·설정·테마/맵 고르는 화면에서는 「에그 헌터의 방」 노래가 흘러요. 맵에 들어가면 그 맵의 노래로
   const vis = id => { const e = $(id); return e && !e.classList.contains("hidden"); };
-  const wantSong = () => (document.body.classList.contains("inroom") || vis("#deco") || vis("#setting") || (vis("#title") && (vis("#scrTheme") || vis("#scrMap")))) ? DECO_SONG : (M && M.music);
+  const wantSong = () => (document.body.classList.contains("inroom") || vis("#deco") || vis("#setting") || vis("#title")) ? DECO_SONG : (M && M.music);
   const syncSong = () => { if (window.EPI || document.body.classList.contains("epi")) return; MUSIC.play(wantSong()); };
   const MO = new MutationObserver(syncSong); ["#deco", "#setting", "#title", "#scrTheme", "#scrMap"].forEach(id => $(id) && MO.observe($(id), { attributes: true, attributeFilter: ["class"] })); MO.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   let HR = null;
@@ -12494,7 +12501,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
     loop();
   }
   function closeHRoom(){ if (!HR) return; HR.classList.add("hidden"); document.body.classList.remove("inroom"); renderTitle(); }
-  return { HX, ROOM, dotReveal, openHRoom, closeHRoom, drawHRoom, hrSync, hrStep, hrDrawFriends, HRF, traceAt, drawDoll, HLOG, showPaper, stored, lightGain, hardReward, showNote, SRM, NOTES, giveItem, giveHidden, drawDecos, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
+  return { DECO_SONG, HX, ROOM, dotReveal, openHRoom, closeHRoom, drawHRoom, hrSync, hrStep, hrDrawFriends, HRF, traceAt, drawDoll, HLOG, showPaper, stored, lightGain, hardReward, showNote, SRM, NOTES, giveItem, giveHidden, drawDecos, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
 })();
 
 
@@ -12937,6 +12944,8 @@ const EPILOGUE = (() => {
       scene = mid[0] === "@" ? mid : null; spot = !!SL[i][2]; box.classList.remove("mid");
       if (scene && scene.startsWith("@pov") && MAPBY.hard && M.id !== "hard") setMap("hard");
       if (!scene && MAPBY[mid] && M.id !== mid) setMap(mid);
+      // 검은 화면에서 첫 회상 맵으로 넘어갈 땐, 노래를 잠깐 멈췄다가 다시 시작해요
+      if (!scene && i > 0 && SL[i - 1][0] === "@black"){ MUSIC.stop(); const id0 = M.id; setTimeout(() => { if (box && !window.EPI_SONG && M.id === id0) MUSIC.play(M.music); }, 1400); }
       dolls = []; mt0 = performance.now();
       const T = box.querySelector(".epT"), raw = tx(), mono = raw[0] === "~"; T.textContent = mono ? raw.slice(1) : raw; T.classList.toggle("mono", mono); T.classList.remove("in"); void box.offsetWidth; T.classList.add("in");
       box.querySelector(".epN").textContent = `${i + 1} / ${SL.length}`;
@@ -12946,7 +12955,7 @@ const EPILOGUE = (() => {
   }
   function montage(){
     clearTimeout(tmr);
-    if (ph !== "song"){ ph = "song"; box.classList.add("song"); mi = 0; }
+    if (ph !== "song"){ ph = "song"; box.classList.add("song"); mi = 0; window.EPI_SONG = EPI_SONG; MUSIC.play(EPI_SONG); }
     if (mi >= 1){ final(); return; }
     // 한 장면: 오래된 방 선반 위에 친구들(인형)이 나란히
     fade(() => { scene = "@room"; dolls = []; mt0 = performance.now(); });
@@ -12962,6 +12971,7 @@ const EPILOGUE = (() => {
   const cr = { list: [], k: 0, f: [], t0: 0, dur: 0, done: 0, tap: 0, lab: "" };
   function credits(){
     clearTimeout(tmr); fin = 2; cr.done = 0; cr.tap = 0;
+    window.EPI_SONG = EPI_SONG; MUSIC.play(EPI_SONG); window.CRED = true;   // 크레딧 내내 엔딩 노래 하나만 (맵 효과음도 잠시 꺼요)
     const F = LIFE.FORMS, TH = THEMES.filter(t => !t.hard).map(t => t.name);
     // 앵무새와 아기 인어는 둘 다 밤바다 출신이라 한 장면에서 같이 놀아요
     cr.list = F.filter(f => f.map && MAPBY[f.map] && f.id !== "whale").map(f => ({ map: f.map, f: f.id === "parrot" ? ["parrot", "whale"] : [f.id], lab: "" }));
@@ -13006,10 +13016,9 @@ const EPILOGUE = (() => {
     const roll = box && box.querySelector(".crIn"), rb = box && box.querySelector(".crRoll");
     if (roll && rb){ const hh = rb.clientHeight, ih = roll.offsetHeight, q = Math.min(1, (nw - cr.t0) / cr.dur); roll.style.transform = `translateY(${Math.round(hh - (hh + ih) * q)}px)`; if (q >= 1) box.classList.add("crfin"); }
   }
-  function end(){ clearTimeout(tmr); cancelAnimationFrame(raf); window.EPI = false; window.EPI_SONG = null; MUSIC.stop(); document.body.classList.remove("epi"); box.remove(); box = null; cv = null; if (prev && MAPBY[prev]) setMap(prev); if (cb) cb(); }
+  function end(){ clearTimeout(tmr); cancelAnimationFrame(raf); window.EPI = false; window.CRED = false; window.EPI_SONG = null; MUSIC.stop(); document.body.classList.remove("epi"); box.remove(); box = null; cv = null; if (prev && MAPBY[prev]) setMap(prev); if (cb) cb(); }
   function play(done){
     cb = done; prev = M && M.id; i = 0; fin = 0; ph = "cap"; dolls = []; scene = null; window.__sc = 0; window.EPI = true; document.body.classList.add("epi");
-    window.EPI_SONG = EPI_SONG; MUSIC.play(EPI_SONG);   // 맵이 바뀌어도 처음부터 끝까지 노래 하나만 이어져요
     box = document.createElement("div"); box.className = "epiBox";
     box.innerHTML = `<canvas class="epDolls"></canvas><div class="epCap"><div class="epT"></div><div class="epN"></div><div class="epS">누르면 넘어가요</div></div><div class="epNote">♪</div><div class="epFin"></div><div class="epFade"></div>`;
     box.onclick = () => { if (fin === 2){ if (cr.done || cr.tap) end(); else { cr.tap = 1; box.classList.add("crtap"); setTimeout(() => { cr.tap = 0; box && box.classList.remove("crtap"); }, 2500); } return; }
@@ -13133,7 +13142,7 @@ function frame(now){
     if (HP.p >= 1 && !holdFired){ holdFired = true; M.onHold(holdOwn); }
   }
   IDLE = (performance.now() - lastInput) / 1000;
-  if (M.idle && !LIFE.IDLE_OFF.has(M.id) && !document.body.classList.contains("titling")) M.idle(IDLE);
+  if (M.idle && !LIFE.IDLE_OFF.has(M.id) && !window.CRED && !document.body.classList.contains("titling")) M.idle(IDLE);
   M.step(dt);
   stepParts(dt);
   depth.fill(-1e9); chars.fill(undefined); owner.fill(0); glow.fill(0); dimA.fill(0); PXQ.length = 0; FRQ.length = 0;
@@ -13417,13 +13426,19 @@ function openDex(){
 /* ---------------- 맵 바꾸기 / 타이틀 ---------------- */
 let selected = localStorage.getItem(LS("map")) || "tree";
 if (!MAPBY[selected]) selected = "tree";
+// "이 맵에 선물 상자가 있어요" 알림: 맵을 열었을 때만 (첫 화면·방·엔딩에선 안 떠요)
+function giftHint(id){
+  clearTimeout(LIFE.giftT); if (document.body.classList.contains("titling") || window.EPI) return;
+  const gf = LIFE.giftOf(id); if (!gf || gf.got >= gf.n) return;
+  LIFE.giftT = setTimeout(() => { if (M.id === id && !window.EPI && !document.body.classList.contains("titling") && !document.body.classList.contains("inroom")) toast(`🎁 이 맵에 선물 상자가 ${gf.n - gf.got}개 숨어 있어요`); }, 2600);
+}
 function setMap(id){
   TAG = null;
   M = MAPBY[id]; S = M.reset(); LIFE.reset(); selected = id;
-  { const gf = LIFE.giftOf(id); clearTimeout(LIFE.giftT); if (gf && gf.got < gf.n) LIFE.giftT = setTimeout(() => { if (M.id === id && !window.EPI) toast(`🎁 이 맵에 선물 상자가 ${gf.n - gf.got}개 숨어 있어요`); }, 2600); } if (!M.tut) localStorage.setItem(LS("map"), id);
+  giftHint(id); if (!M.tut) localStorage.setItem(LS("map"), id);
   parts.length = 0; angle = 0.6; vel = M.spinTarget();
   resize(); updateHud(); typer.set(M.greet);
-  MUSIC.play(window.EPI_SONG || M.music); syncMusic();
+  MUSIC.play(window.EPI_SONG || (document.body.classList.contains("titling") ? LIFE.DECO_SONG : M.music)); syncMusic();
 }
 /* 타이틀: 닉네임 → 테마 → 맵 */
 let selTheme = null;
@@ -13459,7 +13474,7 @@ function renderMaps(){
 function startMap(id){
   document.body.classList.remove("tut");
   $("#title").classList.add("hidden"); document.body.classList.remove("titling"); lastInput = performance.now();
-  if (M.id !== id) setMap(id); else { MUSIC.play(M.music); syncMusic(); }
+  if (M.id !== id) setMap(id); else { MUSIC.play(M.music); syncMusic(); giftHint(id); }
   updateHud();
   tone(659, 0, .08, .05); tone(988, .08, .16, .05);
 }

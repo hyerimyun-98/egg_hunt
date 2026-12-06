@@ -11189,14 +11189,17 @@ const LIFE = (() => {
   // 방 전체 + 방석 위의 알
   const eggCv = document.createElement("canvas"), shellCv = document.createElement("canvas");
   function drawRoom(g, W, H, opt){
-    opt = opt || {}; const o = opt.over || {};
+    opt = opt || {}; const o = opt.over || {}; const SECOK = n => !opt.only || opt.only.includes(n);   // opt.only: 일부만 그려요 (에그 헌터의 방에서 선반·조명·소품·바닥만 빌려 써요)
     const u = W / 80, R = (a, b, c, d, col) => { g.fillStyle = col; g.fillRect(Math.round(a * u), Math.round(b * u), Math.ceil(c * u), Math.ceil(d * u)); };
     const glow = (x, y, r, rgb, a) => { const gr = g.createRadialGradient(x * u, y * u, 0, x * u, y * u, r * u); gr.addColorStop(0, `rgba(${rgb},${a})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr; g.fillRect((x - r) * u, (y - r) * u, r * 2 * u, r * 2 * u); };
     const A = ANI, hs = (n) => (n * 2654435761 >>> 0) % 1000 / 1000;
     const CU = curP("curtain", o), FL = curP("floor", o), SH = curP("shelf", o), LA = curP("lamp", o), PL = curP("plant", o);
     g.clearRect(0, 0, W, H);
+    SEC_wall: { if (!SECOK("wall")) break SEC_wall;
     // 벽
     R(0, 0, 80, 80, "#0f1124"); for (let x = 0; x < 80; x += 4) R(x, 0, 2, 58, "#13162e");
+    }
+    SEC_floor: { if (!SECOK("floor")) break SEC_floor;
     // 바닥
     if (FL === "wood" || FL === "rug" || FL === "stripe"){ R(0, 58, 80, 22, "#18142a"); for (let x = 0; x < 80; x += 8) R(x, 58, 0.4, 22, "#221d3a"); for (let y = 63; y < 80; y += 5) R(0, y, 80, 0.3, "#1e1934"); }
     if (FL === "rug"){ R(14, 63.5, 52, 15.5, "#b8303e"); R(15, 64.5, 50, 13.5, "#9a2232"); R(16, 65.5, 48, 11.5, "#b8303e");
@@ -11211,6 +11214,8 @@ const LIFE = (() => {
     if (FL === "court"){ R(0, 58, 80, 22, "#2f7a56"); R(0, 58, 80, 4, "#2a6e4e"); R(0, 62, 80, 0.6, "#f4f4f4"); R(6, 62, 0.6, 18, "#f4f4f4"); R(73.4, 62, 0.6, 18, "#f4f4f4"); R(39.7, 62, 0.6, 3, "#f4f4f4"); R(16, 70, 48, 0.6, "#f4f4f4"); }
     if (FL === "checker"){ for (let y = 58; y < 80; y += 4) for (let x = 0; x < 80; x += 4) R(x, y, 4, 4, ((x + y) / 4) % 2 ? "#1c1034" : "#3a2668"); R(0, 58, 80, 0.6, (A >> 2) % 2 ? "#ff5fd2" : "#7fdcff"); }
     R(0, 57, 80, 1, "#2a2440");
+    }
+    SEC_window: { if (!SECOK("window")) break SEC_window;
     // 창문
     R(13, 5, 54, 30, "#4a3420"); drawView(g, windowView(o), Math.round(15 * u), Math.round(7 * u), Math.round(50 * u), Math.round(26 * u), u);
     R(39.3, 7, 1.4, 26, "#4a3420"); R(15, 19.3, 50, 1.4, "#4a3420"); R(12, 34, 56, 1.6, "#6a4a2a");
@@ -11238,6 +11243,8 @@ const LIFE = (() => {
     if (cp < 0.3){ R(10, 22, 6, 1.2, tie); R(64.5, 22, 6, 1.2, tie); } R(6, 2, 68, 1.4, CU === "velvet" ? "#c8941a" : "#8a5a3a"); R(5, 1.6, 2, 2.2, "#c8a060"); R(73, 1.6, 2, 2.2, "#c8a060");
     // 액자
     R(2.5, 9, 4, 5, "#c8a060"); R(3.2, 9.7, 2.6, 3.6, "#2a3a5a"); R(3.8, 11.5, 1.4, 1.4, "#ff8fb0");
+    }
+    SEC_shelf: { if (!SECOK("shelf")) break SEC_shelf;
     // 선반
     const board = { plain: ["#8a5a3a", "#5a3a1a"], books: ["#7a4a2a", "#4a2a14"], lab: ["#b8c0d0", "#7a8496"], blossom: ["#f2e8ee", "#c8b4c0"], pharm: ["#e4eeee", "#8ab8a8"], dishes: ["#f2ece0", "#c4b496"], fruit: ["#b07a40", "#6a4420"] }[SH];
     R(4, 45, 72, 1.6, board[0]); R(4, 46.6, 72, 0.8, board[1]); R(7, 47.4, 1, 2, board[1]); R(72, 47.4, 1, 2, board[1]);
@@ -11269,6 +11276,8 @@ const LIFE = (() => {
       for (let k = 0; k < 3; k++){ R(17.4 + k * 1.1, 38.4 + k * 0.4, 0.9, 3.4 - k * 0.3, "#ffd34d"); } R(17.2, 38, 3.6, 0.5, "#6a5a2a"); bask(16.6, 5.2);
       for (let k = 0; k < 3; k++) R(55 + k * 2, 40.2 - (k % 2) * 0.8, 1.9, 1.9, "#ff9a2a"); bask(54.6, 7.2);
       g.fillStyle = "#3fae5a"; g.beginPath(); g.ellipse(68 * u, 42.4 * u, 4 * u, 2.6 * u, 0, 0, TAU); g.fill(); for (let k = 0; k < 4; k++) R(65 + k * 1.8, 40.4, 0.4, 4, "#1e6a34"); R(64, 44.4, 8, 0.6, "#2e8a46"); }
+    }
+    SEC_plant: { if (!SECOK("plant")) break SEC_plant;
     // 화분
     const lf = (A >> 3) % 2 ? 0.3 : 0, PT = now() - RS.propT;
     if (PL === "cactus"){ R(3, 66, 7, 7, "#a0603a"); R(2.5, 65, 8, 1.6, "#c07a4a");
@@ -11305,6 +11314,8 @@ const LIFE = (() => {
       R(5.4, 61.8, 2.6, 1.2, "#5a5a68"); R(6.2, 63, 1, 0.6, "#5a5a68"); R(4.6, 64.2, 3.8, 1.8, "#f4f0e8"); R(8.4, 64.6, 0.8, 1, "#f4f0e8");
       if (PT < 3){ if (PT < 1.6) R(6.5, 63.4, 0.4, 0.9, "#6a3a1a"); R(4.9, 64.3, 3.2, 0.5, "#6a3a1a"); }
       for (let k = 0; k < (PT < 4 ? 4 : 2); k++){ const q = (A * 0.05 + k * 0.27) % 1; g.globalAlpha = (1 - q) * 0.7; R(5.6 + Math.sin(q * 7 + k) * 0.8 + k * 0.5, 63.6 - q * 7, 0.5, 1, "#ffffff"); g.globalAlpha = 1; } }
+    }
+    SEC_lamp: { if (!SECOK("lamp")) break SEC_lamp;
     // 조명
     const OFF = !!ROOM.off;
     if (LA === "stand"){ R(72.2, 50, 1, 22, "#c8c8d8"); R(69.5, 72, 6.4, 1, "#a0a0b8"); R(68.5, 47, 8.4, 3.4, OFF ? "#6a6a7a" : "#ffd34d"); R(69, 47, 7.4, 0.8, OFF ? "#8a8a9a" : "#fff0a0");
@@ -11335,6 +11346,8 @@ const LIFE = (() => {
       const sc2 = OFF ? "#7a7690" : "#ffd34d", sx = 74.4 + sw * 0.6, sy = 55; R(sx + 0.4, sy, 1, 1, sc2); R(sx - 0.6, sy + 1, 3, 1, sc2); R(sx + 0.4, sy + 2, 1, 1, sc2); if (!OFF && (A >> 2) % 5 === 0) R(sx + 0.6, sy + 1.2, 0.6, 0.6, "#ffffff");
       if (!OFF) for (let k = 0; k < 7; k++){ if ((k + (A >> 3)) % 4 === 0) continue; R(10 + ((k * 23) % 50), 4 + ((k * 17) % 30), 0.7, 0.7, k % 2 ? "#fff6c0" : "#ffffff"); } }
     if (ROOM.off){ g.fillStyle = "rgba(2,3,14,.42)"; g.fillRect(0, 0, W, H); }
+    }
+    SEC_rest: { if (!SECOK("rest")) break SEC_rest;
     // 방석 + 은은한 빛
     const ex = 40, ey = 60;
     const gr = g.createRadialGradient(ex * u, ey * u, u * 2, ex * u, ey * u, u * 22); gr.addColorStop(0, "rgba(255,211,77,.16)"); gr.addColorStop(1, "rgba(255,211,77,0)"); g.fillStyle = gr; g.fillRect(0, 30 * u, W, 50 * u);
@@ -11363,8 +11376,9 @@ const LIFE = (() => {
     if (out){ const gr2 = g.createRadialGradient(wx * u, 66 * u, u, wx * u, 66 * u, u * 11); gr2.addColorStop(0, `rgba(${FP[FORM].glow},.22)`); gr2.addColorStop(1, `rgba(${FP[FORM].glow},0)`); g.fillStyle = gr2; g.fillRect((wx - 12) * u, 54 * u, 24 * u, 24 * u); }
     if (fl){ g.save(); g.translate(dx + B, dy); g.scale(-1, 1); g.drawImage(eggCv, 0, 0); g.restore(); } else g.drawImage(eggCv, dx, dy);
     if (out && WALK.inShell) g.drawImage(shellCv, Math.round(ex * u - B / 2), Math.round(74.4 * u - B * 0.95));
+    }
     // 흑백 필름: 방 전체에
-    if (WEAR.bg === "mono" && GOT.has("mono")){
+    if (!opt.only && WEAR.bg === "mono" && GOT.has("mono")){
       const im = g.getImageData(0, 0, W, H), d = im.data;
       for (let i = 0; i < d.length; i += 4){ let y = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; y = (y - 128) * 1.15 + 128 + (((i >> 2) * 2654435761 + A * 97) % 19 - 9); d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, y)); }
       g.putImageData(im, 0, 0); R(0, 0, 80, 2.2, "#0a0a0a"); R(0, 77.8, 80, 2.2, "#0a0a0a");
@@ -12036,18 +12050,25 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
     fn((x, y, w, h, c) => { g.fillStyle = PP[c] || c; g.fillRect(ox + x * p, oy + y * p, w * p, h * p); }, p); }
   const pegg = (B, x, y, c) => { B(x + 1, y, 1, 1, c); B(x, y + 1, 3, 2, c); B(x + 1, y + 3, 1, 1, c); B(x + 1, y + 1, 1, 1, "w"); };
   const CURC = { awning: ["#3f8a5a", "#f4efe0"], dots: ["#fff3dc", "#ffe8c0"], pink: ["#e98aa8", "#c85a7a"], rag: ["#7a7a88", "#5c5c6a"], velvet: ["#8a2e9a", "#5e1a6e"], starry: ["#2a3678", "#1c2556"], check: ["#c8303e", "#e65060"], wave: ["#5eb0ec", "#f2f8ff"] };
+  // 꾸미기 방 그림에서 한 부분만 떼어 오기 (80×80 칸 기준 좌표)
+  const RCV = document.createElement("canvas"), PCV = document.createElement("canvas"); RCV.width = RCV.height = 320;
+  function partCrop(name, x, y, w, h){ const rg = RCV.getContext("2d"); rg.imageSmoothingEnabled = false; drawRoom(rg, 320, 320, { only: [name] }); PCV.width = Math.round(w * 4); PCV.height = Math.round(h * 4); const pg2 = PCV.getContext("2d"); pg2.imageSmoothingEnabled = false; pg2.clearRect(0, 0, PCV.width, PCV.height); pg2.drawImage(RCV, x * 4, y * 4, w * 4, h * 4, 0, 0, PCV.width, PCV.height); }
   function drawHRoom(g, W, H, t){
     const GM = hrGeom(W, H), gy = GM.gy, O = GM.ob, A = ANI, q = Math.max(2, Math.round(H / 130));
     // 벽: 라벤더 벽지 + 별 무늬
     let gr = g.createLinearGradient(0, 0, 0, gy); gr.addColorStop(0, "#a894e0"); gr.addColorStop(1, "#d4c2f2"); g.fillStyle = gr; g.fillRect(0, 0, W, gy);
     g.fillStyle = "rgba(255,255,255,.16)"; for (let y = q * 6; y < gy - q * 10; y += q * 14) for (let x = ((y / (q * 14)) % 2) * q * 9; x < W; x += q * 18){ g.fillRect(x, y, q, q * 3); g.fillRect(x - q, y + q, q * 3, q); }
     g.fillStyle = "#f0d0e0"; g.fillRect(0, gy - q * 9, W, q * 9); g.fillStyle = "#e0b8cc"; for (let x = 0; x < W; x += q * 6) g.fillRect(x, gy - q * 9, q, q * 9); g.fillStyle = "#c898b0"; g.fillRect(0, gy - q * 10, W, q);
-    // 바닥: 나무 마루 + 러그
+    // 바닥: 나무 마루 + 러그 (꾸미기에서 다른 바닥을 고르면 그 바닥으로)
+    const FLR = curP("floor");
+    if (FLR !== "wood"){ partCrop("floor", 14, 57.6, 52, 22.4); g.imageSmoothingEnabled = false; g.drawImage(PCV, 0, 0, PCV.width, PCV.height, 0, gy, W, H - gy); g.fillStyle = "#6a4a32"; g.fillRect(0, gy, W, q); }
+    else {
     g.fillStyle = "#c8945a"; g.fillRect(0, gy, W, H - gy); g.fillStyle = "#a8784e"; for (let y = gy; y < H; y += q * 6){ g.fillRect(0, y, W, q * 0.6 | 1); for (let x = ((y - gy) / (q * 6)) % 2 * q * 20; x < W; x += q * 40) g.fillRect(x, y, q * 0.6 | 1, q * 6); }
     g.fillStyle = "#6a4a32"; g.fillRect(0, gy, W, q);
     const rcx = W * 0.5, rcy = gy + (H - gy) * 0.55, rx = W * 0.3, ry = (H - gy) * 0.34;
     for (let y = -ry; y <= ry; y += q) { const hw = Math.round(rx * Math.sqrt(1 - (y / ry) ** 2) / q) * q; g.fillStyle = Math.abs(y) > ry - q * 2 ? "#ff6a9a" : (Math.abs(y) < q * 2 ? "#ffd0e0" : "#ff9ec0"); g.fillRect(rcx - hw, rcy + y, hw * 2, q); }
     g.fillStyle = "#ffe8f0"; for (let k = 0; k < 9; k++){ const x = rcx - rx * 0.7 + k * rx * 0.175; g.fillRect(x, rcy - q, q, q); g.fillRect(x - q, rcy, q * 3, q); g.fillRect(x, rcy + q, q, q); }
+    }
     // 창문 (방 꾸미기에서 고른 창밖 풍경과 커튼)
     const wx = W * 0.64, wy = H * 0.07, ww = W * 0.21, wh = H * 0.34, cu = CURC[curP("curtain")] || CURC.pink;
     g.fillStyle = "#8a5a3a"; g.fillRect(wx - q * 3, wy - q * 3, ww + q * 6, wh + q * 6); drawView(g, windowView(), Math.round(wx), Math.round(wy), Math.round(ww), Math.round(wh), H / 80);
@@ -12090,6 +12111,11 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
       B(1, 5, 3, 17, "l"); B(5, 5, 3, 17, "l"); B(3, 12, 1, 1, "y"); B(5, 12, 1, 1, "y"); B(4, 17, 1, 3, "r"); B(1, 23, 1, 1, "d"); B(7, 23, 1, 1, "d"); });
     // 보물 깡통
     spr(g, O.vault, 12, 6, (B) => { B(0, 1, 12, 5, "b"); B(0, 0, 12, 2, "N"); B(3, 3, 6, 2, "c"); B(4, 3, 1, 1, "o"); B(7, 4, 1, 1, "o"); });
+    // 꾸미기에서 고른 선반 · 조명 · 소품 (알 꾸미기 방에서 쓰던 그림을 그대로 가져와요)
+    g.imageSmoothingEnabled = false;
+    { partCrop("shelf", 3, 32, 74, 18); const w = W * 0.3, h = w * 18 / 74; g.drawImage(PCV, 0, 0, PCV.width, PCV.height, Math.round(W * 0.13), Math.round(H * 0.4), Math.round(w), Math.round(h)); }
+    { partCrop("lamp", 60, 42, 20, 32); const h = H * 0.36, w = h * 20 / 32; g.drawImage(PCV, 0, 0, PCV.width, PCV.height, Math.round(W * 0.835 - w / 2), Math.round(gy + q * 2 - h * 0.94), Math.round(w), Math.round(h)); }
+    { partCrop("plant", 0, 58, 14, 16); const h = H * 0.14, w = h * 14 / 16; g.drawImage(PCV, 0, 0, PCV.width, PCV.height, Math.round(W * 0.56 - w / 2), Math.round(gy + q * 2 - h * 0.94), Math.round(w), Math.round(h)); }
     return GM;
   }
   // 방 안을 돌아다니는 친구들

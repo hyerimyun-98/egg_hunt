@@ -90,6 +90,7 @@
 
   #btnHint{position:fixed;left:calc(12px + var(--sal, 0px));bottom:calc(12px + var(--sab, 0px));z-index:15}
   body.titling #btnHint{display:none}
+  #btnHint .hth{font-size:.78em;opacity:.75;font-weight:500}
   body.tut #btnHint, body.tut #btnDex{display:none}
   #tutSkip{display:none;position:fixed;right:calc(12px + var(--sar, 0px));bottom:calc(14px + var(--sab, 0px));z-index:16;background:rgba(10,12,30,.85);color:#c8c8f0;border:1px solid #3a3a6a;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px}
   body.tut:not(.titling) #tutSkip{display:block}
@@ -13167,7 +13168,8 @@ function updateHud(){
     ? `<span class="t">@egg.hunt</span>  ${M.no}_${M.id}\neggs <span class="e">${n}/${M.eggs.length}</span>${gf ? `  gift <span class="e">${gf.got}/${gf.n}</span>` : ""}  total ${totalFound()}/${TOTAL_ALL}\nplayer ${esc(NAME || "-")}  ${deg.toFixed(0)}°`
     : `<span class="t">@egg.hunt</span>\ntheme     ${themeOf(M.id).id}\nmap       ${M.no}_${M.id}\neggs      <span class="e">${n}/${M.eggs.length}</span>\n${gf ? `gift      <span class="e">${gf.got}/${gf.n}</span>\n` : ""}total     ${totalFound()}/${TOTAL_ALL}\nrotation  ${deg.toFixed(2)}°\nplayer    ${esc(NAME || "-")}`;
   $("#btnDex").textContent = `🥚 도감 ${n}/${M.eggs.length}`;
-  $("#btnHint").textContent = `💡 ${Math.max(0, LIFE.hintLeft())}`;
+  { const th = themeOf(M.id), hb = $("#btnHint"), hl = Math.max(0, LIFE.hintLeft());   // 힌트는 테마가 함께 써요 → 테마 이름을 붙여 보여 줘요
+    hb.innerHTML = `💡 ${hl}<span class="hth"> · ${esc(th.name)}</span>`; hb.setAttribute("aria-label", `${th.name} 테마 힌트 ${hl}번 남음`); }
 }
 
 /* ---------------- 입력 ----------------

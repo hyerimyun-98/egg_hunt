@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" class="preinit">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EGG HUNT 🥚</title>
+<style>/* 첫 화면: 가로로 돌리기 전 세로 화면이 잠깐 보이지 않게 숨겨 둬요 */html.preinit body>*:not(#splash){visibility:hidden!important}</style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -216,7 +217,24 @@
   .epFade{position:absolute;inset:0;background:#000;opacity:0;transition:opacity .4s;pointer-events:none}.epFade.on{opacity:1}
   .epFin{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:#05050c;text-align:center;font-family:var(--kr)}
   .epiBox.fin .epFin{display:flex;animation:epIn 2s forwards}.epiBox.fin .epNote{opacity:.5}
+  .efH{margin:10px 24px 4px;font-size:12px;line-height:1.7;color:#ffd9a0;opacity:.9}
+  .epiBox.cred{background:none}.epiBox.cred .epCap,.epiBox.cred .epNote,.epiBox.cred .epFin{display:none}
+  .crRoll{position:absolute;top:0;right:0;bottom:0;width:38%;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(4,4,10,.74) 20%,rgba(4,4,10,.82));overflow:hidden;pointer-events:none}
+  .crIn{position:absolute;left:16%;right:6%;top:0;text-align:center;font-family:var(--kr);color:#e8e4f4;will-change:transform}
+  .crT{font:clamp(18px,3vw,24px)/1.2 var(--pixel);color:var(--gold);letter-spacing:.12em;text-shadow:0 0 12px rgba(255,210,120,.4)}.crS{font-size:11px;color:#a8a2c0;margin:6px 0 26px;letter-spacing:.3em}
+  .crH{font-size:10px;color:#a99be0;letter-spacing:.2em;margin-top:22px}.crV{font-size:13px;line-height:1.8;margin-top:6px;color:#f4f0ff}
+  .crL{margin:40px 0 20px;font-size:13px;line-height:1.8;color:#ffe4b8}
+  .crEnd{position:absolute;inset:0;left:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 1.6s}
+  .epiBox.crfin .crEnd{opacity:1}.crEnd img{width:84px;height:93px;image-rendering:pixelated}.crN{font:12px/1 var(--pixel);letter-spacing:.5em;padding-left:.5em;color:#c8c4dc;margin-top:12px}
+  .crE{font:clamp(14px,2.4vw,18px)/1 var(--pixel);color:var(--gold);letter-spacing:.3em;margin-top:18px}.crEnd .epS{margin-top:16px;opacity:0;transition:opacity 1s}.epiBox.crdone .crEnd .epS{opacity:.7}
+  .crSk{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11px;color:#fff;opacity:0;transition:opacity .3s}.epiBox.crtap .crSk{opacity:.7}
   .efT{font-size:clamp(20px,4vw,30px);color:#fff3d8;letter-spacing:.06em;text-shadow:0 0 14px rgba(255,210,140,.45)}
+  #splash{position:fixed;inset:0;z-index:9999;background:#04060b;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transition:opacity .7s ease}
+  #splash img{width:112px;height:124px;image-rendering:pixelated;opacity:0;transform:translateY(6px);animation:spIn 1s ease .15s forwards}
+  #splash .spN{margin-top:18px;font:13px/1 var(--pixel);letter-spacing:.5em;padding-left:.5em;color:#c8c4dc;opacity:0;animation:spIn .9s ease .7s forwards}
+  #splash.out{opacity:0;pointer-events:none}
+  @keyframes spIn{to{opacity:1;transform:none}}
+  .efM{margin:16px 0 6px;font:11px/1 var(--pixel);letter-spacing:.3em;color:#c8c4dc;opacity:.75}
   .efS{font:clamp(12px,2vw,15px)/1.6 var(--pixel);color:var(--gold);letter-spacing:.2em;margin:16px 0 8px}.efB{color:#c99bff;font-size:12px;margin-bottom:16px}
   .epT{color:#fff3d8;font-size:17px;line-height:1.7;text-shadow:0 0 10px rgba(0,0,0,.9),0 0 4px rgba(255,200,120,.5);opacity:0}
   .epT.mono{color:#d6e2ff;font-size:16px;letter-spacing:.02em;text-shadow:0 0 10px rgba(0,0,0,.95),0 0 6px rgba(150,180,255,.45)}.epT.mono::before{content:"\"  ";opacity:.5}.epT.mono::after{content:"  \"";opacity:.5}
@@ -375,6 +393,7 @@
 </style>
 </head>
 <body class="titling">
+<div id="splash" aria-label="공성"><img alt="공성" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADgAAAA+CAYAAAB+39gDAAACJUlEQVR4Xu2aS1LDMAyGW4YDsGTB/U/GgiU3gPFCHceVrLecpPlm2PSR+PMvOU7K7XZxEcrP9+9f+4s66D3qQF6a1OfXx52Sa+9ZzvFm+VIEICJNC5KVfh4oF9QO0AspOA5EO+MjUWKzMsZ4EoSBQM17B+b9vpcnwbOIkT3IzXjUBFQhXmQoMapXM9H0ISt4tMRGSEGpmPUCXIV5kZFOQBbSMn3vB8AtMI1eDEsPe20lZIKN8eLeb4RBZG9Coh7kBt3vCyWpZyEpU3aRwegngJoM6vVqppeJNkhMBm5t9iIxg70OYguLRkzz2Qw2qyhF32fanssWhD6kzvMQhLKjem72voRsUQo0QSolbXp9eQPVoqggNghvgiORorMyVe1kIhLMFMXYCM5mNTrBKtHHomJJR4K2FLlxaEMwJcgNwoNk+6XB1IPaVKKwnNeUYDUWMZRZ6WWWJYb1fOP3RHvRFYypYfembVzcA+ndCVIiVpYLcgl42QhGL9Gz3rL22AxsM1KWYIaQBJFg9jYtE/Sp2qrZzkCU4JE5lSC24zmVIAYqWHG50GJ9kv6aCe4J753EbhPkxLj3RUTtE/tfpaLhjp2a4HjyFRuIFEFuViPhSpX9BzeYde5A/c0nh+RYUYh+fOFYUXpSzIIeqcq7E7WgR2wFbA9qektLRS+mrKJSKqpBlCBFxACzU3QJjliFMyVDBa3ChxXEoFLOlFxK5bZuKdb+vTg7/2cevUWYppM5AAAAAElFTkSuQmCC"><div class="spN">공성</div></div>
 <div id="safeProbe"></div>
 <div id="app">
 <canvas id="c" aria-label="움직이는 ASCII 게임 화면"></canvas>
@@ -1767,6 +1786,8 @@ const SEA = (() => {
       if (r > L.H && r < L.H + (L.shore[0] - L.H) * 0.55){ // 먼바다
         burst(c, r, 5, 4, "~.", ["#9fd0ff"], 2); tone(rand(400, 600), 0, .06, .02, "sine");
         if (!S.whale && recentTaps("far", 5) >= 3){ S.whale = { c: clamp(c - 5, 0, cols - 12), r: r - 2, t0: t }; findEgg("whale", c, r); melody([196, 247, 294], 0.3, "triangle", 0.03); }
+        // 고래가 숨을 쉰 뒤 먼바다를 다시 세 번 두드리면, 고래 곁에 있던 파도 알(아기 인어)이 떠올라요
+        else if (S.whale && t - S.whale.t0 > 2.5 && !LIFE.HID.has("whale") && recentTaps("far", 5) >= 3){ melody([523, 659, 784, 1047], 0.18, "sine", 0.03); LIFE.giveHidden("whale", c, r); }
       } else if (r >= sh + 1){ // 모래사장
         burst(c, r, 4, 3, ".,", ["#e8d6a8"], 4);
         const cs = S.castle;
@@ -10858,7 +10879,7 @@ const LIFE = (() => {
     { id: "penguin",  egg: "얼음 알", map: "icefish", nm: "펭귄",       ds: "얼음낚시터의 인기 스타. 뒤뚱뒤뚱 걷다가 배로 쭉 미끄러져요.", eds: "차갑고 매끈한 얼음 알. 바닥에 두면 쭉 미끄러져요." },
     { id: "fox",      egg: "단풍 알",  map: "playground", nm: "아기 여우", ds: "낙엽 더미 속에 숨어 있던 장난꾸러기. 꼬리를 흔들며 낙엽을 날려요.", eds: "단풍잎 무늬가 있는 알. 바스락바스락 소리가 나요." },
     { id: "dino",     egg: "화석 알",  map: "dungeon", nm: "아기 공룡",   ds: "던전 바닥의 화석에서 깨어났어요. 작아도 크앙! 소리는 제일 커요.", eds: "돌처럼 단단한 화석 알. 귀를 대면 쿵쿵 발소리가 들려요." },
-    { id: "whale",    egg: "파도 알",  map: "camp",    nm: "아기 인어",   ds: "별빛 캠핑장 호수에 사는 꼬마 인어. 노래를 부르면 물방울이 반짝반짝 춤을 춰요.", eds: "파도 무늬가 출렁이는 알. 귀를 대면 작은 노랫소리가 들려요." },
+    { id: "whale",    egg: "파도 알",  map: "sea",     nm: "아기 인어",   ds: "밤바다 등대 앞, 고래 곁에 사는 꼬마 인어. 노래를 부르면 물방울이 반짝반짝 춤을 춰요.", eds: "파도 무늬가 출렁이는 알. 귀를 대면 작은 노랫소리가 들려요." },
     { id: "unicorn",  egg: "별빛 알",  map: "wonderland", nm: "아기 유니콘", ds: "뒤죽박죽 동화 숲의 버섯 밑에서 왔어요. 뿔에서 별가루가 퐁퐁.", eds: "별가루가 반짝이는 알. 만지면 손끝이 간질간질해요." },
     { id: "dog",      egg: "갈색 알", map: "living",  nm: "강아지",     ds: "거실 소파가 제일 좋은 곳이에요. 공만 보면 꼬리를 붕붕 흔들어요." },
   ];
@@ -11935,6 +11956,7 @@ const LIFE = (() => {
     if (HID.has(form)){ toast("✦ 이미 찾은 히든 에그예요"); return; }
     HID.add(form); save("hidden", [...HID]);
     setTimeout(() => showFound("hid", form), 450);
+    if (HID.size >= FORMS.length - 1 && localStorage.getItem(LS("trueend"))) setTimeout(() => toast("✦ 숨은 알을 모두 찾았어요! 설정 → 「진짜 엔딩 다시 보기」를 눌러 보세요"), 5200);
   }
 
   /* ---- 맵 동작 표: 기다리기·동그라미 대신 다른 동작으로 ---- */
@@ -11980,7 +12002,7 @@ const LIFE = (() => {
     dream:     [{ g: "hold", n: "솜사탕 나무", a: "item:dreambg" }],
     dungeon:   [{ g: "dtap", n: "해골", a: "hid:dino", need: "bones" }],
     wonderland:[{ g: "shake", n: "버섯", a: "hid:unicorn", need: "fall" }],
-    camp:      [{ g: "hold", n: "통나무 의자", a: "item:fireflybg" }, { g: "dtap", n: "호수", a: "hid:whale", need: "fish" }],
+    camp:      [{ g: "hold", n: "통나무 의자", a: "item:fireflybg" }],
   };
   const IDLE_OFF = new Set(Object.keys(TR).filter(k => TR[k].some(x => x.a === "idle")));
   const CIRCLE_OFF = new Set(Object.keys(TR).filter(k => TR[k].some(x => x.a === "circle")));
@@ -12887,6 +12909,7 @@ const EPILOGUE = (() => {
       if (still > 0){ g.fillStyle = `rgba(20,10,30,${still * 0.18})`; g.fillRect(0, 0, W, H); }
       if (el > 10 && !box.classList.contains("songcap")){ const T = box.querySelector(".epT"); T.textContent = "…다들, 여기 있었구나."; T.classList.add("mono"); T.classList.remove("in"); void box.offsetWidth; T.classList.add("in"); box.classList.add("songcap"); }
       return; }
+    if (scene === "@cred"){ credDraw(g, W, H); return; }
     if (scene === "@black"){ g.fillStyle = "#000"; g.fillRect(0, 0, W, H); const tt = performance.now() / 1000; for (let k = 0; k < 14; k++){ const a = 0.05 + 0.05 * Math.sin(tt * 0.6 + k * 1.3); g.fillStyle = `rgba(255,230,190,${a})`; g.fillRect(((k * 137) % 100) / 100 * W, ((k * 71) % 100) / 100 * H, 2, 2); } return; }
     box.classList.toggle("top", false);
     if (!scene && spot){ const p = LIFE.traceAt(), tt = (performance.now() - mt0) / 1000; if (p){ const rad = Math.min(W, H) * (0.12 + Math.min(1, tt / 2) * 0.22), gr = g.createRadialGradient(p[0], p[1], rad * 0.25, p[0], p[1], rad * 1.8);
@@ -12929,14 +12952,63 @@ const EPILOGUE = (() => {
   function final(){
     clearTimeout(tmr); fin = 1;
     fade(() => { dolls = []; box.classList.add("fin");
-      box.querySelector(".epFin").innerHTML = `<div class="efT">플레이해 주셔서 감사합니다</div><div class="efS">THE TRUE END</div><div class="efB">★ 원조 에그 헌터 ${esc(NAME || "")}</div><div class="epS">누르면 돌아가요</div>`; });
+      box.querySelector(".epFin").innerHTML = `<div class="efT">플레이해 주셔서 감사합니다</div><div class="efS">THE TRUE END</div><div class="efB">★ 원조 에그 헌터 ${esc(NAME || "")}</div><div class="efM">MADE BY haem</div>${allHid() ? "" : `<div class="efH">아직 찾지 못한 알이 ${LIFE.FORMS.length - 1 - LIFE.HID.size}개 남아 있어요.<br>세상 곳곳에 숨은 알을 마저 찾아보세요. 모두 찾으면… 또 다른 이야기가 기다리고 있을지도?</div>`}<div class="epS">누르면 ${allHid() ? "넘어가요" : "돌아가요"}</div>`; });
+  }
+  // ── 찐엔딩: 숨은 알을 모두 찾은 뒤 다시 엔딩을 보면, 크레딧이 올라가며 친구들이 각자 고향 맵에서 뛰어놀아요
+  const allHid = () => LIFE.HID.size >= LIFE.FORMS.length - 1;
+  const cr = { list: [], k: 0, f: [], t0: 0, dur: 0, done: 0, tap: 0, lab: "" };
+  function credits(){
+    clearTimeout(tmr); fin = 2; cr.done = 0; cr.tap = 0;
+    const F = LIFE.FORMS, TH = THEMES.filter(t => !t.hard).map(t => t.name);
+    // 앵무새와 아기 인어는 둘 다 밤바다 출신이라 한 장면에서 같이 놀아요
+    cr.list = F.filter(f => f.map && MAPBY[f.map] && f.id !== "whale").map(f => ({ map: f.map, f: f.id === "parrot" ? ["parrot", "whale"] : [f.id], lab: "" }));
+    cr.list.unshift({ map: "living", f: ["chick"], lab: "" });
+    cr.list.push({ map: "garden", f: F.map(f => f.id), lab: "", last: 1 });
+    const SC = 4300, LAST = 9000; cr.dur = SC * (cr.list.length - 1) + 2000;
+    const sec = (h, v) => `<div class="crH">${h}</div><div class="crV">${v}</div>`;
+    const roll = document.createElement("div"); roll.className = "crRoll";
+    roll.innerHTML = `<div class="crIn"><div class="crT">EGG HUNT</div><div class="crS">에그 헌트</div>`
+      + sec("만든 곳", "공성") + sec("총괄 기획 · 이야기", "haem") + sec("직접적인 일", "클로드") + sec("원조 에그 헌터", esc(NAME || "당신"))
+      + sec("함께한 친구들", F.map(f => `${f.egg}의 ${f.nm}`).join("<br>"))
+      + sec("지나온 곳들", TH.join("<br>"))
+      + `<div class="crL">그리고 끝까지 함께해 준<br>당신에게, 고마워요.</div></div>`
+      + `<div class="crEnd">${window.LOGO_SRC ? `<img alt="공성" src="${window.LOGO_SRC}">` : ""}<div class="crN">공성</div><div class="crE">THE END</div><div class="epS">누르면 돌아가요</div></div><div class="crSk">한 번 더 누르면 나가요</div>`;
+    fade(() => { box.classList.remove("fin", "song", "songcap", "mid", "top"); box.classList.add("cred"); box.appendChild(roll); cr.t0 = performance.now(); cr.k = -1; next(); });
+    function next(){
+      cr.k++; const s = cr.list[cr.k]; if (!s) return;
+      const go = () => { if (!box) return; if (MAPBY[s.map] && M.id !== s.map) setMap(s.map); scene = "@cred"; cr.f = s.f; cr.lab = s.lab; mt0 = performance.now(); };
+      cr.k ? fade(go) : go();
+      tmr = setTimeout(s.last ? () => { cr.done = 1; box && box.classList.add("crdone"); } : next, s.last ? LAST : SC);
+    }
+  }
+  function credDraw(g, W, H){
+    const nw = performance.now(), t = nw / 1000, el = (nw - mt0) / 1000, L = cr.f, n = L.length, grp = n > 1;
+    // 왼쪽 아래를 살짝 어둡게: 친구들이 잘 보이게
+    const sh = g.createLinearGradient(0, H * 0.55, 0, H); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.45)"); g.fillStyle = sh; g.fillRect(0, H * 0.55, W, H * 0.45);
+    const size = n === 2 ? H * 0.15 : grp ? Math.min(H * 0.12, W * 0.6 / Math.ceil(n / 2) * 0.9) : H * 0.17, zone = W * 0.6;
+    L.forEach((f, k) => {
+      const sp = grp ? 0.35 + (k % 4) * 0.08 : 0.45, ph = k * 1.9 + (grp ? 0 : 0.4);
+      const u = 0.5 + 0.5 * Math.sin(t * sp + ph), dir = Math.cos(t * sp + ph) >= 0 ? 1 : -1;
+      const x = zone * (0.08 + 0.84 * (grp ? (k + 0.5) / n * 0.6 + u * 0.4 : u)), y = H * (grp ? (k % 2 ? 0.9 : 0.78) : 0.84);
+      const hop = Math.abs(Math.sin(t * 5.5 + k * 1.3)) * size * 0.1 * (0.6 + 0.4 * Math.sin(t * 0.7 + k));
+      const pop = Math.min(1, el / 0.5);
+      g.save(); g.globalAlpha = pop; g.fillStyle = "rgba(0,0,0,.35)"; g.beginPath(); g.ellipse(x, y + 1, size * 0.28 * (1 - hop / size), size * 0.06, 0, 0, Math.PI * 2); g.fill();
+      g.translate(x, y - hop); g.scale(dir, 1); g.rotate(Math.sin(t * 5.5 + k) * 0.05); LIFE.drawDoll(g, 0, -size / 2, size, f); g.restore();
+    });
+    // 지금 장면의 이름표
+    const a = Math.min(1, el / 0.8) * (cr.done ? 0.4 : 1); g.font = `${Math.max(11, Math.round(H * 0.034))}px "Galmuri11", monospace`; g.textAlign = "left"; g.textBaseline = "alphabetic";
+    if (cr.lab){ g.fillStyle = `rgba(255,244,220,${0.85 * a})`; g.fillText("✦ " + cr.lab, W * 0.035, H * 0.08); }
+    // 크레딧 스크롤 (오른쪽)
+    const roll = box && box.querySelector(".crIn"), rb = box && box.querySelector(".crRoll");
+    if (roll && rb){ const hh = rb.clientHeight, ih = roll.offsetHeight, q = Math.min(1, (nw - cr.t0) / cr.dur); roll.style.transform = `translateY(${Math.round(hh - (hh + ih) * q)}px)`; if (q >= 1) box.classList.add("crfin"); }
   }
   function end(){ clearTimeout(tmr); cancelAnimationFrame(raf); window.EPI = false; window.EPI_SONG = null; MUSIC.stop(); document.body.classList.remove("epi"); box.remove(); box = null; cv = null; if (prev && MAPBY[prev]) setMap(prev); if (cb) cb(); }
   function play(done){
     cb = done; prev = M && M.id; i = 0; fin = 0; ph = "cap"; dolls = []; scene = null; window.__sc = 0; window.EPI = true; document.body.classList.add("epi");
     box = document.createElement("div"); box.className = "epiBox";
     box.innerHTML = `<canvas class="epDolls"></canvas><div class="epCap"><div class="epT"></div><div class="epN"></div><div class="epS">누르면 넘어가요</div></div><div class="epNote">♪</div><div class="epFin"></div><div class="epFade"></div>`;
-    box.onclick = () => { if (fin){ if (box.classList.contains("fin")) end(); return; } blip(); if (ph === "song"){ mi++; montage(); } else { i++; show(); } };
+    box.onclick = () => { if (fin === 2){ if (cr.done || cr.tap) end(); else { cr.tap = 1; box.classList.add("crtap"); setTimeout(() => { cr.tap = 0; box && box.classList.remove("crtap"); }, 2500); } return; }
+      if (fin){ if (box.classList.contains("fin")){ if (allHid()) credits(); else end(); } return; } blip(); if (ph === "song"){ mi++; montage(); } else { i++; show(); } };
     $("#app").appendChild(box); cv = box.querySelector(".epDolls"); show(); cancelAnimationFrame(raf); draw();
   }
   return { play };
@@ -13007,6 +13079,7 @@ function orient(){
     Object.assign(app.style, { left: innerWidth + "px", top: SAT + "px", width: AW + "px", height: AH + "px" });
   } else { SAT = SAB = 0; AW = innerWidth; AH = innerHeight; Object.assign(app.style, { left: "", top: "", width: "", height: "" }); }
   document.body.classList.toggle("land", AW > AH && AH < 540);
+  if (document.documentElement.classList.contains("preinit")) requestAnimationFrame(() => document.documentElement.classList.remove("preinit"));
 }
 // 화면을 돌려 그렸을 때 손가락 좌표도 같이 돌려요
 function P(e){ return ROT ? { clientX: e.clientY - SAT, clientY: innerWidth - e.clientX, pointerId: e.pointerId } : e; }
@@ -13488,6 +13561,10 @@ openTitle();
 setInterval(updateHud, 250);
 requestAnimationFrame(frame);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+/* 시작 로고: 잠깐 보여 주고 사라져요 (누르면 바로 넘어가요) */
+(() => { const sp = document.getElementById("splash"); if (!sp) return; window.LOGO_SRC = sp.querySelector("img").src;
+  let done = 0; const go = () => { if (done) return; done = 1; sp.classList.add("out"); setTimeout(() => sp.remove(), 800); };
+  setTimeout(go, 2000); sp.addEventListener("pointerdown", go); })();
 </script>
 </body>
 </html>

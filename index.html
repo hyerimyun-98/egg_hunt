@@ -10880,10 +10880,15 @@ const FOUND = {};
 for (const m of MAPS){ try { FOUND[m.id] = new Set(JSON.parse(localStorage.getItem(LS("found." + m.id)) || "[]").filter(id => m.eggs.some(e => e.id === id))); } catch(_){ FOUND[m.id] = new Set(); } }
 const totalFound = () => MAPS.reduce((s, m) => s + (m.hard ? 0 : FOUND[m.id].size), 0);
 const thDone = th => th.maps.length > 0 && th.maps.every(id => FOUND[id].size === MAPBY[id].eggs.length);
+// 다음 테마는 앞 테마 에그를 OPEN_PCT 이상 찾으면 열려요 (무지개 문은 여전히 모든 테마를 다 깨야 열려요)
+const OPEN_PCT = 0.7;
+const thCount = th => { let n = 0, t = 0; for (const id of th.maps){ n += FOUND[id].size; t += MAPBY[id].eggs.length; } return [n, t]; };
+const thPct = th => { const [n, t] = thCount(th); return t ? n / t : 0; };
+const thPass = th => thPct(th) >= OPEN_PCT - 1e-9;
 const allThemesDone = () => THEMES.filter(th => !th.hard).every(thDone);
 const hardOpen = () => allThemesDone() || localStorage.getItem(LS("hardopen")) === "1";
-// 테마는 순서대로 열려요: 앞 테마를 다 깨야 다음 테마가 열려요 (이미 에그를 찾은 테마는 그대로 열려 있어요)
-const themeOpen = th => { if (th.hard) return hardOpen(); const i = THEMES.indexOf(th); if (i <= 0) return true; if (th.maps.some(id => FOUND[id].size > 0)) return true; return thDone(THEMES[i - 1]); };
+// 테마는 순서대로 열려요: 앞 테마 에그를 OPEN_PCT(70%) 이상 찾으면 다음 테마가 열려요 (이미 에그를 찾은 테마는 그대로 열려 있어요)
+const themeOpen = th => { if (th.hard) return hardOpen(); const i = THEMES.indexOf(th); if (i <= 0) return true; if (th.maps.some(id => FOUND[id].size > 0)) return true; return thPass(THEMES[i - 1]); };
 /* ---------------- 알 키우기 · 꾸미기 · 아이템 에그 · 히든 에그 ---------------- */
 const LIFE = (() => {
   // 단계: 찾은 에그 수로 정해져요
@@ -13074,8 +13079,9 @@ function findEgg(id, c, r){
   if (c !== undefined) burst(c, r, 34, 16);
   const set = FOUND[M.id];
   if (set.has(id)){ toast(`${e.icon} 이미 찾은 에그예요`); blip(); return; }
-  const st0 = LIFE.stored();
+  const st0 = LIFE.stored(), thx = !M.hard && themeOf(M.id), pass0 = thx && thPass(thx);
   set.add(id);
+  if (thx && !pass0 && thPass(thx)){ const nx = THEMES[THEMES.indexOf(thx) + 1]; if (nx && !nx.hard && !nx.maps.some(m => FOUND[m].size > 0)) setTimeout(() => toast(`🔓 ${thx.icon} ${thx.name} 에그를 ${Math.round(OPEN_PCT * 100)}% 찾았어요! 다음 테마 ${nx.icon} ${nx.name}이(가) 열렸어요`), 3600); }
   localStorage.setItem(LS("found." + M.id), JSON.stringify([...set]));
   if (!M.hard && totalFound() === TOTAL_ALL && !localStorage.getItem(LS("ending"))) setTimeout(playEnding, 4200);
   if (M.hard && set.size % 10 === 0){ const hn = set.size; setTimeout(() => LIFE.hardReward(hn), 1900); }
@@ -13412,7 +13418,7 @@ function showClear(){
   $("#clearBig").textContent = all ? "PERFECT!" : "ALL CLEAR!";
   $("#clearMsg").textContent = all ? `모든 맵의 에그 ${TOTAL_ALL}개를 다 찾았어요 🏆` : `${M.icon} ${M.name} 맵의 에그 ${M.eggs.length}개를 모두 찾았어요 🎉`;
   $("#clearMsg").textContent += "\n" + LIFE.roomNote(M.id);
-  { const th = themeOf(M.id); if (!M.hard && thDone(th)){ const nx = THEMES[THEMES.indexOf(th) + 1]; $("#clearMsg").textContent += allThemesDone() ? "\n🌈 모든 테마를 깼어요! 「무지개 문 너머」가 열렸어요" : nx && !nx.hard ? `\n🔓 ${th.icon} ${th.name} 테마 클리어! 다음 테마 ${nx.icon} ${nx.name}이(가) 열렸어요` : ""; } }
+  { const th = themeOf(M.id); if (!M.hard && thDone(th)){ const nx = THEMES[THEMES.indexOf(th) + 1]; $("#clearMsg").textContent += allThemesDone() ? "\n🌈 모든 테마를 깼어요! 「무지개 문 너머」가 열렸어요" : `\n🏆 ${th.icon} ${th.name} 테마의 에그를 모두 찾았어요!`; } }
   $("#clearNext").classList.toggle("hidden", !nextMapId());
   $("#clear").classList.remove("hidden");
 }
@@ -13469,11 +13475,11 @@ function renderThemes(){
     if (x.hard && !hardOpen()){ const dn = THEMES.filter(t2 => !t2.hard && thDone(t2)).length, all = THEMES.filter(t2 => !t2.hard).length; return `<button type="button" class="tcard lock hardc" data-th="${x.id}" data-lock="hard"><span class="ti">🔒</span><span class="tn">무지개 문 너머</span>
       <span class="tm">???</span><span class="tb"><i style="width:${dn / all * 100}%"></i></span><span class="tp">테마 ${dn}/${all} · 모든 테마를 깨면 열려요</span></button>`; }
     if (!x.hard && !themeOpen(x)){ const pv = THEMES[THEMES.indexOf(x) - 1]; return `<button type="button" class="tcard lock" data-th="${x.id}" data-lock="${pv.id}"><span class="ti">🔒</span><span class="tn">${x.name}</span>
-      <span class="tm">???</span><span class="tb"><i style="width:0%"></i></span><span class="tp">${pv.icon} ${pv.name} 테마를 깨면 열려요</span></button>`; }
+      <span class="tm">???</span><span class="tb"><i style="width:${Math.min(100, thPct(pv) / OPEN_PCT * 100)}%"></i></span><span class="tp">${pv.icon} ${Math.floor(thPct(pv) * 100)}% / ${Math.round(OPEN_PCT * 100)}%</span></button>`; }
     return `<button type="button" class="tcard${x.hard ? " hardc" : ""}" data-th="${x.id}"><span class="ti">${x.icon}</span><span class="tn">${x.name}</span>
       <span class="tm">${x.maps.map(id => MAPBY[id].name).join(" · ")}</span><span class="tb"><i style="width:${tot ? n / tot * 100 : 0}%"></i></span><span class="tp">🥚 ${n}/${tot}</span></button>`;
   }).join("");
-  $("#themes").querySelectorAll(".tcard").forEach(el => el.onclick = () => { if (el.dataset.lock){ blip(); const lk = el.dataset.lock; if (lk === "hard") toast("🔒 모든 테마를 깨면 🌈 무지개 문이 열려요"); else { const pv = THEMES.find(t2 => t2.id === lk); toast(`🔒 ${pv.icon} ${pv.name} 테마의 에그를 모두 찾으면 열려요`); } return; } selTheme = el.dataset.th; blip(); showScr("map"); });
+  $("#themes").querySelectorAll(".tcard").forEach(el => el.onclick = () => { if (el.dataset.lock){ blip(); const lk = el.dataset.lock; if (lk === "hard") toast("🔒 모든 테마를 깨면 🌈 무지개 문이 열려요"); else { const pv = THEMES.find(t2 => t2.id === lk), [n, t] = thCount(pv), need = Math.ceil(t * OPEN_PCT - 1e-9); toast(`🔒 ${pv.icon} ${pv.name} 테마 에그를 ${need}개(${Math.round(OPEN_PCT * 100)}%) 찾으면 열려요 · 지금 ${n}개`); } return; } selTheme = el.dataset.th; blip(); showScr("map"); });
 }
 function renderMaps(){
   const th = THEMES.find(x => x.id === selTheme) || themeOf(selected);

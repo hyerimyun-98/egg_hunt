@@ -91,6 +91,12 @@
 
   #btnHint{position:fixed;left:calc(12px + var(--sal, 0px));bottom:calc(12px + var(--sab, 0px));z-index:15}
   body.titling #btnHint{display:none}
+  #hintAsk .sheet{max-width:280px}
+  #hintAsk .sheetHead{display:none}
+  #hintAsk .sheetBody{padding:14px 16px 14px}
+  #hintAsk .big{font-size:16px;margin:0 0 6px}
+  #hintAsk p{font-size:12px;line-height:1.55;margin:0 0 12px}
+  #hintAsk .row button{padding:8px 0;font-size:13px}
   #btnHint .hth{font-size:.78em;opacity:.75;font-weight:500}
   body.tut #btnHint, body.tut #btnDex{display:none}
   #tutSkip{display:none;position:fixed;right:calc(12px + var(--sar, 0px));bottom:calc(14px + var(--sab, 0px));z-index:16;background:rgba(10,12,30,.85);color:#c8c8f0;border:1px solid #3a3a6a;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px}
@@ -499,6 +505,16 @@
         <button type="button" id="setEnding" class="hidden">🎬 엔딩 다시 보기<small>모든 에그를 찾은 뒤의 이야기를 다시 봐요</small></button>
         <button type="button" id="setEpi" class="hidden">🌅 진짜 엔딩 다시 보기<small>무지개 문 너머를 끝낸 뒤의 이야기</small></button>
       </div>
+    </div>
+  </div>
+</div>
+<div class="overlay hidden" id="hintAsk">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheetHead"><span>// hint.use()</span></div>
+    <div class="sheetBody">
+      <div class="big">💡 힌트를 쓸까요?</div>
+      <p id="hintAskTx"></p>
+      <div class="row"><button id="hintNo">아니요</button><button class="p" id="hintYes">네, 쓸래요</button></div>
     </div>
   </div>
 </div>
@@ -13524,7 +13540,17 @@ $("#tutGo").onclick = () => { blip(); tutLeave(); };
 $("#tutAgain").onclick = () => { blip(); tutStart(); };
 $("#nick").addEventListener("keydown", e => { if (e.key === "Enter") $("#start").click(); });
 $("#btnDex").onclick = openDex;
-$("#btnHint").onclick = () => LIFE.useHint();
+// 힌트는 실수로 눌리지 않게 화면 가운데에서 한 번 물어봐요 (네 → 사용, 아니요/바깥 → 취소)
+{ const hb = $("#btnHint"), ask = $("#hintAsk"), close = () => ask.classList.add("hidden");
+  hb.onclick = () => {
+    const hl = LIFE.hintLeft(); if (hl <= 0) return LIFE.useHint();   // 남은 힌트가 없으면 안내만
+    $("#hintAskTx").innerHTML = `「${esc(themeOf(M.id).name)}」 테마 힌트가 <b>${hl}번</b> 남아 있어요.<br>쓰면 에그가 숨은 곳을 반짝여 줘요.`;
+    ask.classList.remove("hidden"); blip();
+  };
+  $("#hintYes").onclick = () => { close(); LIFE.useHint(); };
+  $("#hintNo").onclick = () => { close(); blip(); };
+  ask.addEventListener("click", e => { if (e.target === ask) close(); });
+}
 $("#btnDeco").onclick = () => { audio(); LIFE.openHRoom(); };
 document.querySelectorAll(".scrTools button").forEach(b => b.onclick = e => { e.stopPropagation(); audio(); if (b.dataset.act === "deco") LIFE.openHRoom(); else { blip(); $("#setting").classList.remove("hidden"); } });
 $("#lifeL").onclick = e => { if (e.target.id === "lifeEgg") return; audio(); LIFE.openHRoom(); };

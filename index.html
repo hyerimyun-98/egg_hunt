@@ -504,7 +504,7 @@
     <div class="sheetBody">
       <div class="setRow"><button type="button" id="btnMusic"></button><button type="button" id="btnSound"></button></div>
       <div class="setList">
-        <button type="button" id="setCloud">☁ 구글로 로그인<small>웹과 폰에서 진행 상황을 함께 써요</small></button>
+        <button type="button" id="setCloud" class="hidden">☁ 구글로 로그인<small>웹과 폰에서 진행 상황을 함께 써요</small></button>
         <button type="button" id="setExport">📤 진행 상황 내보내기<small>저장 코드를 복사해서 다른 기기·주소로 옮겨요</small></button>
         <button type="button" id="setImport">📥 진행 상황 불러오기<small>저장 코드를 붙여 넣어 이어서 해요</small></button>
         <button type="button" id="setTut">🐣 조작법 다시 보기<small>연습 마당에서 8가지 동작을 연습해요</small></button>
@@ -14109,7 +14109,9 @@ const CLOUD = (() => {
   const b = $("#setCloud"); if (b) b.onclick = click;
   syncBtn();
   // 예전에 로그인한 기기면 조용히 다시 연결해요
-  if (localStorage.getItem("egghunt.cloud.uid")) boot().catch(() => {});
+  // 지금은 구글 로그인을 쓰지 않아요 (설정 버튼도 숨김). 다시 쓰려면 CLOUD_ON 을 true 로
+  const CLOUD_ON = false;
+  if (CLOUD_ON && localStorage.getItem("egghunt.cloud.uid")) boot().catch(() => {});
   return { upload, get user(){ return user; } };
 })();
 /* ---------------- 진행 상황 내보내기 / 불러오기 (저장 코드) ----------------

@@ -12465,7 +12465,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
   function openHRoom(){
     if (!HR){
       HR = document.createElement("div"); HR.id = "hroom"; HR.className = "hidden";
-      HR.innerHTML = `<canvas class="hrCv"></canvas><div class="hrBar"><b>🏠 에그 헌터의 방</b><span class="hrN"></span><span class="hrSp"></span><button type="button" data-h="wear">👗 옷장</button><button type="button" data-h="form">🥚 알 보관함</button><button type="button" data-h="room">🛋 꾸미기</button><button type="button" data-h="exit">🚪 나가기</button></div><div class="hrTip">친구 · 조명 · 커튼 · 오르골 · TV · 소품… 방 안 물건을 톡 눌러 보세요</div>`;
+      HR.innerHTML = `<canvas class="hrCv"></canvas><div class="hrBar"><b>🏠 에그 헌터의 방</b><span class="hrN"></span><span class="hrSp"></span><button type="button" data-h="wear">👗 옷장</button><button type="button" data-h="form">🥚 알 보관함</button><button type="button" data-h="room">🛋 꾸미기</button><button type="button" data-h="exit">🚪 나가기</button></div>`;
       $("#deco").before(HR);
       HR.querySelectorAll("[data-h]").forEach(b => b.onclick = e => { e.stopPropagation(); blip(); const h = b.dataset.h; if (h === "exit") closeHRoom(); else openDeco(h); });
       HR.querySelector(".hrCv").addEventListener("click", e0 => { const e = P(e0), x = e.clientX, y = e.clientY, GM = HR._gm; if (!GM) return;

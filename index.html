@@ -498,8 +498,6 @@
         <button type="button" id="setStory">📖 이야기 다시 보기<small>처음 이야기를 다시 봐요</small></button>
         <button type="button" id="setEnding" class="hidden">🎬 엔딩 다시 보기<small>모든 에그를 찾은 뒤의 이야기를 다시 봐요</small></button>
         <button type="button" id="setEpi" class="hidden">🌅 진짜 엔딩 다시 보기<small>무지개 문 너머를 끝낸 뒤의 이야기</small></button>
-        <button type="button" id="setHardTest" class="hidden">🧪 무지개 문 너머 처음부터<small>테스트용 · 무지개 문 너머 기록만 지우고 바로 시작해요 (다른 맵 기록은 그대로)</small></button>
-        <button type="button" id="setHardSkip" class="hidden">🧪 무지개 문 너머 다음 단계 직전까지<small>테스트용 · 에그를 9개째까지 채워 줘요. 10번째는 직접 찾아 보세요</small></button>
       </div>
     </div>
   </div>
@@ -13028,7 +13026,7 @@ const EPILOGUE = (() => {
   return { play };
 })();
 function syncEndingBtn(){ const b = $("#setEnding"); if (b) b.classList.toggle("hidden", !localStorage.getItem(LS("ending"))); const e = $("#setEpi"); if (e) e.classList.toggle("hidden", !localStorage.getItem(LS("trueend")));
-  for (const id of ["#setHardTest", "#setHardSkip"]){ const t = $(id); if (t) t.classList.toggle("hidden", !localStorage.getItem(LS("ending"))); } }   // 테스트 버튼도 일반 엔딩을 본 사람만
+  }
 let TUT_BACK = null;
 function tutStart(){
   audio(); TUT_BACK = M && !M.tut ? M.id : selected;
@@ -13518,8 +13516,6 @@ function hardTestGo(fill){
   $("#setting").classList.add("hidden"); $("#title").classList.add("hidden"); document.body.classList.remove("titling");
   startMap("hard"); toast(fill ? `🧪 무지개 문 너머 ${set.size} / 50 — 다음 에그를 찾으면 방이 바뀌어요` : "🧪 무지개 문 너머를 처음부터 시작해요");
 }
-$("#setHardTest") && ($("#setHardTest").onclick = () => hardTestGo(false));
-$("#setHardSkip") && ($("#setHardSkip").onclick = () => hardTestGo(true));
 $("#setEpi") && ($("#setEpi").onclick = () => { blip(); audio(); $("#setting").classList.add("hidden"); $("#title").classList.add("hidden"); document.body.classList.remove("titling"); EPILOGUE.play(() => {}); });
 syncEndingBtn();
 $("#story").addEventListener("click", e => { if (e.target.id === "storySkip") STORY.skip(); else STORY.next(); });

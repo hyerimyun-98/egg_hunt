@@ -717,7 +717,11 @@ function drawMoon(mx, my, R, phase, own, z){
     put(c, r, z, ".:-=+*#%@"[Math.min(8, (b * 9) | 0)], `rgba(255,${(232 + b * 18) | 0},${(170 + b * 50 + phase * 20) | 0},${(0.45 + b * 0.55).toFixed(2)})`, own, phase > 0.95 && b > 0.7 ? 1 : 0);
   }
 }
+// 안전장치: 반지름이 음수/NaN이면 브라우저가 오류를 내고 그 프레임 그리기가 통째로 멈춰요 (화면에 배경만 남는 문제) → 0 이상으로 고정
+{ const P = CanvasRenderingContext2D.prototype, rg = P.createRadialGradient, fx = v => (v > 0 && isFinite(v)) ? v : 0, fz = v => isFinite(v) ? v : 0;
+  P.createRadialGradient = function (x0, y0, r0, x1, y1, r1){ return rg.call(this, fz(x0), fz(y0), fx(r0), fz(x1), fz(y1), fx(r1)); }; }
 function radial(x, y, r, rgba){
+  if (!(r > 0) || !isFinite(r)) return;
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
   g.addColorStop(0, rgba); g.addColorStop(1, rgba.replace(/[\d.]+\)$/, "0)"));
   ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2);
@@ -12227,9 +12231,9 @@ const LIFE = (() => {
       const c0 = document.createElement("canvas"); c0.width = 192; c0.height = 176; drawForm(c0.getContext("2d"), 96, 90, 130, f.id, ok ? flv : 1, !ok); det.appendChild(c0);
       const th = f.map ? themeOf(f.map) : null;
       det.insertAdjacentHTML("beforeend", `<div class="fdt"><b>${ok ? (hatched ? `${f.nm} <span>· ${f.egg}에서 태어났어요</span>` : f.egg) : "??? 알"}</b>
-        <div class="fst">${!ok ? (th ? `🗺 ${th.icon} ${th.name} 테마 어딘가에 숨어 있어요` : "") : hatched ? "🐣 부화 완료" : `LV.${dlvF(f.id)} · ${dnameF(f.id)} · ✦ 빛 ${ptsOf(f.id)} / ${NEED}`}</div>
+        <div class="fst">${!ok ? (f.map && MAPBY[f.map] ? `🗺 ${th ? th.icon + " " + th.name + " › " : ""}${MAPBY[f.map].name}에 숨어 있어요` : "") : hatched ? "🐣 부화 완료" : `LV.${dlvF(f.id)} · ${dnameF(f.id)} · ✦ 빛 ${ptsOf(f.id)} / ${NEED}`}</div>
         ${ok && !hatched ? gauge(f.id) : ""}
-        <div class="fds">${!ok ? "특별한 동작을 하면 나타나는 히든 에그예요. 찾으면 여기서 키울 수 있어요." : hatched ? f.ds : (f.eds || "")}</div>
+        <div class="fds">${!ok ? hidHintHTML(f) : hatched ? f.ds : (f.eds || "")}</div>
         <div class="fbtn">${ok && !hatched ? `<button type="button" data-a="one" ${st ? "" : "disabled"}>✦ 빛 주기</button><button type="button" data-a="all" ${st ? "" : "disabled"}>✦ 모두 주기</button>` : ""}${ok && hatched ? `<button type="button" data-a="room">${inRoom(f.id) ? "🏠 방에 있어요 · 빼기" : "🏠 방에 두기"}</button>` : ""}${ok ? `<button type="button" data-a="dress">👗 이 친구 꾸미기</button>` : ""}</div>
         <div class="fhint">보관한 빛 ${st}개 · 맵·테마를 다 깨거나 선물 상자를 찾으면 빛이 모여요</div></div>`);
       L0.appendChild(det);
@@ -12250,6 +12254,35 @@ const LIFE = (() => {
     }
   }
   let SEL = null;
+  // 히든 에그 힌트: 1단계 = 숨은 맵 이름 (항상), 2단계 = 그 맵 에그를 HH_NEED개 이상 찾으면 하는 동작까지
+  const HH_NEED = 7;
+  const HHINT = {
+    parrot: "야자수를 흔들면 무언가 팔랑팔랑 떨어져요. 떨어진 걸 톡 잡아 보세요.",
+    cat: "골목의 고양이를 살살 쓰다듬듯 톡 눌러 보세요.",
+    computer: "화면 속 「지뢰 찾기」를 빠르게 열 번 눌러 보세요.",
+    dragon: "결승 깃대를 위로 쓸어 올린 다음, 바로 성을 꾹 눌러 보세요.",
+    person: "조명을 끌어다 무대를 비춰 보세요. 누가 인사하러 나올지도?",
+    bunny: "당근을 구멍에 넣어 토끼를 부른 다음, 토끼를 톡톡 두 번.",
+    ghost: "전등을 연타해서 불을 끈 다음, 어둠 속에 보이는 형체를 톡.",
+    squirrel: "도토리를 다람쥐에게 건넨 다음, 다람쥐를 한 번 더 톡.",
+    penguin: "낚싯대를 꾹 눌러 물고기를 낚은 다음, 펭귄을 톡.",
+    fox: "낙엽 더미에서 에그를 먼저 찾은 다음, 낙엽 더미를 톡톡 두 번.",
+    dino: "해골에서 에그를 먼저 찾은 다음, 해골을 톡톡 두 번.",
+    whale: "먼바다를 두드려 고래를 부른 다음, 먼바다를 다시 세 번 두드려 보세요.",
+    unicorn: "숲에서 떨어지는 에그를 먼저 찾은 다음, 버섯을 흔들어 보세요.",
+    dog: "강아지에게 공을 끌어다 던져 준 다음, 강아지를 톡.",
+  };
+  function hidHintHTML(f){
+    if (!f.map || !FOUND[f.map]) return "특별한 동작을 하면 나타나는 히든 에그예요. 찾으면 여기서 키울 수 있어요.";
+    const n = FOUND[f.map].size;
+    return n >= HH_NEED && HHINT[f.id] ? `💡 ${HHINT[f.id]}` : `특별한 동작을 하면 나타나는 히든 에그예요.<br>💡 이 맵에서 에그를 ${HH_NEED}개 찾으면 힌트가 열려요 (지금 ${n}/${HH_NEED})`;
+  }
+  // 맵에 들어갔을 때: 힌트가 열린 히든 에그가 있으면 한 번 알려 줘요
+  const HH_TOLD = new Set();
+  function hidNudge(id){
+    const f = FORMS.find(x => x.map === id && x.id !== "chick"); if (!f || HID.has(f.id) || HH_TOLD.has(id) || !FOUND[id] || FOUND[id].size < HH_NEED) return;
+    HH_TOLD.add(id); setTimeout(() => { if (M.id === id && !window.EPI && !document.body.classList.contains("titling") && !HID.has(f.id)) toast("✦ 이 맵 어딘가에 히든 에그가 있어요 · 알 꾸미기 › 알 도감에서 힌트를 볼 수 있어요"); }, 6500);
+  }
   function wearToggle(it){
     if (it.kind === "st"){ const i = WEAR.st.indexOf(it.id); if (i >= 0) WEAR.st.splice(i, 1); else { WEAR.st.push(it.id); if (WEAR.st.length > 5) WEAR.st.shift(); } }
     else WEAR[it.kind] = WEAR[it.kind] === it.id ? null : it.id;
@@ -12956,7 +12989,7 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
     loop();
   }
   function closeHRoom(){ if (!HR) return; HR.classList.add("hidden"); document.body.classList.remove("inroom"); renderTitle(); }
-  return { DECO_SONG, HX, ROOM, dotReveal, openHRoom, closeHRoom, drawHRoom, hrSync, hrStep, hrDrawFriends, HRF, traceAt, drawDoll, HLOG, showPaper, stored, lightGain, hardReward, showNote, SRM, NOTES, giveItem, giveHidden, drawDecos, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
+  return { hidNudge, DECO_SONG, HX, ROOM, dotReveal, openHRoom, closeHRoom, drawHRoom, hrSync, hrStep, hrDrawFriends, HRF, traceAt, drawDoll, HLOG, showPaper, stored, lightGain, hardReward, showNote, SRM, NOTES, giveItem, giveHidden, drawDecos, roomNote, useHint, drawHint, hintLeft, sync, levelUp, drawForm, HATCH, giftOf, dexExtra, level, reset, draw, onTap, onSwipe, onShake, holdStep, canDrag, dragMove, drop, nameOf, renderTitle, openDeco, IDLE_OFF, CIRCLE_OFF, ITEMS, FORMS, GOT, HID, TR };
 })();
 
 
@@ -13517,6 +13550,7 @@ function findEgg(id, c, r){
   if (set.has(id)){ toast(`${e.icon} 이미 찾은 에그예요`); blip(); return; }
   const st0 = LIFE.stored(), thx = !M.hard && themeOf(M.id), pass0 = thx && thPass(thx);
   set.add(id);
+  if (set.size === 7) LIFE.hidNudge(M.id);
   if (thx && !pass0 && thPass(thx)){ const nx = THEMES[THEMES.indexOf(thx) + 1]; if (nx && !nx.hard && !nx.maps.some(m => FOUND[m].size > 0)) setTimeout(() => toast(`🔓 ${thx.icon} ${thx.name} 에그를 ${Math.round(OPEN_PCT * 100)}% 찾았어요! 다음 테마 ${nx.icon} ${nx.name}이(가) 열렸어요`), 3600); }
   localStorage.setItem(LS("found." + M.id), JSON.stringify([...set]));
   if (!M.hard && totalFound() === TOTAL_ALL && !localStorage.getItem(LS("ending"))) setTimeout(playEnding, 4200);
@@ -13894,7 +13928,7 @@ function giftHint(id){
 function setMap(id){
   TAG = null;
   M = MAPBY[id]; S = M.reset(); LIFE.reset(); selected = id;
-  giftHint(id); if (!M.tut) localStorage.setItem(LS("map"), id);
+  giftHint(id); if (!document.body.classList.contains("titling")) LIFE.hidNudge(id); if (!M.tut) localStorage.setItem(LS("map"), id);
   parts.length = 0; angle = 0.6; vel = M.spinTarget();
   resize(); updateHud(); typer.set(M.greet);
   MUSIC.play(window.EPI_SONG || (document.body.classList.contains("titling") ? LIFE.DECO_SONG : M.music)); syncMusic();
@@ -13933,7 +13967,7 @@ function renderMaps(){
 function startMap(id){
   document.body.classList.remove("tut");
   $("#title").classList.add("hidden"); document.body.classList.remove("titling"); lastInput = performance.now();
-  if (M.id !== id) setMap(id); else { MUSIC.play(M.music); syncMusic(); giftHint(id); }
+  if (M.id !== id) setMap(id); else { MUSIC.play(M.music); syncMusic(); giftHint(id); LIFE.hidNudge(id); }
   updateHud();
   tone(659, 0, .08, .05); tone(988, .08, .16, .05);
 }

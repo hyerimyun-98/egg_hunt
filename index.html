@@ -410,6 +410,9 @@
   body.rot #app{inset:auto;transform-origin:0 0;transform:rotate(90deg)}
   #safeProbe{position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   body.rot{overflow:hidden;--sat:0px;--sab:0px;--sal:0px;--sar:0px}
+  /* 가로로 든 아이폰: 노치·둥근 모서리·홈 바 자리를 비워요 */
+  body:not(.rot) .overlay{padding-left:max(16px, calc(var(--sal) + 8px));padding-right:max(16px, calc(var(--sar) + 8px));padding-bottom:max(16px, calc(var(--sab) + 4px));padding-top:max(16px, calc(var(--sat) + 4px))}
+  body.land:not(.rot) .overlay{padding-left:max(8px, calc(var(--sal) + 6px));padding-right:max(8px, calc(var(--sar) + 6px));padding-bottom:max(8px, var(--sab))}
 </style>
 </head>
 <body class="titling">
@@ -13570,7 +13573,7 @@ function findEgg(id, c, r){
 /* ---------------- 화면 크기 ---------------- */
 let ROT = false;
 // 세로로 들고 있으면 화면을 돌려서 가로로 그려요. 상단 상태바·하단 홈바 자리는 비워 둬요
-let SAT = 0, SAB = 0, AW = 0, AH = 0;
+let SAT = 0, SAB = 0, AW = 0, AH = 0, OX = 0;  // OX: 가로 모드에서 노치·둥근 모서리만큼 비운 왼쪽 여백
 function orient(){
   const coarse = matchMedia("(pointer: coarse)").matches;
   ROT = coarse && innerHeight > innerWidth && innerWidth <= 700;
@@ -13581,12 +13584,20 @@ function orient(){
     SAT = parseFloat(cs.paddingTop) || 0; SAB = parseFloat(cs.paddingBottom) || 0;
     AW = innerHeight - SAT - SAB; AH = innerWidth;
     Object.assign(app.style, { left: innerWidth + "px", top: SAT + "px", width: AW + "px", height: AH + "px" });
-  } else { SAT = SAB = 0; AW = innerWidth; AH = innerHeight; Object.assign(app.style, { left: "", top: "", width: "", height: "" }); }
+  } else {
+    SAT = SAB = 0;
+    // 가로로 든 아이폰: 노치·둥근 모서리(왼쪽/오른쪽 안전 영역)에 그림이 가려지지 않게 그만큼 안쪽에 그려요
+    const cs = getComputedStyle($("#safeProbe")), sl = coarse ? (parseFloat(cs.paddingLeft) || 0) : 0, sr = coarse ? (parseFloat(cs.paddingRight) || 0) : 0;
+    OX = sl; AW = innerWidth - sl - sr; AH = innerHeight;
+    if (sl || sr) Object.assign(app.style, { left: sl + "px", top: "0px", width: AW + "px", height: AH + "px", right: "auto", bottom: "auto" });
+    else Object.assign(app.style, { left: "", top: "", width: "", height: "", right: "", bottom: "" });
+  }
+  if (ROT) OX = 0;
   document.body.classList.toggle("land", AW > AH && AH < 540);
   if (document.documentElement.classList.contains("preinit")) requestAnimationFrame(() => document.documentElement.classList.remove("preinit"));
 }
 // 화면을 돌려 그렸을 때 손가락 좌표도 같이 돌려요
-function P(e){ return ROT ? { clientX: e.clientY - SAT, clientY: innerWidth - e.clientX, pointerId: e.pointerId } : e; }
+function P(e){ return ROT ? { clientX: e.clientY - SAT, clientY: innerWidth - e.clientX, pointerId: e.pointerId } : OX ? { clientX: e.clientX - OX, clientY: e.clientY, pointerId: e.pointerId } : e; }
 function resize(){
   orient();
   DPR = Math.min(window.devicePixelRatio || 1, 2);

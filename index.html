@@ -13656,7 +13656,12 @@ function frame(now){
   paint();
   if (M.over) M.over();
   // 손가락이 지나간 자리에 반짝이 자국 (동그라미·흔들기를 하고 있는 게 보이게)
-  if (dragging && !dragObj && moved > 12 && path.length > 3){ const n = path.length; ctx.save(); for (let k = Math.max(0, n - 60); k < n; k++){ const a = (k - (n - 60)) / 60; ctx.fillStyle = `rgba(255,240,190,${Math.max(0.08, a) * 0.55})`; const p = path[k]; ctx.fillRect(p.x - 2, p.y - 2, 4, 4); } ctx.restore(); }
+  // 손가락이 지나간 자리에 반짝이 자국 (동그라미·흔들기를 하고 있는 게 보이게)
+  { const nw = performance.now() / 1000, dt = Math.min(0.05, nw - (STARDT || nw)); STARDT = nw;
+    if (STARD.length){ ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (const p of STARD){ p.life += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.96; p.vy *= 0.96; const a = Math.max(0, 1 - p.life / p.max);
+        ctx.globalAlpha = a; ctx.fillStyle = p.c; ctx.font = `${p.big ? 18 : 13}px ${FAM}`; ctx.fillText("✦✧·"[p.k], p.x, p.y); }
+      ctx.restore(); STARD = STARD.filter(p => p.life < p.max); } }
 }
 function paint(){
   ctx.clearRect(0, 0, W, H);
@@ -13783,6 +13788,7 @@ function updateHud(){
    누르기 / 여러 번 누르기 / 두 번 톡톡 / 꾹 누르기 / 드래그로 돌리기 / 세게 돌리기
    위·아래로 쓸기 / 흔들기 / 동그라미 그리기 / 끌어다 놓기 / 가만히 기다리기         */
 let downX = 0, downY = 0, lastX = 0, lastT = 0, moved = 0;
+let STARD = [], STARDT = 0;  // 손가락 자국 별가루 ✦✧·
 let holding = false, holdStart = 0, holdOwn = 0, holdFired = false;
 let shk = { x: 0, y: 0, sg: 0, ax: "" }, downOwn = 0, dragObj = 0, path = [], revs = [], lastSign = 0, shook = false, lastTapOwn = 0, lastTapAt = 0;
 let lastInput = performance.now(), IDLE = 0;
@@ -13834,6 +13840,7 @@ cv.addEventListener("pointermove", e0 => {
   if (dragObj){ M.dragMove(dragObj, e.clientX / cw, e.clientY / ch - LIFT()); if (TAG && TAG.own === dragObj){ TAG.x = e.clientX; TAG.y = e.clientY - LIFT() * ch; } return; }
   if (TAG && moved > 14) TAG = null;
   if (path.length < 400) path.push({ x: e.clientX, y: e.clientY });
+  if (moved > 12 && Math.random() < 0.85 && STARD.length < 160) STARD.push({ x: e.clientX + rand(-7, 7), y: e.clientY + rand(-7, 7), vx: rand(-20, 20), vy: rand(-20, 20), life: 0, max: rand(0.6, 1.2), c: ["#fff0be", "#ffffff", "#ffd34d", "#c9f7ff", "#ffb3e6"][(Math.random() * 5) | 0], k: (Math.random() * 3) | 0, big: Math.random() < 0.3 });
   const ddx = e.clientX - lastX;
   // 흔들기: 물건을 누른 채 좌우(또는 위아래)로 왔다 갔다 3번이면 OK. 동그라미와 헷갈리지 않게 한쪽 방향으로만 움직일 때만 세요
   { const n = path.length, a = path[Math.max(0, n - 2)], b = path[n - 1], mx2 = b.x - a.x, my2 = b.y - a.y;
@@ -14006,7 +14013,7 @@ $("#start").onclick = () => {
   NAME = v; localStorage.setItem(LS("name"), NAME);
   MUSIC.play(M.music); syncMusic();
   tone(659, 0, .08, .05); tone(988, .08, .16, .05);
-  if (!localStorage.getItem(LS("tut"))){ $("#title").classList.add("hidden"); STORY.play(tutStart); } else showScr("theme");
+  if (!localStorage.getItem(LS("tut"))){ $("#title").classList.add("hidden"); setMap("tut"); STORY.play(tutStart); } else showScr("theme");
 };
 $("#btnSet").onclick = () => { blip(); $("#setting").classList.remove("hidden"); };
 $("#setTut").onclick = () => { blip(); $("#setting").classList.add("hidden"); tutStart(); };

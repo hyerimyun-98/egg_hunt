@@ -13591,13 +13591,16 @@ function orient(){
     OX = sl; AW = innerWidth - sl - sr; AH = innerHeight;
     if (sl || sr) Object.assign(app.style, { left: sl + "px", top: "0px", width: AW + "px", height: AH + "px", right: "auto", bottom: "auto" });
     else Object.assign(app.style, { left: "", top: "", width: "", height: "", right: "", bottom: "" });
+    // 캔버스는 position:fixed라 #app을 따라가지 않아요 → 캔버스도 같은 자리로 직접 옮겨요 (안 하면 터치가 왼쪽으로 밀려요)
+    Object.assign(cv.style, sl || sr ? { left: sl + "px", top: "0px", right: "auto", bottom: "auto" } : { left: "", top: "", right: "", bottom: "" });
   }
-  if (ROT) OX = 0;
+  if (ROT){ OX = 0; Object.assign(cv.style, { left: "", top: "", right: "", bottom: "" }); }
   document.body.classList.toggle("land", AW > AH && AH < 540);
   if (document.documentElement.classList.contains("preinit")) requestAnimationFrame(() => document.documentElement.classList.remove("preinit"));
 }
 // 화면을 돌려 그렸을 때 손가락 좌표도 같이 돌려요
-function P(e){ return ROT ? { clientX: e.clientY - SAT, clientY: innerWidth - e.clientX, pointerId: e.pointerId } : OX ? { clientX: e.clientX - OX, clientY: e.clientY, pointerId: e.pointerId } : e; }
+function P(e){ if (ROT) return { clientX: e.clientY - SAT, clientY: innerWidth - e.clientX, pointerId: e.pointerId };
+  const r = cv.getBoundingClientRect(); return (r.left || r.top) ? { clientX: e.clientX - r.left, clientY: e.clientY - r.top, pointerId: e.pointerId } : e; }
 function resize(){
   orient();
   DPR = Math.min(window.devicePixelRatio || 1, 2);

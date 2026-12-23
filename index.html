@@ -627,6 +627,8 @@ const ASCMAP = { "▓": "%", "▒": ":", "░": ".", "▀": "\"", "▄": "_", "�
   "▛": "#", "▜": "#", "▙": "#", "▟": "#", "▚": "%", "▞": "%", "◢": "/", "◣": "\\", "◤": "\\", "◥": "/", "◉": "@", "◎": "O", "●": "o", "▾": "v", "▴": "^", "━": "-", "┃": "|", "║": "|", "═": "=", "╋": "+", "╫": "+", "╪": "+" };
 const ASCBLK = "####%###";
 let WOBO = 0, WOBT = 0;   // 흔들고 있는 물건은 손가락을 따라 같이 흔들흔들
+// 그림은 그대로 두고 누를 수 있는 자리만 넓혀요
+function pad(c, r, own){ c = Math.floor(c); r = Math.floor(r); if (c < 0 || r < 0 || c >= cols || r >= rows) return; owner[r * cols + c] = own; }
 function put(c, r, z, chr, col, own, gl, dm){
   if (own && own === WOBO && t < WOBT) c += Math.sin(t * 55) > 0 ? 0.6 : -0.4;
   if (ASC && chr !== " "){ if (chr === "█") chr = ASCBLK[((c * 7 + r * 13) ^ (c >> 1) * 3) & 7]; else { const m = ASCMAP[chr]; if (m) chr = m; } }
@@ -790,10 +792,15 @@ function silentWav(){
   v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
   return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
 }
+// 🎧 다른 앱 음악과 함께 듣기: 켜면 유튜브 뮤직 같은 다른 음악을 멈추지 않고 게임 소리를 그 위에 살짝 섞어요
+//    (대신 아이폰 무음 모드에서는 게임 소리가 안 나요)
+function mixOn(){ return true; }   // 늘 섞어요: 다른 앱에서 나오던 음악을 끊지 않아요
 function audio(){
-  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (_) {}
+  const mix = mixOn();
+  try { if (navigator.audioSession) navigator.audioSession.type = mix ? "ambient" : "playback"; } catch (_) {}
   if (!AC){ try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch(_){} }
   if (AC && AC.state !== "running") AC.resume().catch(() => {});
+  if (mix){ if (unlockEl && !unlockEl.paused) unlockEl.pause(); return; }   // 소리 길을 독차지하는 무음 재생은 하지 않아요
   if (!unlockEl){ try { unlockEl = new Audio(silentWav()); unlockEl.loop = true; unlockEl.setAttribute("playsinline", ""); unlockEl.volume = 0.01; } catch (_) {} }
   if (unlockEl && unlockEl.paused) unlockEl.play().catch(() => {});
 }
@@ -5507,7 +5514,7 @@ const TENNIS = (() => {
     bg: "linear-gradient(180deg, #04060e 0%, #0b1020 38%, #161c36 56%, #0d1e1a 64%, #07120d 100%)",
     eggs: [
       { id: "serve",  icon: "🎾", name: "서브",            desc: "내 선수를 위로 쓸어 서브를 넣었어요" },
-      { id: "ace",    icon: "⚡", name: "에이스!",         desc: "날아가는 공을 딱 잡아 에이스" },
+      { id: "ace",    icon: "⚡", name: "에이스!",         desc: "날아다니는 공을 톡 잡아 에이스" },
       { id: "net",    icon: "🥅", name: "렛!",             desc: "네트를 두 번 톡톡, 공이 걸렸어요" },
       { id: "chair",  icon: "🪑", name: "조용히 해 주세요",  desc: "심판석을 꾹 눌렀더니 다들 조용" },
       { id: "boy",    icon: "🧢", name: "공 줍는 꼬마",     desc: "코트의 공을 끌어다 꼬마에게 건넸어요" },
@@ -5557,7 +5564,7 @@ const TENNIS = (() => {
     idle(s){ if (s > 12 && !S.pigeon) S.pigeon = t; },
     tap(own, c, r){
       switch (own){
-        case O.FLY: if (S.fly && !S.ace){ S.ace = t; S.score++; findEgg("ace", c, r); burst(c, r, 14, 10, "*+", ["#e8ff5a", "#ffffff"]); tone(1400, 0, .08, .04, "square"); } break;
+        case O.FLY: if (!S.ace){ S.ace = t; S.score++; findEgg("ace", c, r); burst(c, r, 14, 10, "*+", ["#e8ff5a", "#ffffff"]); tone(1400, 0, .08, .04, "square"); } break;
         case O.MACH:
           tone(rand(300, 500), 0, .05, .03, "square");
           if (!S.mach && recentTaps("mach", 3) >= 6){ S.mach = t; findEgg("mach", L.machC + 3, L.machR); }
@@ -5638,7 +5645,8 @@ const TENNIS = (() => {
       const serving = S.fly && t - S.fly.t0 < 0.4;
       sprite(serving ? ME_SERVE : meHit ? ["  o  ", " /|\\ ", " / \\="] : ME, meX, L.meR, -30, (chh, rr) => rr === 0 ? "#ffd9c0" : chh === "=" ? "#ffe680" : "#ffffff", O.ME);
       if (rally){ const bc = lerp(meX + 4, farX + 1, k2), br = lerp(L.meR - 1, L.farR, k2) - Math.sin(k2 * Math.PI) * 5;
-        put(bc, br, 900, "o", "#e8ff5a", 0, 1); put(bc, lerp(L.meR + 2, L.farR + 2, k2), -35, ".", "rgba(0,0,30,.45)");
+        if (!S.ace) for (let dy = -2; dy <= 2; dy++) for (let dx = -3; dx <= 3; dx++) pad(bc + dx, br + dy, O.FLY);
+        put(bc, br, 900, "o", "#e8ff5a", S.ace ? 0 : O.FLY, 1); put(bc, lerp(L.meR + 2, L.farR + 2, k2), -35, ".", "rgba(0,0,30,.45)");
         if (!S._rh || S._rh !== ((t / (RP / 2)) | 0)){ S._rh = (t / (RP / 2)) | 0; tone(ph < 0.25 || ph > 0.75 ? 520 : 440, 0, .03, .006, "square"); } }
       if (S.fly){ const u = ((t - S.fly.t0) / 1.2) % 2, k = u < 1 ? u : 2 - u;
         const bc = lerp(L.meC + 4, L.farC + 1, k), br = lerp(L.meR - 1, L.farR, k) - Math.sin(k * Math.PI) * 6;
@@ -5653,7 +5661,11 @@ const TENNIS = (() => {
       for (let k = 0; k < 6; k++){ P3(0, -0.6 - k * 0.15, 0, L.rX, L.rY, L.rR, 0.2); put(PX / cw, PY / ch, -30, "|", "#3a2a1a", O.RACKET); }
       if (S.racketFound && t < S.racket) text(L.rX / cw - 3, L.rY / ch - L.rR / ch - 2, -29, Math.sin(angle) > 0 ? " UP " : "DOWN", "#ffffff", O.RACKET, 1);
       // 비둘기
-      if (S.pigeon){ const u = Math.min(1, (t - S.pigeon) / 3); sprite(u < 1 ? ["\\v/"] : ["(o>", "/_)"], lerp(cols, mid + 8, u), lerp(2, L.netR + 3, u), -28, "#5a6478", O.PIGEON, S.pigeonFound ? 1 : 0); }
+      if (S.pigeon){ const u = Math.min(1, (t - S.pigeon) / 3), px0 = lerp(cols, mid + 8, u), py0 = lerp(2, L.netR + 3, u);
+        // 밝은 회색 비둘기 · 주황 부리 (파란 코트에서도 잘 보이게)
+        const bob = u >= 1 && ((t * 2) | 0) % 2;
+        sprite(u < 1 ? [((t * 8) | 0) % 2 ? "\\v/" : "-v-"] : [" (o>", "//__)", " ^ ^ "], px0 - (bob ? 1 : 0), py0 - (u < 1 ? 0 : 1), -28, (chh) => chh === ">" ? "#ffb34d" : chh === "o" ? "#3a3a4a" : chh === "^" ? "#ff8a6a" : "#f0f4ff", O.PIGEON, 1);
+        if (u >= 1 && !S.pigeonFound) for (let r = py0 - 2; r <= py0 + 2; r++) for (let c = px0 - 2; c <= px0 + 5; c++) pad(c, r, O.PIGEON); }
       // 소나기
       if (rain) for (let k = 0; k < cols * 2; k++){ const x = hash(k, 1, 7) * cols, y = (hash(k, 2, 7) * rows + t * 30) % rows; put(x, y, 900, "|", "rgba(220,230,250,.55)", -1); }
     },
@@ -11444,14 +11456,14 @@ const LIFE = (() => {
   const SRM = [
     { id: "aurora",    map: "tree",   seq: [["tap3", "별"], ["hold", "달"]], hosts: ["card", "santa", "sled", "workshop"],
       note: "크리스마스 트리 꼭대기 별에게 세 번 인사한 다음, 달을 꼭 안아 줘. 별과 달이 함께 하늘빛 망토를 짜 준대." },
-    { id: "goldgoose", map: "kaist",  seq: [["dtap", "거위"], ["dtap", "벤치"], ["hold", "거위"]], hosts: ["lab", "library", "ceremony"],
-      note: "캠퍼스 거위는 천천히 친해져야 해. 거위에게 두 번 인사하고, 벤치를 두 번 두드려 옆자리를 내준 다음… 거위를 꼭 안아 줘." },
+    { id: "goldgoose", map: "kaist",  seq: [["dtap", "거위"], ["hold", "거위"]], hosts: ["lab", "library", "ceremony"],
+      note: "캠퍼스 거위는 천천히 친해져야 해. 거위에게 두 번 인사한 다음… 거위를 꼭 안아 줘." },
     { id: "tiara",     map: "opera",  seq: [["tap3", "객석"], ["shake", "샹들리에"]], hosts: ["cathedral", "studio", "tennis", "cafe"],
       note: "공연이 끝나면 객석에서 박수를 세 번 쳐 줘. 그 박수 소리에 샹들리에가 흔들리면… 반짝이는 무언가가 떨어진대." },
     { id: "galaxybg",  map: "camp",   seq: [["swipe:down", "모닥불"], ["hold", "밤하늘"]], hosts: ["park", "sea", "country", "picnic"],
       note: "캠핑장의 불을 꺼야 은하수가 보여. 모닥불을 아래로 덮은 다음, 밤하늘을 오래오래 올려다봐." },
-    { id: "rainbow",   map: "sea",    seq: [["tap3", "등대 문"], ["dtap", "배"], ["hold", "등대"]], hosts: ["hangang", "rooftop", "camp", "farm"],
-      note: "등대지기를 만나려면 문을 세 번 두드려. 그리고 배에게 신호를 두 번 보낸 다음, 등대를 꼭 안고 기다리면 일곱 빛깔 선물이 내려온대." },
+    { id: "rainbow",   map: "sea",    seq: [["tap3", "등대 문"], ["hold", "등대"]], hosts: ["hangang", "rooftop", "camp", "farm"],
+      note: "등대지기를 만나려면 문을 세 번 두드려. 그다음 등대를 꼭 안고 기다리면 일곱 빛깔 선물이 내려온대." },
     { id: "redmoon",   map: "horror", seq: [["tap3", "시계"], ["tap3", "달"]], hosts: ["backrooms", "hospital", "backalley", "halloween"],
       note: "폐교의 자정 의식. 시계를 세 번 울린 뒤… 붉은 달을 세 번 두드려. 절대 혼자 하지 말 것." },
   ];

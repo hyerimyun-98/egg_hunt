@@ -233,7 +233,8 @@
   #hroom .hrCv{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
   .hrBar{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(20,12,30,.62);font-family:var(--kr);color:#fff3d8;font-size:13px}
   .hrBar b{color:#ffd34d;font-weight:normal}.hrBar .hrN{color:#c8b8e8;font-size:12px}.hrBar .hrSp{flex:1}
-  .hrBar button{font:12px var(--kr);color:#fff3d8;background:rgba(255,255,255,.12);border:0;border-radius:12px;padding:5px 11px;cursor:pointer}.hrBar button:hover{background:rgba(255,255,255,.22)}
+  @media (max-width:520px){ .hrBar{gap:5px;padding:6px 8px} .hrBar b,.hrBar .hrN{display:none} .hrBar button{padding:6px 9px;font-size:12px} }
+  .hrBar button{white-space:nowrap;font:12px var(--kr);color:#fff3d8;background:rgba(255,255,255,.12);border:0;border-radius:12px;padding:5px 11px;cursor:pointer}.hrBar button:hover{background:rgba(255,255,255,.22)}
   .hrTip{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font:11px var(--kr);color:#fff3d8;background:rgba(20,12,30,.55);padding:4px 12px;border-radius:12px;pointer-events:none;white-space:nowrap}
   .epiBox.song.songcap{background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,6,20,.7))}.epiBox.song.songcap .epCap{opacity:1}.epiBox.songcap .epN,.epiBox.songcap .epS{display:none}
   .epDolls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
@@ -11624,9 +11625,9 @@ const LIFE = (() => {
         }
         return cy; }
       if (SHELLM !== "none") for (let y = 12; y < n; y++) for (let x = 0; x < n; x++){ if (!eggIn(x, y, n) || (y === 12 && x % 2 === 0)) continue; put(x, y, eggCol(x, y, HATCH - 1)); }
-      const OUT = SHELLM === "none", S = OUT ? SPO[form] : SP[form], s = px * 1.15, w = S.m[0].length, bx = cx - w * s / 2, fl = form === "ghost" ? [0, 1, 2, 1][(ANI >> 1) % 4] * s * 0.6 + s * (OUT ? 1 : 2) : 0,
+      const OUT = SHELLM === "none", S = OUT ? SPO[form] : SP[form], s = px * 1.15, w = S.m[0].length, bx = cx - w * s / 2, fl = form === "ghost" ? [0, 1, 2, 1][(ANI >> 1) % 4] * s * 0.6 + s * (OUT ? 1 : 0.8) : 0,
         by = (OUT ? oy + 21.6 * px - S.m.length * s : oy + 12 * px - S.m.length * s + s * 2.2) - fl;
-      if (OUT) NECKY = by + S.nk * s;
+      if (OUT) NECKY = by + (S.nk + ({ ghost: 1, fox: 2, cat: 1, bunny: 1, dino: 2 }[form] || 0)) * s;   // 목 장식이 입을 가리지 않게
       if (form === "ghost") g.globalAlpha = 0.95;
       S.m.forEach((row, j) => [...row].forEach((chh, i) => { if (chh === ".") return; g.fillStyle = S.p[chh]; g.fillRect(bx + i * s, by + j * s, Math.ceil(s), Math.ceil(s)); }));
       g.globalAlpha = 1;
@@ -11782,9 +11783,9 @@ const LIFE = (() => {
     const head = drawForm(g, cx, cy, size, form, stage); SHELLM = null;
     if (!SM) drawDecos(g, cx, cy, size, decos);
     const s = stage === HATCH ? px : px * 0.9;
-    if (w.neck && GOT.has(w.neck) && SM !== "only"){ const it = ITEM[w.neck], iw = it.px[0].length * s * 0.9; pix(g, it.px, cx - iw / 2, SM === "none" ? NECKY - it.px.length * s * 0.45 : cy + size * (stage === HATCH ? 0.12 : 0.06), s * 0.9); }
+    if (w.neck && GOT.has(w.neck) && SM !== "only"){ const it = ITEM[w.neck], iw = it.px[0].length * s * 0.9; pix(g, it.px, cx - iw / 2, SM === "none" ? NECKY - s * 0.45 - Math.max(0, it.px.findIndex(r => /[^.]/.test(r))) * s * 0.9 : cy + size * (stage === HATCH ? 0.12 : 0.06), s * 0.9); }
     if (!SM) (w.st || []).filter(id => GOT.has(id)).slice(0, 5).forEach((id, k) => { if (id === "neon" && ANI % 14 === 5) return; const it = ITEM[id], ss = px * 0.42, [a, b] = STSLOT[k]; pix(g, it.px, cx + a * size - it.px[0].length * ss / 2, cy + b * size - it.px.length * ss / 2, ss); });
-    if (w.hat && GOT.has(w.hat) && SM !== "only"){ const it = ITEM[w.hat], hs = s * (stage === HATCH ? 1 : 1.05), iw = it.px[0].length * hs; pix(g, it.px, cx - iw / 2, head - it.px.length * hs + hs * 1.6, hs); }
+    if (w.hat && GOT.has(w.hat) && SM !== "only"){ const it = ITEM[w.hat], hs = s * (stage === HATCH ? 1 : 1.05), iw = it.px[0].length * hs; pix(g, it.px, cx - iw / 2, head - it.px.length * hs + hs * (1.6 + (stage === HATCH ? ({ bunny: 4, ghost: SM === "none" ? 1.5 : 4.4, unicorn: 3, dragon: 1.5, cat: 1, parrot: 2, dino: 1.5 }[form] || 0) : 0)), hs); }   // 뿔 · 귀 · 떠 있는 몸 때문에 모자가 뜨지 않게
     if (live && SM !== "only"){
       const ft = (sz, c) => { g.font = `${Math.round(px * sz)}px Galmuri11, monospace`; g.textAlign = "center"; g.fillStyle = c; };
       if (PLAY.hugOn || T - PLAY.hug < 0.8){ g.fillStyle = "rgba(255,120,160,.75)"; for (const sx of [-0.26, 0.2]) g.fillRect(cx + sx * size, cy + size * 0.08, px * 1.6, px * 0.8);
@@ -12980,8 +12981,8 @@ const HINTMAP = {"tree":{"starfall":"별","bloom":"떨어진 별","bfly":"나비
         g.strokeStyle = "rgba(255,255,255,.7)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x + size * 0.05, y - size * 0.38); g.lineTo(tx + 3, ty + 2); g.stroke();
         g.translate(tx, ty); g.rotate(0.18); g.fillStyle = "#fff6ea"; g.fillRect(0, 0, tw2, fz2 + 5); g.fillStyle = "#e05a7a"; g.textBaseline = "top"; g.fillText(lab, 4, 3); g.restore(); }
       o.sx = x; o.sy = y - size / 2; o.sz = size;
-      if (o.bub){ const s = o.bub.s, fz = Math.max(11, Math.round(H / 32)); g.font = `${fz}px ${FAM}`; const tw = g.measureText(s).width + 14, bx = x - tw / 2, by = y - size - fz * 1.9;
-        g.fillStyle = "#fff8ee"; g.fillRect(bx, by, tw, fz * 1.5); g.fillRect(x - 3, by + fz * 1.5, 6, 4); g.fillStyle = "#4a3050"; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(s, x, by + fz * 0.78); g.textAlign = "left"; g.textBaseline = "alphabetic"; } });
+      if (o.bub){ const s = o.bub.s, fz = Math.max(11, Math.round(H / 32)); g.font = `${fz}px ${FAM}`; const tw = g.measureText(s).width + 14, bx = Math.max(4, Math.min(W - tw - 4, x - tw / 2)), by = y - size - fz * 1.9;
+        g.fillStyle = "#fff8ee"; g.fillRect(bx, by, tw, fz * 1.5); g.fillRect(x - 3, by + fz * 1.5, 6, 4); g.fillStyle = "#4a3050"; g.textBaseline = "middle"; g.textAlign = "center"; g.fillText(s, bx + tw / 2, by + fz * 0.78); g.textAlign = "left"; g.textBaseline = "alphabetic"; } });
   }
   // 아직 부화 전인 알: 방바닥 방석 위에서 쉬어요 (누르면 알 보관함)
   const HNC = { cv: null, k: "" };
